@@ -16,7 +16,7 @@ ORDER = ('rsp_lh', 'rsp_rh', 'fsp_lh', 'fsp_rh', 'seatbelt', 'midgate', 'b_lower
          'a_pillar', 'b_pillar', 'c_pillar_lh', 'c_pillar_rh')
 SHORT = {'C-Pillar Upper LH': 'C-Pillar Up. LH', 'C-Pillar Upper RH': 'C-Pillar Up. RH'}        # on a tile
 KINDS = {'fault': ('FAULT', 's-fault'), 'late': ('AUDIT HOLD', 's-audit-late'), 'notice': ('NOTICE', 'calm'),
-         'line': ('AUDIT LOG', 'calm'), 'call': ('CALL', 's-manual'), 'tote': ('TOTE', 'calm'),
+         'line': ('AUDIT LOG', 'calm'), 'tote': ('TOTE', 'calm'),
          'start': ('PLC START', 'calm'), 'version': ('PLC VERSION', 'calm'), 'press': ('PRESS', 'calm'),
          'maint': ('MAINTENANCE', 's-red-rabbit'), 'turnover': ('TURNOVER', 's-red-rabbit'),
          'shift': ('SHIFT NOTE', 's-red-rabbit'), 'label': ('TOTE LABEL', 's-audit-late'),
@@ -24,9 +24,10 @@ KINDS = {'fault': ('FAULT', 's-fault'), 'late': ('AUDIT HOLD', 's-audit-late'), 
          'set': ('SHIFTS SET', 'calm')}
 NOTES = tuple(k for k in S.PEOPLE if k not in ('read', 'set'))                # what people write in words
 SHOW = (('', 'Everything but totes and notices', None), ('faults', 'Faults', ('fault',)),
-        ('audits', 'Audits and Red Rabbits', ('line', 'late')), ('calls', 'Calls for help', ('call',)),
-        ('notes', 'Notes', NOTES), ('open', 'Open follow-ups', ()), ('totes', 'Totes and labels', ('tote', 'label')),
+        ('audits', 'Audits and Red Rabbits', ('line', 'late')), ('notes', 'Notes', NOTES),
+        ('open', 'Open follow-ups', ()), ('totes', 'Totes and labels', ('tote', 'label')),
         ('plc', 'PLC starts, versions, press numbers', ('start', 'version', 'press')), ('all', 'Everything', None))
+CALLS = "(e.kind = 'call' OR e.kind = 'line' AND e.n IS 28)"          # a call for help, and a PLC's own line about one
 WRITE = (('maint', 'Maintenance'), ('turnover', 'Turnover meeting'), ('shift', 'Shift note'),
          ('label', 'Tote label problem'))
 LABELS = ('Tote label did not print', 'Tote label does not scan', 'Tote label has the wrong count',
@@ -332,8 +333,7 @@ def monitor_page(st, db, cfg, now):
 
 
 MENU = (('MONITOR', '/monitor'), ('REPORTS', '/reports'), ('MACHINES', '/machine'), ('LOG', '/log'),
-        ('SHIFT NOTE', '/shift'), ('AUDITS', '/audits'), ('FOLLOW-UPS', '/log?k=open'), ('CALLS', '/log?k=calls'),
-        ('VERSION INFO', '/version'))
+        ('SHIFT NOTE', '/shift'), ('AUDITS', '/audits'), ('FOLLOW-UPS', '/log?k=open'), ('VERSION INFO', '/version'))
 
 
 def page(cfg, on, who, body, now):
@@ -547,8 +547,11 @@ def entry(st, r, refs, words, now, silent_):
 
 
 def log_page(st, db, cfg, now, q, who, saved=None, error='', draft=None):
-    where, args = search(st, q)
-    total = db.execute('SELECT count(*) FROM log e').fetchone()[0]
+    """every entry but the calls for help: those are in Plasti-Page's own log. The database has them for MONITOR and the
+    reports"""
+    asked, args = search(st, q)
+    where = asked + ' AND NOT ' + CALLS
+    total = db.execute('SELECT count(*) FROM log e WHERE NOT ' + CALLS).fetchone()[0]
     found = db.execute('SELECT count(*) FROM log e WHERE ' + where, args).fetchone()[0]
     rows, more = a_page(db, where, args, q, '/log')
     refs, ids = {}, [r['id'] for r in rows]
@@ -567,8 +570,13 @@ def log_page(st, db, cfg, now, q, who, saved=None, error='', draft=None):
                 esc(q.get('q', '')), pick, kinds, esc(q.get('from', '')), esc(q.get('to', ''))))
     said = '<div class="box ok">Saved as %s.</div>' % number(saved) if saved else ''
     silent_ = {r[0] for r in db.execute('SELECT machine FROM stream WHERE heard<?', (now - S.QUIET_S,))}
-    listed = ''.join(entry(st, r, refs, words, now, silent_) for r in rows) or '<div class="card">Nothing found.</div>'
-    title = {'open': 'FOLLOW-UPS', 'calls': 'CALLS'}.get(q.get('k'), 'LOG')
+    listed = ''.join(entry(st, r, refs, words, now, silent_) for r in rows)
+    if not rows:                                          # (a call has a number too, so somebody may look for it here)
+        call = q.get('k') == 'calls' or db.execute('SELECT 1 FROM log e WHERE %s AND %s LIMIT 1' % (asked, CALLS),
+                                                   args).fetchone()
+        listed = '<div class="card">Nothing found.%s</div>' % (
+            ' The calls for help are in Plasti-Page\'s log.' if call else '')
+    title = 'FOLLOW-UPS' if q.get('k') == 'open' else 'LOG'
     left = '<div class="col grow"><div class="t">%s</div>%s%s<div class="mut">%s of %s, newest first.</div>%s%s</div>'
     left %= (title, find, said, format(found, ','), count(total, 'entry', 'entries'), listed, more)
     return page(cfg, title, who, left + write_form(st, db, cfg, now, q, who, error, draft or {}), now)

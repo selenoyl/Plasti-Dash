@@ -39,8 +39,9 @@ B. ON THE LAPTOP (AlmaLinux 8 or 9)
        sudo bash Plasti-Dash/server/install.sh
 
   Until a PLC and a board send something, every machine on it says NOT HOOKED UP YET: that is right. What works at
-  once: the sign-in with the names and passwords of Plasti-Page, the calls for help, LOG, SHIFT NOTE, FOLLOW-UPS and
-  the tote label problems. On SHIFT NOTE, set the plant's shifts first.
+  once: the sign-in with the names and passwords of Plasti-Page, the last calls for help on MONITOR, LOG, SHIFT NOTE,
+  FOLLOW-UPS and the tote label problems. On SHIFT NOTE, set the plant's shifts first. LOG has no calls for help in it:
+  those are in Plasti-Page's own log.
 
   To take it off again:  sudo systemctl disable --now p833-dash        (its database and settings stay)
 

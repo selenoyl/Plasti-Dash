@@ -3,7 +3,7 @@
 By Ethan Brady & Ryan Raikes
 
 The maintenance dashboard for the P833 machines. A screen on the floor shows which machines run, which are down and why.
-Behind a sign-in it keeps every fault, call for help, audit and note, and makes the weekly and monthly reports.
+Behind a sign-in it keeps every fault, audit and note, and makes the weekly and monthly reports.
 
 It runs on the Plasti-Page laptop, beside [Plasti-Page](https://github.com/selenoyl/Plasti-Page-), as a program of its
 own. Plasti-Page keeps doing the paging and is not touched.
@@ -31,8 +31,8 @@ own. Plasti-Page keeps doing the paging and is not touched.
 4. Sign in on the other pages with the name and password you use for Plasti-Page. On SHIFT NOTE, set the plant's shifts
    first.
 
-Until a board and a PLC send something, every machine says NOT HOOKED UP YET: that is right. The calls for help, the
-notes, the follow-ups, the tote label problems and the shift note work from the first minute.
+Until a board and a PLC send something, every machine says NOT HOOKED UP YET: that is right. The notes, the follow-ups,
+the tote label problems, the shift note and the last calls for help on MONITOR work from the first minute.
 
 **No internet on the laptop?** On another PC click Code, then Download ZIP, and bring the zip over by USB:
 
@@ -79,12 +79,12 @@ what to try.
 | MACHINES | no | One machine: its day as a strip, parts by the hour, what stopped it over 1, 7 or 30 days |
 | VERSION INFO | no | This program's version and date, the credits, each machine's PLC program, the boards |
 | REPORTS | yes | A week or a month: the worst problem presses first, what cost the most, did the fix work |
-| LOG | yes | Every fault, call, tote and audit, and people's notes: numbered, searchable, never deleted |
+| LOG | yes | Every fault, tote and audit, and people's notes: numbered, searchable, never deleted |
 | SHIFT NOTE | yes | A shift's numbers, its note to sign, the note before to read; the shifts are set here |
 | AUDITS | yes | Every machine's audit log, late ones first; by supervisor; tote label problems |
-| FOLLOW-UPS, CALLS | yes | The notes that still want something done; the calls for help |
+| FOLLOW-UPS | yes | The notes that still want something done |
 
-The pages with no sign-in show no person's name.
+The pages with no sign-in show no person's name. The log of the calls for help is Plasti-Page's own.
 
 ## What is in this folder
 

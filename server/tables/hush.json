@@ -3,7 +3,7 @@
  "id": 9,
  "name": "Hush Panel",
  "plc": "v19.0",
- "hmi": "v21.0",
+ "hmi": "v21.1",
  "sides": false,
  "counts_rejects": true,
  "words": {

@@ -3,7 +3,7 @@
  "id": 10,
  "name": "Camera Cover",
  "plc": "v9.0",
- "hmi": "v8.0",
+ "hmi": "v8.1",
  "sides": false,
  "counts_rejects": true,
  "words": {

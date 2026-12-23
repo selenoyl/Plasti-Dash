@@ -3,7 +3,7 @@
  "id": 8,
  "name": "A Pillar",
  "plc": "v5.0",
- "hmi": "v5.0",
+ "hmi": "v5.1",
  "sides": true,
  "counts_rejects": false,
  "words": {

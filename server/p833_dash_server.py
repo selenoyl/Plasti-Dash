@@ -41,7 +41,7 @@ import p833_dash_report as R  # noqa: E402
 import p833_dash_report_pages as RP  # noqa: E402
 import p833_dash_store as S  # noqa: E402
 
-VERSION, DATED = 'v1.0', '23 Dec 2026'                    # shown in VERSION INFO, and nowhere else
+VERSION, DATED = 'v1.1', '23 Dec 2026'                    # shown in VERSION INFO, and nowhere else
 LOG = logging.getLogger('p833-dash')
 
 BOARD_ID = re.compile(r'[A-Za-z0-9_-]{1,32}\Z')
@@ -225,7 +225,8 @@ class App:
 
     # --------------------------------------------------------------------------------------------- the paging's call log
     def read_calls(self):
-        """new lines of the paging program's calls.csv into the log. How far we are is kept with them, so none is taken
+        """new lines of the paging program's calls.csv into the database, for MONITOR and the reports; the LOG page does
+        not show them, Plasti-Page's own log does. How far we are is kept with them, so none is taken
         twice; a file that was begun anew is read from its top"""
         path = self.cfg['calls_file']
         if not path:

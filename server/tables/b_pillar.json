@@ -3,7 +3,7 @@
  "id": 12,
  "name": "B Pillar Upper",
  "plc": "v18.0",
- "hmi": "v12.0",
+ "hmi": "v12.1",
  "sides": true,
  "counts_rejects": true,
  "words": {
