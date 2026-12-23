@@ -1,0 +1,72 @@
+PLASTI-DASH, THE P833 MAINTENANCE DASHBOARD                              By Ethan Brady & Ryan Raikes
+
+One folder, two ways to start it:
+
+  A. ON A WINDOWS PC, TO TRY IT. It is the real program with a made-up floor behind it: twelve machines that do not
+     exist, with their PLCs and boards. It touches no PLC, no board and not the laptop. Nothing gets installed.
+  B. ON THE PLASTI-PAGE LAPTOP (AlmaLinux 8 or 9), FOR REAL. Plasti-Page stays on and is not touched.
+
+
+A. TO TRY IT (Windows)
+
+  1. Right-click the zip, Extract All, and open the new folder.
+  2. Double-click START. If Windows warns you: Run, or More info and then Run anyway.
+  3. Give it half a minute the first time: it makes up nine weeks of history. Then your browser opens the TEST PANEL.
+  4. Leave the black window open. Close it to stop. What you wrote is still there the next time.
+
+START FOR A TV does the same, and a TV or a phone on your network can open it too: the window says at which address.
+Windows asks once whether to let it through: allow it on private networks.
+START OVER throws away what was kept and makes up a new floor.
+On Linux or a Mac: python3 try/start.py
+
+
+B. ON THE LAPTOP (AlmaLinux 8 or 9)
+
+  1. Get it onto the laptop. With internet:
+
+       git clone https://github.com/selenoyl/Plasti-Dash ~/plasti-dash
+
+  2. Install it. It tries the new program first, sets it up beside Plasti-Page, and says at its end where to look:
+
+       sudo bash ~/plasti-dash/server/install.sh
+
+  A newer version later:  git -C ~/plasti-dash pull  and step 2 again. The settings and the database stay, and the old
+  program is kept in /root. The pages are on port 8834 of the laptop, Plasti-Page stays on 8833.
+
+  Without internet: copy the zip to your home folder with a USB stick, unpack it there, and install from that folder:
+
+       /usr/libexec/platform-python -m zipfile -e Plasti-Dash.zip .
+       sudo bash Plasti-Dash/server/install.sh
+
+  Until a PLC and a board send something, every machine on it says NOT HOOKED UP YET: that is right. What works at
+  once: the sign-in with the names and passwords of Plasti-Page, the calls for help, LOG, SHIFT NOTE, FOLLOW-UPS and
+  the tote label problems. On SHIFT NOTE, set the plant's shifts first.
+
+  To take it off again:  sudo systemctl disable --now p833-dash        (its database and settings stay)
+
+
+WHAT TO TRY (test panel in one window, MONITOR in another)
+
+  1. Pick a machine, FAULT ON. Its tile turns red in 5 to 15 seconds, and the bar at the bottom names the fault.
+     CLEAR IT, and it runs again: the machine says so by itself.
+  2. UNPLUG THE MACHINE, then 5 MINUTES AHEAD: NO SIGNAL. Then 1 HOUR AHEAD: INACTIVE. ALL BACK ON.
+  3. NOBODY AT IT, then 1 HOUR AHEAD: INACTIVE, as when the machine turns its lights off.
+  4. Everybody GOES HOME, then 1 HOUR AHEAD: the whole screen dims.
+  5. AUDIT DEADLINE MISSED: AUDIT LATE, until SUPERVISOR DOES THE AUDIT. Then RED RABBIT FAILS: it locks the machine.
+  6. CALL FOR HELP: it is on MONITOR at once.
+  7. WI-FI OUT, a few ONE GOOD PART, 5 MINUTES AHEAD, ALL BACK ON: nothing is lost, and the times are right.
+  8. LOG: sign in with any name and the password  test . Write a note, tick "It needs a follow-up", save: it is on
+     MONITOR until somebody closes it. Try the search: a word, a press ("press 27"), a name.
+  9. LOAD THE NEWEST PLC PROGRAM on FSP LH, then VERSION INFO.
+ 10. REPORTS: the week and the month, the worst presses first. Point at a bar to see its number. PRINT, FOR EXCEL.
+ 11. AUDITS: who does them on time and who does not, the Red Rabbits, the tote label problems.
+ 12. SHIFT NOTE: the shift's numbers, its note to sign, the note before to read. Its start times are set there too.
+ 13. LOG, a fault, WRITE WHAT WAS DONE: the month's report then says whether that fix held.
+ 14. WHAT WENT OVER ITS WIRE, at the bottom of the test panel: the shorthand each PLC sends, and what it says.
+
+A PLC says one thing after the other over its one wire: faults first, log lines last. So a line in LOG can take half
+a minute, and three minutes after a power-up, when the PLC says its whole list of supervisors first.
+
+
+Tell us what is wrong, missing or ugly. The test's log is log.txt, in the folder "Plasti-Dash test" under %LOCALAPPDATA%
+(type that into the address line of a folder window). On the laptop:  sudo journalctl -u p833-dash -n 30

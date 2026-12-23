@@ -1,0 +1,404 @@
+{
+ "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
+ "id": 12,
+ "name": "B Pillar Upper",
+ "plc": "v18.0",
+ "hmi": "v12.0",
+ "sides": true,
+ "counts_rejects": true,
+ "words": {
+  "LogK_Added": "Added supervisor ",
+  "LogK_Call": "Call for help: ",
+  "LogK_CallAud": "Supervisor, audit check-in",
+  "LogK_CallCam": "Maintenance, camera fault",
+  "LogK_CallMaint": "Maintenance",
+  "LogK_CallPack": "Packaging",
+  "LogK_CallQual": "Quality",
+  "LogK_CallRR": "Maintenance, Red Rabbit failed",
+  "LogK_CallSup": "Supervisor",
+  "LogK_CallTech": "Technician",
+  "LogK_Cell": "Cell",
+  "LogK_Check": "Audit ",
+  "LogK_CheckIn": "Audit",
+  "LogK_Colon": ":",
+  "LogK_Counted": ": counted ",
+  "LogK_Deadline": "Deadline ",
+  "LogK_Hr": " h",
+  "LogK_LH": "LH ",
+  "LogK_Maint": "Maintenance",
+  "LogK_Min": " min",
+  "LogK_Missed": " missed - cell held",
+  "LogK_NewCode": "New code for ",
+  "LogK_NoParts": " passed over: no parts",
+  "LogK_Notice": " passed over: under the notice",
+  "LogK_NoticeSet": "Notice set to ",
+  "LogK_Off": " off",
+  "LogK_OK": " - OK",
+  "LogK_On": " on",
+  "LogK_Operator": "Operator",
+  "LogK_Paren": " (",
+  "LogK_ParenEnd": ")",
+  "LogK_Plc": ", PLC ",
+  "LogK_PressP": " (press ",
+  "LogK_PressSet": "Press number set to ",
+  "LogK_Removed": "Removed supervisor ",
+  "LogK_Renamed": "Renamed ",
+  "LogK_RH": "RH ",
+  "LogK_RR": "Red Rabbit ",
+  "LogK_RRCaught": "Red Rabbit caught: ",
+  "LogK_RRClear": " lock cleared",
+  "LogK_RRClips": "clips",
+  "LogK_RRDl": " Red Rabbit",
+  "LogK_RRNoMatch": " failed: no match",
+  "LogK_RRNothing": " failed: nothing caught",
+  "LogK_RRNums": " 1 2 3 4 5 6",
+  "LogK_RRPassed": " passed",
+  "LogK_RRSkip": " skipped",
+  "LogK_RRSticker": "Red Rabbit sticker",
+  "LogK_Settings": "Settings",
+  "LogK_SetTo": " - set to ",
+  "LogK_SetTo2": " set to ",
+  "LogK_SkipOff": "Skip next audit cancelled",
+  "LogK_SkipOn1": "Skip next audit (",
+  "LogK_SkipOn2": ") on",
+  "LogK_Skipped": " skipped by maintenance",
+  "LogK_Slash": "/",
+  "LogK_Sp": " ",
+  "LogK_Sp2": "  ",
+  "LogK_Started": "Log started: program loaded",
+  "LogK_To": " to ",
+  "LogK_ToteNo": "Tote No: counted ",
+  "LogK_ToteSet": "Tote count set to ",
+  "LogK_Was": " (was ",
+  "LogK_Window": "Window set to ",
+  "T12_AM": " AM",
+  "T12_PM": " PM"
+ },
+ "alarms": {
+  "1": [
+   "down",
+   "Cycle stopped: master power was lost.",
+   "Ciclo detenido: se perdi\u00f3 la energ\u00eda principal."
+  ],
+  "2": [
+   "down",
+   "Platen did not go down in time.",
+   "La platina no baj\u00f3 a tiempo."
+  ],
+  "3": [
+   "down",
+   "Platen did not go up in time.",
+   "La platina no subi\u00f3 a tiempo."
+  ],
+  "4": [
+   "down",
+   "Platen: both sensors on.",
+   "Platina: los dos sensores activos."
+  ],
+  "5": [
+   "down",
+   "LH clamp did not go down in time.",
+   "El clamp LH no baj\u00f3 a tiempo."
+  ],
+  "6": [
+   "down",
+   "RH clamp did not go down in time.",
+   "El clamp RH no baj\u00f3 a tiempo."
+  ],
+  "7": [
+   "down",
+   "LH clamp did not go up in time.",
+   "El clamp LH no subi\u00f3 a tiempo."
+  ],
+  "8": [
+   "down",
+   "RH clamp did not go up in time.",
+   "El clamp RH no subi\u00f3 a tiempo."
+  ],
+  "9": [
+   "down",
+   "LH clamp: both sensors on.",
+   "Clamp LH: los dos sensores activos."
+  ],
+  "10": [
+   "down",
+   "RH clamp: both sensors on.",
+   "Clamp RH: los dos sensores activos."
+  ],
+  "11": [
+   "down",
+   "LH clip cylinder 1 did not go down in time.",
+   "El cilindro de clips LH 1 no baj\u00f3 a tiempo."
+  ],
+  "12": [
+   "down",
+   "LH clip cylinder 2 did not go down in time.",
+   "El cilindro de clips LH 2 no baj\u00f3 a tiempo."
+  ],
+  "13": [
+   "down",
+   "LH clip cylinder 3 did not go down in time.",
+   "El cilindro de clips LH 3 no baj\u00f3 a tiempo."
+  ],
+  "14": [
+   "down",
+   "RH clip cylinder 1 did not go down in time.",
+   "El cilindro de clips RH 1 no baj\u00f3 a tiempo."
+  ],
+  "15": [
+   "down",
+   "RH clip cylinder 2 did not go down in time.",
+   "El cilindro de clips RH 2 no baj\u00f3 a tiempo."
+  ],
+  "16": [
+   "down",
+   "RH clip cylinder 3 did not go down in time.",
+   "El cilindro de clips RH 3 no baj\u00f3 a tiempo."
+  ],
+  "17": [
+   "down",
+   "LH clip cylinder 1 did not go up in time.",
+   "El cilindro de clips LH 1 no subi\u00f3 a tiempo."
+  ],
+  "18": [
+   "down",
+   "LH clip cylinder 2 did not go up in time.",
+   "El cilindro de clips LH 2 no subi\u00f3 a tiempo."
+  ],
+  "19": [
+   "down",
+   "LH clip cylinder 3 did not go up in time.",
+   "El cilindro de clips LH 3 no subi\u00f3 a tiempo."
+  ],
+  "20": [
+   "down",
+   "RH clip cylinder 1 did not go up in time.",
+   "El cilindro de clips RH 1 no subi\u00f3 a tiempo."
+  ],
+  "21": [
+   "down",
+   "RH clip cylinder 2 did not go up in time.",
+   "El cilindro de clips RH 2 no subi\u00f3 a tiempo."
+  ],
+  "22": [
+   "down",
+   "RH clip cylinder 3 did not go up in time.",
+   "El cilindro de clips RH 3 no subi\u00f3 a tiempo."
+  ],
+  "23": [
+   "down",
+   "A clip cylinder has both sensors on.",
+   "Un cilindro de clips tiene los dos sensores activos."
+  ],
+  "24": [
+   "down",
+   "LH camera gave no answer.",
+   "La c\u00e1mara LH no respondi\u00f3."
+  ],
+  "25": [
+   "down",
+   "RH camera gave no answer.",
+   "La c\u00e1mara RH no respondi\u00f3."
+  ],
+  "26": [
+   "down",
+   "LH camera lost during the cycle.",
+   "Se perdi\u00f3 la c\u00e1mara LH en el ciclo."
+  ],
+  "27": [
+   "down",
+   "RH camera lost during the cycle.",
+   "Se perdi\u00f3 la c\u00e1mara RH en el ciclo."
+  ],
+  "31": [
+   "down",
+   "Platen not down with clips or clamps out.",
+   "Platina no abajo con clips o clamps afuera."
+  ],
+  "32": [
+   "down",
+   "A part lock did not close, or opened in the cycle.",
+   "Un seguro de pieza no cerr\u00f3 o se abri\u00f3 en el ciclo."
+  ],
+  "33": [
+   "down",
+   "Label printer error: check the printer, Cycle Start.",
+   "Error de la impresora: revise la impresora y accione el arranque."
+  ],
+  "34": [
+   "down",
+   "LH reader (.15) not answering: maintenance is called.",
+   "El lector LH (.15) no responde: se llama a mantenimiento."
+  ],
+  "35": [
+   "down",
+   "RH reader (.16) not answering: maintenance is called.",
+   "El lector RH (.16) no responde: se llama a mantenimiento."
+  ],
+  "36": [
+   "stop",
+   "LH label not read: check it, step out.",
+   "No se ley\u00f3 la etiqueta LH: rev\u00edsela y salga."
+  ],
+  "37": [
+   "stop",
+   "RH label not read: check it, step out.",
+   "No se ley\u00f3 la etiqueta RH: rev\u00edsela y salga."
+  ],
+  "38": [
+   "stop",
+   "Wrong label: fix it, step out.",
+   "Etiqueta incorrecta: corr\u00edjala y salga."
+  ],
+  "39": [
+   "down",
+   "Parts rejected: remove both; not home: maintenance is called.",
+   "Rechazadas: ret\u00edrelas; si no est\u00e1 en home: se llama a mantenimiento."
+  ],
+  "40": [
+   "down",
+   "Tote not confirmed: a supervisor's code or maintenance.",
+   "Contenedor no confirmado: c\u00f3digo de supervisor o mantenimiento."
+  ],
+  "41": [
+   "stop",
+   "Tote full: answer the tote question.",
+   "Contenedor lleno: conteste la pregunta del contenedor."
+  ],
+  "42": [
+   "down",
+   "Can't build the label code: check clock, supplier code, part numbers.",
+   "Sin c\u00f3digo de etiqueta: revise reloj, proveedor y n\u00fameros de parte."
+  ],
+  "43": [
+   "audit",
+   "Supervisor audit required: the cell holds before the next part.",
+   "Se requiere auditor\u00eda del supervisor antes de la siguiente pieza."
+  ],
+  "44": [
+   "note",
+   "Supervisor audit due within 30 minutes.",
+   "La auditor\u00eda del supervisor vence en 30 minutos o menos."
+  ],
+  "45": [
+   "note",
+   "PLC clock not set: the labels and the audit deadlines need it.",
+   "Reloj del PLC sin ajustar: las etiquetas y las auditor\u00edas lo necesitan."
+  ],
+  "46": [
+   "audit",
+   "Red Rabbit check required.",
+   "Se requiere la prueba del Conejo Rojo."
+  ],
+  "47": [
+   "down",
+   "Red Rabbit failed: locked, maintenance is called to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, se llama a mantenimiento para liberarla."
+  ],
+  "48": [
+   "step",
+   "Red Rabbit can't run with a bypass on (Maint and Eng menus).",
+   "El Conejo Rojo no puede correr con un bypass activo (men\u00fas Maint y Eng)."
+  ],
+  "49": [
+   "down",
+   "Pre-check locked: maintenance is called.",
+   "Pre-revisi\u00f3n bloqueada: se llama a mantenimiento."
+  ],
+  "50": [
+   "down",
+   "Post-check locked: maintenance is called.",
+   "Post-revisi\u00f3n bloqueada: se llama a mantenimiento."
+  ],
+  "51": [
+   "down",
+   "LH camera offline or not ready: check it.",
+   "C\u00e1mara LH fuera de l\u00ednea o no lista: rev\u00edsela."
+  ],
+  "52": [
+   "down",
+   "RH camera offline or not ready: check it.",
+   "C\u00e1mara RH fuera de l\u00ednea o no lista: rev\u00edsela."
+  ],
+  "53": [
+   "step",
+   "Master power is off: press MASTER POWER.",
+   "Energ\u00eda principal apagada: presione MASTER POWER."
+  ],
+  "54": [
+   "stop",
+   "Light curtain broken in a cycle: step out, Cycle Start resumes.",
+   "Cortina de luz interrumpida en el ciclo: salga y accione el arranque."
+  ],
+  "55": [
+   "down",
+   "LH part lock did not open: maintenance is called.",
+   "El seguro LH no abri\u00f3: se llama a mantenimiento."
+  ],
+  "56": [
+   "down",
+   "RH part lock did not open: maintenance is called.",
+   "El seguro RH no abri\u00f3: se llama a mantenimiento."
+  ],
+  "66": [
+   "down",
+   "LH reader (.15) not answering: call maintenance.",
+   "El lector LH (.15) no responde: llame a mantenimiento."
+  ],
+  "67": [
+   "down",
+   "RH reader (.16) not answering: call maintenance.",
+   "El lector RH (.16) no responde: llame a mantenimiento."
+  ],
+  "71": [
+   "down",
+   "Parts rejected: remove both; not home: call maintenance.",
+   "Rechazadas: ret\u00edrelas; si no est\u00e1 en home: llame a mantenimiento."
+  ],
+  "79": [
+   "down",
+   "Red Rabbit failed: locked, call maintenance to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, llame a mantenimiento para liberarla."
+  ],
+  "81": [
+   "down",
+   "Pre-check locked: call maintenance.",
+   "Pre-revisi\u00f3n bloqueada: llame a mantenimiento."
+  ],
+  "82": [
+   "down",
+   "Post-check locked: call maintenance.",
+   "Post-revisi\u00f3n bloqueada: llame a mantenimiento."
+  ],
+  "87": [
+   "down",
+   "LH part lock did not open: call maintenance.",
+   "El seguro LH no abri\u00f3: llame a mantenimiento."
+  ],
+  "88": [
+   "down",
+   "RH part lock did not open: call maintenance.",
+   "El seguro RH no abri\u00f3: llame a mantenimiento."
+  ],
+  "641": [
+   "stop",
+   "Pre-check failed, left part.",
+   "Pre-inspecci\u00f3n: falla la izquierda."
+  ],
+  "642": [
+   "stop",
+   "Pre-check failed, right part.",
+   "Pre-inspecci\u00f3n: falla la derecha."
+  ],
+  "643": [
+   "stop",
+   "Post-check failed, left part.",
+   "Post-inspecci\u00f3n: falla la izquierda."
+  ],
+  "644": [
+   "stop",
+   "Post-check failed, right part.",
+   "Post-inspecci\u00f3n: falla la derecha."
+  ]
+ }
+}

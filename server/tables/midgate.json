@@ -1,0 +1,430 @@
+{
+ "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
+ "id": 6,
+ "name": "Midgate Bridge",
+ "plc": "v14.0",
+ "hmi": "v9.0",
+ "sides": false,
+ "counts_rejects": true,
+ "words": {
+  "LogK_Added": "Added supervisor ",
+  "LogK_Call": "Call for help: ",
+  "LogK_CallAud": "Supervisor, audit check-in",
+  "LogK_CallCam": "Maintenance, camera fault",
+  "LogK_CallMaint": "Maintenance",
+  "LogK_CallPack": "Packaging",
+  "LogK_CallQual": "Quality",
+  "LogK_CallRR": "Maintenance, Red Rabbit failed",
+  "LogK_CallSup": "Supervisor",
+  "LogK_CallTech": "Technician",
+  "LogK_Cell": "Cell",
+  "LogK_Check": "Audit ",
+  "LogK_CheckIn": "Audit",
+  "LogK_Colon": ":",
+  "LogK_Counted": ": counted ",
+  "LogK_Deadline": "Deadline ",
+  "LogK_Hr": " h",
+  "LogK_MaintKey": "Maint key",
+  "LogK_Min": " min",
+  "LogK_Missed": " missed - cell held",
+  "LogK_NewCode": "New code for ",
+  "LogK_NoParts": " passed over: no parts",
+  "LogK_Notice": " passed over: under the notice",
+  "LogK_NoticeSet": "Notice set to ",
+  "LogK_OK": " - OK",
+  "LogK_Off": " off",
+  "LogK_On": " on",
+  "LogK_Operator": "Operator",
+  "LogK_Paren": " (",
+  "LogK_ParenEnd": ")",
+  "LogK_Plc": ", PLC ",
+  "LogK_PressP": " (press ",
+  "LogK_PressSet": "Press number set to ",
+  "LogK_RR": "Red Rabbit ",
+  "LogK_RRBird": "clip 1",
+  "LogK_RRCaught": "Red Rabbit caught: ",
+  "LogK_RRClear": " lock cleared",
+  "LogK_RRDl": " Red Rabbit",
+  "LogK_RRMetal": "clip 3",
+  "LogK_RRNoMatch": " failed: no match",
+  "LogK_RRNothing": " failed: nothing caught",
+  "LogK_RRPassed": " passed",
+  "LogK_RRSeal": "clip 4",
+  "LogK_RRSeat": "clip 2",
+  "LogK_RRSkip": " skipped",
+  "LogK_RRSticker": "Red Rabbit sticker",
+  "LogK_Removed": "Removed supervisor ",
+  "LogK_Renamed": "Renamed ",
+  "LogK_SetTo": " - set to ",
+  "LogK_SetTo2": " set to ",
+  "LogK_Settings": "Settings",
+  "LogK_SkipOff": "Skip next audit cancelled",
+  "LogK_SkipOn1": "Skip next audit (",
+  "LogK_SkipOn2": ") on",
+  "LogK_Skipped": " skipped by maintenance",
+  "LogK_Slash": "/",
+  "LogK_Sp": " ",
+  "LogK_Sp2": "  ",
+  "LogK_Started": "Log started: program loaded",
+  "LogK_To": " to ",
+  "LogK_ToteNo": "Tote No: counted ",
+  "LogK_ToteSet": "Tote count set to ",
+  "LogK_Was": " (was ",
+  "LogK_Window": "Window set to ",
+  "T12_AM": " AM",
+  "T12_Comma": ", ",
+  "T12_PM": " PM"
+ },
+ "alarms": {
+  "1": [
+   "down",
+   "System Fault: Low Air Pressure",
+   "Falla del sistema: baja presi\u00f3n de aire"
+  ],
+  "2": [
+   "down",
+   "System Fault: E-Stop Active",
+   "Falla del sistema: paro de emergencia activo"
+  ],
+  "3": [
+   "down",
+   "System Fault: Guard Door Not OK",
+   "Falla del sistema: puerta de guarda no OK"
+  ],
+  "4": [
+   "down",
+   "System Fault: Homing Failure",
+   "Falla del sistema: no regres\u00f3 a home"
+  ],
+  "33": [
+   "step",
+   "Air Pressure Low",
+   "Presi\u00f3n de aire baja"
+  ],
+  "34": [
+   "step",
+   "Guard Door is Open",
+   "Puerta de guarda abierta"
+  ],
+  "35": [
+   "step",
+   "E-Stop is Pressed",
+   "Paro de emergencia presionado"
+  ],
+  "36": [
+   "step",
+   "Light Curtain is not OK",
+   "Cortina de luz no OK"
+  ],
+  "65": [
+   "down",
+   "Left Part Lock Failed to Clamp",
+   "El clamp de la pieza izquierda no sujet\u00f3"
+  ],
+  "66": [
+   "down",
+   "Right Part Lock Failed to Clamp",
+   "El clamp de la pieza derecha no sujet\u00f3"
+  ],
+  "67": [
+   "down",
+   "Left Part Lock Failed to Unclamp",
+   "El clamp de la pieza izquierda no solt\u00f3"
+  ],
+  "68": [
+   "down",
+   "Right Part Lock Failed to Unclamp",
+   "El clamp de la pieza derecha no solt\u00f3"
+  ],
+  "73": [
+   "down",
+   "Left Camera (Clips 1 & 3) Did Not Respond. Check Camera",
+   "La c\u00e1mara izquierda (clips 1 y 3) no respondi\u00f3. Revise la c\u00e1mara"
+  ],
+  "74": [
+   "down",
+   "Right Camera (Clips 2 & 4) Did Not Respond. Check Camera",
+   "La c\u00e1mara derecha (clips 2 y 4) no respondi\u00f3. Revise la c\u00e1mara"
+  ],
+  "75": [
+   "down",
+   "Tray Camera (Cognex) Did Not Respond. Check Camera",
+   "La c\u00e1mara de la bandeja (Cognex) no respondi\u00f3. Revise la c\u00e1mara"
+  ],
+  "77": [
+   "down",
+   "Pre-Check Failed on Last Try: Parts Locked. Maintenance: Key to Manual, Acknowledge",
+   "Pre-revisi\u00f3n fall\u00f3. Piezas bloqueadas: esperan a mantenimiento"
+  ],
+  "78": [
+   "down",
+   "Post-Check Failed on Last Try: Parts Locked. Maintenance: Key to Manual, Acknowledge",
+   "Post-revisi\u00f3n fall\u00f3. Piezas bloqueadas: esperan a mantenimiento"
+  ],
+  "79": [
+   "down",
+   "Tote Count Not Confirmed. Machine Locked: Supervisor Code or Maintenance Key",
+   "Conteo del contenedor no confirmado. M\u00e1quina bloqueada: supervisor o llave"
+  ],
+  "81": [
+   "down",
+   "Red Rabbit Failed. Part Locked. Maintenance: Key to Manual, Then Acknowledge",
+   "Conejo Rojo fall\u00f3. Pieza bloqueada: espera a mantenimiento"
+  ],
+  "97": [
+   "step",
+   "Load Both Parts and Press Cycle Start",
+   "Cargue las dos piezas y accione el arranque"
+  ],
+  "98": [
+   "step",
+   "Ensure Both Parts Loaded then Press Cycle Start",
+   "Verifique que las dos piezas est\u00e9n cargadas y accione el arranque"
+  ],
+  "99": [
+   "stop",
+   "Pre-Check Failed: Clip Already on a Part. Fix, Then Press Cycle Start to Check Again",
+   "Fall\u00f3 la pre-revisi\u00f3n: la pieza ya tiene un clip. Corrija y accione el arranque"
+  ],
+  "100": [
+   "stop",
+   "Post-Check Failed: Fit Any Missing Clip, Then Press Cycle Start to Check Again",
+   "Fall\u00f3 la post-revisi\u00f3n: coloque el clip que falte y accione el arranque"
+  ],
+  "101": [
+   "step",
+   "Remove Both Completed Parts",
+   "Retire las dos piezas terminadas"
+  ],
+  "102": [
+   "stop",
+   "One or More Parts Rejected: E-Stop or Manual Mode. Remove Both Parts",
+   "Una o m\u00e1s piezas rechazadas: paro de emergencia o modo manual. Retire las dos piezas"
+  ],
+  "105": [
+   "down",
+   "Printer Error, check printer connection",
+   "Error de impresora; revise la conexi\u00f3n de la impresora"
+  ],
+  "106": [
+   "stop",
+   "Light Curtain broken during clamping, press acknowledge to continue sequence",
+   "Se interrumpi\u00f3 la cortina al sujetar; presione Acknowledge para continuar"
+  ],
+  "108": [
+   "step",
+   "Robot Bypassed: Install Clips Manually and Press Cycle Start",
+   "Robot en bypass: coloque los clips a mano y accione el arranque"
+  ],
+  "110": [
+   "step",
+   "Nest 1 Empty: Load Part",
+   "Nido 1 vac\u00edo: cargue la pieza"
+  ],
+  "111": [
+   "step",
+   "Nest 2 Empty: Load Part",
+   "Nido 2 vac\u00edo: cargue la pieza"
+  ],
+  "114": [
+   "stop",
+   "Cycle Interrupted: Press Cycle Start to Resume",
+   "Ciclo interrumpido: accione el arranque para continuar"
+  ],
+  "115": [
+   "stop",
+   "Tray Short: Refill Tray, then Press Cycle Start",
+   "Faltan clips en la bandeja: rell\u00e9nela y accione el arranque"
+  ],
+  "119": [
+   "stop",
+   "Tote Full: Answer the Tote Question on the Main Screen",
+   "Contenedor lleno: conteste la pregunta en la pantalla principal"
+  ],
+  "120": [
+   "stop",
+   "Label Not Printed. Check the Printer, Then Press Cycle Start to Retry",
+   "No se imprimi\u00f3 la etiqueta. Revise la impresora y accione el arranque"
+  ],
+  "121": [
+   "step",
+   "Put Label 1 on Part 1, Step Out and Press Cycle Start",
+   "Ponga la etiqueta 1 en la pieza 1, salga y accione el arranque"
+  ],
+  "122": [
+   "stop",
+   "Wrong Label. Fix the Label, Step Out and Press Cycle Start",
+   "Etiqueta incorrecta. Corrija la etiqueta, salga y accione el arranque"
+  ],
+  "123": [
+   "step",
+   "Put Label 2 on Part 2, Step Out and Press Cycle Start",
+   "Ponga la etiqueta 2 en la pieza 2, salga y accione el arranque"
+  ],
+  "124": [
+   "stop",
+   "Label Not Read. Check the Label, Step Out and Press Cycle Start",
+   "No se ley\u00f3 la etiqueta. Revise la etiqueta, salga y accione el arranque"
+  ],
+  "127": [
+   "stop",
+   "Light Curtain Was Broken. Press Acknowledge to Continue",
+   "Se interrumpi\u00f3 la cortina de luz. Presione Acknowledge para continuar"
+  ],
+  "128": [
+   "stop",
+   "Label Not Sent. Check the Printer (192.168.1.189) and Part Number",
+   "No se envi\u00f3 la etiqueta. Revise la impresora (192.168.1.189) y el n\u00famero de parte"
+  ],
+  "129": [
+   "down",
+   "Robot did not ACK Fault. Press Acknowledge Button",
+   "El robot no confirm\u00f3 la falla. Presione Acknowledge"
+  ],
+  "130": [
+   "down",
+   "Robot did not give the Command Enable Signal to PLC. Check Robot Status",
+   "El robot no dio la se\u00f1al Command Enable al PLC. Revise el robot"
+  ],
+  "131": [
+   "down",
+   "Robot did not give SNACK Signal to PLC. Check Robot Status",
+   "El robot no dio la se\u00f1al SNACK al PLC. Revise el robot"
+  ],
+  "137": [
+   "down",
+   "Robot did not Start PNS001 Properly. Check Robot Status",
+   "El robot no inici\u00f3 PNS001 bien. Revise el robot"
+  ],
+  "138": [
+   "down",
+   "Robot did not ACK Program Number Selection on Startup",
+   "El robot no confirm\u00f3 la selecci\u00f3n de programa al arrancar"
+  ],
+  "139": [
+   "down",
+   "Robot TP or Controller Enabled. Robot Must Be Homed Manually via TP",
+   "TP o controlador del robot habilitado. Lleve el robot a home con el TP"
+  ],
+  "140": [
+   "down",
+   "Robot Not Responding to New Program Number Selection",
+   "El robot no responde a la nueva selecci\u00f3n de programa"
+  ],
+  "141": [
+   "down",
+   "Robot Did not Make it Home",
+   "El robot no lleg\u00f3 a home"
+  ],
+  "153": [
+   "down",
+   "Robot Faulted, Check Teach Pendant",
+   "Robot en falla; revise el teach pendant"
+  ],
+  "161": [
+   "stop",
+   "Auto Sequence Waiting for Robot Ready for Program",
+   "La secuencia autom\u00e1tica espera que el robot est\u00e9 listo"
+  ],
+  "163": [
+   "stop",
+   "Robot Sequence Interrupted, Press Acknowledge to Continue",
+   "Secuencia del robot interrumpida; presione Acknowledge para continuar"
+  ],
+  "193": [
+   "note",
+   "Supervisor Audit Due Soon. See the Main Screen",
+   "Auditor\u00eda del supervisor pronto. Vea la pantalla principal"
+  ],
+  "194": [
+   "audit",
+   "Supervisor Audit Required. The Cell Holds Before the Next Part",
+   "Se requiere auditor\u00eda del supervisor. La celda se detiene antes de la siguiente pieza"
+  ],
+  "195": [
+   "stop",
+   "Supervisor Audit: Finish the Part in the Fixture, Then Count the Tote",
+   "Auditor\u00eda del supervisor: termine la pieza del fixture y cuente el contenedor"
+  ],
+  "196": [
+   "note",
+   "PLC Clock Not Set: Audit Deadlines Paused. Set the Date and Time",
+   "Reloj del PLC sin ajustar: auditor\u00edas en pausa. Ajuste la fecha y hora"
+  ],
+  "197": [
+   "audit",
+   "Red Rabbit Check Required. See the Main Screen",
+   "Se requiere la prueba del Conejo Rojo. Vea la pantalla principal"
+  ],
+  "198": [
+   "step",
+   "Red Rabbit: Insert the Red Rabbit, Then Cycle Start",
+   "Conejo Rojo: coloque el Conejo Rojo y accione el arranque"
+  ],
+  "199": [
+   "step",
+   "Red Rabbit: Supervisor, Confirm What the Cameras Found",
+   "Conejo Rojo: supervisor, confirme lo que encontraron las c\u00e1maras"
+  ],
+  "200": [
+   "step",
+   "Red Rabbit: Put the Sticker on the Red Rabbit, Step Out and Press Cycle Start",
+   "Conejo Rojo: ponga la etiqueta en el Conejo Rojo, salga y accione el arranque"
+  ],
+  "201": [
+   "step",
+   "Red Rabbit: Turn Every Bypass Off, Bypass Printer Too",
+   "Conejo Rojo: apague todos los bypass, tambi\u00e9n el de la impresora"
+  ],
+  "202": [
+   "stop",
+   "Red Rabbit Sticker Not Printed. Check the Printer, Then Cycle Start",
+   "No se imprimi\u00f3 la etiqueta del Conejo Rojo. Revise la impresora y accione el arranque"
+  ],
+  "204": [
+   "note",
+   "No Automatic Call Was Sent: Call Maintenance (CALL FOR HELP)",
+   "No se envi\u00f3 llamada autom\u00e1tica: llame a mantenimiento (PEDIR AYUDA)"
+  ],
+  "641": [
+   "stop",
+   "Pre-Check: Clip 1 Is Already on the Part",
+   "Pre-inspecci\u00f3n: el clip 1 ya est\u00e1 en la pieza"
+  ],
+  "642": [
+   "stop",
+   "Pre-Check: Clip 2 Is Already on the Part",
+   "Pre-inspecci\u00f3n: el clip 2 ya est\u00e1 en la pieza"
+  ],
+  "643": [
+   "stop",
+   "Pre-Check: Clip 3 Is Already on the Part",
+   "Pre-inspecci\u00f3n: el clip 3 ya est\u00e1 en la pieza"
+  ],
+  "644": [
+   "stop",
+   "Pre-Check: Clip 4 Is Already on the Part",
+   "Pre-inspecci\u00f3n: el clip 4 ya est\u00e1 en la pieza"
+  ],
+  "645": [
+   "stop",
+   "Post-Check: Clip 1 Missing",
+   "Post-inspecci\u00f3n: falta el clip 1"
+  ],
+  "646": [
+   "stop",
+   "Post-Check: Clip 2 Missing",
+   "Post-inspecci\u00f3n: falta el clip 2"
+  ],
+  "647": [
+   "stop",
+   "Post-Check: Clip 3 Missing",
+   "Post-inspecci\u00f3n: falta el clip 3"
+  ],
+  "648": [
+   "stop",
+   "Post-Check: Clip 4 Missing",
+   "Post-inspecci\u00f3n: falta el clip 4"
+  ]
+ }
+}

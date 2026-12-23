@@ -1,0 +1,3 @@
+{"_about": "The dashboard's settings for the test. By Ethan Brady & Ryan Raikes. The rest is set by start.py.",
+ "_shifts": "Three made-up shifts. SHIFT NOTE sets your own, and from then on these do not count any more.",
+ "shifts": [["1st shift", "06:00"], ["2nd shift", "14:00"], ["3rd shift", "22:00"]]}

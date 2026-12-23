@@ -1,0 +1,420 @@
+{
+ "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
+ "id": 8,
+ "name": "A Pillar",
+ "plc": "v5.0",
+ "hmi": "v5.0",
+ "sides": true,
+ "counts_rejects": false,
+ "words": {
+  "LogK_LH": "LH ",
+  "LogK_RH": "RH ",
+  "LogK_RRClip": "green clip",
+  "LogK_RRTether": "tether",
+  "LogK_Added": "Added supervisor ",
+  "LogK_Call": "Call for help: ",
+  "LogK_CallAud": "Supervisor, audit check-in",
+  "LogK_CallCam": "Maintenance, camera fault",
+  "LogK_CallMaint": "Maintenance",
+  "LogK_CallPack": "Packaging",
+  "LogK_CallQual": "Quality",
+  "LogK_CallRR": "Maintenance, Red Rabbit failed",
+  "LogK_CallSup": "Supervisor",
+  "LogK_CallTech": "Technician",
+  "LogK_Cell": "Cell",
+  "LogK_Check": "Audit ",
+  "LogK_CheckIn": "Audit",
+  "LogK_Colon": ":",
+  "LogK_Counted": ": counted ",
+  "LogK_Deadline": "Deadline ",
+  "LogK_Hr": " h",
+  "LogK_MaintKey": "Maint key",
+  "LogK_Min": " min",
+  "LogK_Missed": " missed - cell held",
+  "LogK_NewCode": "New code for ",
+  "LogK_NoParts": " passed over: no parts",
+  "LogK_Notice": " passed over: under the notice",
+  "LogK_NoticeSet": "Notice set to ",
+  "LogK_OK": " - OK",
+  "LogK_Off": " off",
+  "LogK_On": " on",
+  "LogK_Operator": "Operator",
+  "LogK_Paren": " (",
+  "LogK_ParenEnd": ")",
+  "LogK_Plc": ", PLC ",
+  "LogK_PressP": " (press ",
+  "LogK_PressSet": "Press number set to ",
+  "LogK_RR": "Red Rabbit ",
+  "LogK_RRCaught": "Red Rabbit caught: ",
+  "LogK_RRClear": " lock cleared",
+  "LogK_RRDl": " Red Rabbit",
+  "LogK_RRNoMatch": " failed: no match",
+  "LogK_RRNothing": " failed: nothing caught",
+  "LogK_RRPassed": " passed",
+  "LogK_RRSkip": " skipped",
+  "LogK_RRSticker": "Red Rabbit sticker",
+  "LogK_Removed": "Removed supervisor ",
+  "LogK_Renamed": "Renamed ",
+  "LogK_SetTo": " - set to ",
+  "LogK_SetTo2": " set to ",
+  "LogK_Settings": "Settings",
+  "LogK_SkipOff": "Skip next audit cancelled",
+  "LogK_SkipOn1": "Skip next audit (",
+  "LogK_SkipOn2": ") on",
+  "LogK_Skipped": " skipped by maintenance",
+  "LogK_Slash": "/",
+  "LogK_Sp": " ",
+  "LogK_Sp2": "  ",
+  "LogK_Started": "Log started: program loaded",
+  "LogK_To": " to ",
+  "LogK_ToteNo": "Tote No: counted ",
+  "LogK_ToteSet": "Tote count set to ",
+  "LogK_Was": " (was ",
+  "LogK_Window": "Window set to ",
+  "T12_AM": " AM",
+  "T12_Comma": ", ",
+  "T12_PM": " PM"
+ },
+ "alarms": {
+  "1": [
+   "down",
+   "Camera (IV4) Not Connected. Check Its Cable and Power",
+   "C\u00e1mara (IV4) sin conexi\u00f3n. Revise su cable y alimentaci\u00f3n"
+  ],
+  "2": [
+   "down",
+   "Nest Valves (SMC Wireless) Not Connected",
+   "V\u00e1lvulas del nido (SMC inal\u00e1mbrico) sin conexi\u00f3n"
+  ],
+  "5": [
+   "down",
+   "Label Reader Not Connected. Check Its Cable and Power",
+   "Lector de etiquetas sin conexi\u00f3n. Revise su cable y alimentaci\u00f3n"
+  ],
+  "6": [
+   "down",
+   "Box Reader Not Connected. Check Its Cable and Power",
+   "Lector de cajas sin conexi\u00f3n. Revise su cable y alimentaci\u00f3n"
+  ],
+  "29": [
+   "down",
+   "System Fault: Gate Open",
+   "Falla del sistema: puerta abierta"
+  ],
+  "30": [
+   "down",
+   "System Fault: E-Stop Active",
+   "Falla del sistema: paro de emergencia activo"
+  ],
+  "31": [
+   "down",
+   "System Fault: Low Air Pressure",
+   "Falla del sistema: baja presi\u00f3n de aire"
+  ],
+  "33": [
+   "step",
+   "Load Both Parts with Green Clips and Tethers, Step Out and Swipe",
+   "Cargue las dos piezas con sus clips verdes y correas, salga y pase la mano"
+  ],
+  "34": [
+   "step",
+   "LH Only: Load It with Its Green Clip and Tether, Step Out and Swipe",
+   "Solo izquierda: cargue la pieza con su clip verde y correa, salga y pase la mano"
+  ],
+  "35": [
+   "step",
+   "RH Only: Load It with Its Green Clip and Tether, Step Out and Swipe",
+   "Solo derecha: cargue la pieza con su clip verde y correa, salga y pase la mano"
+  ],
+  "36": [
+   "step",
+   "Step Out and Swipe: a Clamp Has to Move",
+   "Salga y pase la mano: un sujetador tiene que moverse"
+  ],
+  "37": [
+   "stop",
+   "The Clamps Did Not Close: Seat the Parts, Step Out and Swipe Again",
+   "Los sujetadores no cerraron: asiente las piezas, salga y pase la mano otra vez"
+  ],
+  "38": [
+   "stop",
+   "No Box Label Read: Put the Component Boxes at the Reader",
+   "No se ley\u00f3 la caja: ponga las cajas de componentes frente al lector"
+  ],
+  "43": [
+   "step",
+   "Post-Check Running",
+   "Post-revisi\u00f3n en proceso"
+  ],
+  "46": [
+   "down",
+   "LOCKED: Post-Check Failed. Call Maintenance",
+   "BLOQUEADA: la post-revisi\u00f3n fall\u00f3. Llame a mantenimiento"
+  ],
+  "48": [
+   "step",
+   "Take the LH Part to the LH Tote",
+   "Lleve la pieza izquierda al contenedor izquierdo"
+  ],
+  "49": [
+   "step",
+   "Take the RH Part to the RH Tote",
+   "Lleve la pieza derecha al contenedor derecho"
+  ],
+  "50": [
+   "stop",
+   "Take the Parts Out of the Nest: Rejects (the Cycle Was Stopped)",
+   "Saque las piezas del nido: rechazos (se detuvo el ciclo)"
+  ],
+  "52": [
+   "down",
+   "Opti-Touch Inputs Disagree (IN 2 / IN 4): Call Maintenance",
+   "Las entradas del opti-touch no coinciden (IN 2 / IN 4): llame a mantenimiento"
+  ],
+  "53": [
+   "down",
+   "LH Clamp Not at Its End: Check Its Sensors and Air",
+   "Sujetador izquierdo fuera de posici\u00f3n: revise sensores y aire"
+  ],
+  "54": [
+   "down",
+   "RH Clamp Not at Its End: Check Its Sensors and Air",
+   "Sujetador derecho fuera de posici\u00f3n: revise sensores y aire"
+  ],
+  "55": [
+   "down",
+   "Table Not in Position (Nest 4 at Station 1): Call Maintenance",
+   "Mesa fuera de posici\u00f3n (nido 4 en la estaci\u00f3n 1): llame a mantenimiento"
+  ],
+  "56": [
+   "stop",
+   "One Side Only: the Other Side of the Nest Must Be Empty",
+   "Un solo lado: el otro lado del nido debe estar vac\u00edo"
+  ],
+  "57": [
+   "down",
+   "Tote Locked: Supervisor's Code (or Key to Manual), Then Count Both",
+   "Contenedor bloqueado: c\u00f3digo de supervisor (o llave a manual); cuente los dos"
+  ],
+  "58": [
+   "step",
+   "A Check Is Bypassed (Maint and Eng Menus)",
+   "Una revisi\u00f3n est\u00e1 en bypass (men\u00fas de mantenimiento e ingenier\u00eda)"
+  ],
+  "59": [
+   "step",
+   "Printing the Label",
+   "Imprimiendo la etiqueta"
+  ],
+  "67": [
+   "stop",
+   "Label Not Read. Check the Label, Step Out and Swipe",
+   "No se ley\u00f3 la etiqueta. Revise la etiqueta, salga y pase la mano"
+  ],
+  "71": [
+   "down",
+   "Camera: Refused the Program Switch (Warning 64). Swipe to Retry",
+   "C\u00e1mara: rechaz\u00f3 el cambio de programa (aviso 64). Pase la mano otra vez"
+  ],
+  "75": [
+   "down",
+   "Camera: No Answer to the Program Switch. Check It, Then Swipe",
+   "C\u00e1mara: no respondi\u00f3 al cambio de programa. Rev\u00edsela y pase la mano"
+  ],
+  "79": [
+   "down",
+   "Camera Not Responding. Swipe to Retry",
+   "La c\u00e1mara no responde. Pase la mano para reintentar"
+  ],
+  "87": [
+   "stop",
+   "Tote Full: Answer the Tote Question on the Main Screen",
+   "Contenedor lleno: conteste la pregunta en la pantalla principal"
+  ],
+  "88": [
+   "stop",
+   "Label Not Printed. Check the Printer and Swipe to Retry",
+   "No se imprimi\u00f3 la etiqueta. Revise la impresora y pase la mano para reintentar"
+  ],
+  "89": [
+   "step",
+   "Put the Label on the Part, Step Out and Swipe",
+   "Ponga la etiqueta en la pieza, salga y pase la mano"
+  ],
+  "90": [
+   "stop",
+   "Wrong Label. Fix the Label, Step Out and Swipe",
+   "Etiqueta incorrecta. Corrija la etiqueta, salga y pase la mano"
+  ],
+  "91": [
+   "down",
+   "Camera: Offline. Check Its Cable and Power",
+   "C\u00e1mara: fuera de l\u00ednea. Revise su cable y alimentaci\u00f3n"
+  ],
+  "92": [
+   "down",
+   "Camera: Not in Run Mode. Put It in Run Mode",
+   "C\u00e1mara: no est\u00e1 en modo Run. P\u00f3ngala en modo Run"
+  ],
+  "93": [
+   "down",
+   "Camera: Did Not Switch to the Program the Check Needs",
+   "C\u00e1mara: no cambi\u00f3 al programa que necesita la revisi\u00f3n"
+  ],
+  "94": [
+   "down",
+   "Camera: No Answer to the Trigger. Check the Camera",
+   "C\u00e1mara: no respondi\u00f3 al disparo. Revise la c\u00e1mara"
+  ],
+  "95": [
+   "step",
+   "Step Out and Swipe to Open the Clamp",
+   "Salga y pase la mano para abrir el sujetador"
+  ],
+  "96": [
+   "stop",
+   "Label Not Sent. Check the Printer (192.168.110.189) and Part Number",
+   "Etiqueta no enviada: revise la impresora (192.168.110.189) y el n\u00famero de parte"
+  ],
+  "97": [
+   "step",
+   "Checking the Label (Camera)",
+   "Revisando la etiqueta (c\u00e1mara)"
+  ],
+  "98": [
+   "stop",
+   "Label Not Seen: Put the LH Label on the LH Part, Step Out and Swipe",
+   "No se ve la etiqueta: p\u00f3ngala en la pieza izquierda, salga y pase la mano"
+  ],
+  "99": [
+   "stop",
+   "Label Not Seen: Put the RH Label on the RH Part, Step Out and Swipe",
+   "No se ve la etiqueta: p\u00f3ngala en la pieza derecha, salga y pase la mano"
+  ],
+  "100": [
+   "down",
+   "LOCKED: the Label Is on the Wrong Part. Call Maintenance",
+   "BLOQUEADO: la etiqueta est\u00e1 en la pieza equivocada. Llame a mantenimiento"
+  ],
+  "103": [
+   "stop",
+   "Box 2 Label Not Read: Put the Second Component Box at the Reader",
+   "No se ley\u00f3 la caja 2: ponga la segunda caja de componentes frente al lector"
+  ],
+  "104": [
+   "stop",
+   "Box 1: Not Its Part Number. Check the Box (Parameters)",
+   "Caja 1: no es su n\u00famero de parte. Revise la caja (par\u00e1metros)"
+  ],
+  "105": [
+   "stop",
+   "Box 2: Not Its Part Number. Check the Box (Parameters)",
+   "Caja 2: no es su n\u00famero de parte. Revise la caja (par\u00e1metros)"
+  ],
+  "107": [
+   "note",
+   "Supervisor Audit Due Soon. See the Main Screen",
+   "Auditor\u00eda del supervisor pronto. Vea la pantalla principal"
+  ],
+  "108": [
+   "audit",
+   "Supervisor Audit Required. The Cell Holds Before the Next Parts",
+   "Falta la auditor\u00eda del supervisor: la celda se detiene antes de seguir"
+  ],
+  "109": [
+   "stop",
+   "Supervisor Audit: Finish the Parts in the Nest, Then Count the Totes",
+   "Auditor\u00eda del supervisor: termine las piezas del nido y cuente los contenedores"
+  ],
+  "110": [
+   "note",
+   "PLC Clock Not Set: Audit Deadlines Paused. Set the Date and Time",
+   "Reloj del PLC sin ajustar: auditor\u00edas en pausa. Ajuste la fecha y hora"
+  ],
+  "111": [
+   "audit",
+   "Red Rabbit Check Required. See the Main Screen",
+   "Se requiere la prueba del Conejo Rojo. Vea la pantalla principal"
+  ],
+  "112": [
+   "step",
+   "Red Rabbit: Put the Red Rabbits in the Nest, Step Out and Swipe",
+   "Conejo Rojo: coloque los Conejos Rojos en el nido, salga y pase la mano"
+  ],
+  "113": [
+   "step",
+   "Red Rabbit: Supervisor, Confirm What the Camera Found",
+   "Conejo Rojo: supervisor, confirme lo que encontr\u00f3 la c\u00e1mara"
+  ],
+  "114": [
+   "step",
+   "Red Rabbit: Put the Sticker on the LH Red Rabbit, Step Out and Swipe",
+   "Conejo Rojo izquierdo: p\u00f3ngale la etiqueta, salga y pase la mano"
+  ],
+  "115": [
+   "step",
+   "Red Rabbit: Turn Every Bypass Off (Maint and Eng Menus)",
+   "Conejo Rojo: apague todos los bypass (men\u00fas de mantenimiento e ingenier\u00eda)"
+  ],
+  "116": [
+   "stop",
+   "Red Rabbit Sticker Not Printed. Check the Printer, Then Swipe",
+   "No se imprimi\u00f3 la etiqueta del Conejo Rojo. Revise la impresora y pase la mano"
+  ],
+  "117": [
+   "step",
+   "Red Rabbit: Put the Sticker on the RH Red Rabbit, Step Out and Swipe",
+   "Conejo Rojo derecho: p\u00f3ngale la etiqueta, salga y pase la mano"
+  ],
+  "118": [
+   "down",
+   "LOCKED: Red Rabbit Failed. Maintenance Called: Key to Manual",
+   "BLOQUEADA: Conejo Rojo fall\u00f3. Mantenimiento llamado: llave a manual"
+  ],
+  "119": [
+   "step",
+   "Red Rabbit Passed: Take the LH Red Rabbit Out (Not to the Tote)",
+   "Conejo Rojo pas\u00f3: saque el Conejo Rojo izquierdo (no al contenedor)"
+  ],
+  "120": [
+   "step",
+   "Red Rabbit Passed: Take the RH Red Rabbit Out (Not to the Tote)",
+   "Conejo Rojo pas\u00f3: saque el Conejo Rojo derecho (no al contenedor)"
+  ],
+  "121": [
+   "stop",
+   "LH Green Clip Not Seen: Check It, Step Out and Swipe",
+   "No se ve el clip verde izquierdo: rev\u00edselo, salga y pase la mano"
+  ],
+  "122": [
+   "stop",
+   "LH Airbag Tether Not Seen: Check It, Step Out and Swipe",
+   "No se ve la correa negra izquierda: rev\u00edsela, salga y pase la mano"
+  ],
+  "123": [
+   "stop",
+   "RH Green Clip Not Seen: Check It, Step Out and Swipe",
+   "No se ve el clip verde derecho: rev\u00edselo, salga y pase la mano"
+  ],
+  "124": [
+   "stop",
+   "RH Airbag Tether Not Seen: Check It, Step Out and Swipe",
+   "No se ve la correa negra derecha: rev\u00edsela, salga y pase la mano"
+  ],
+  "125": [
+   "down",
+   "LOCKED: Red Rabbit Failed. Call Maintenance: Key to Manual",
+   "BLOQUEADA: Conejo Rojo fall\u00f3. Llame a mantenimiento: llave a manual"
+  ],
+  "126": [
+   "stop",
+   "RH Part Already Has a Label: Take It Off, Step Out and Swipe",
+   "La pieza derecha ya tiene etiqueta: qu\u00edtela, salga y pase la mano"
+  ],
+  "127": [
+   "stop",
+   "LH Part Still in the Nest with Its Label: Take It Out, Then Swipe",
+   "La pieza izquierda sigue en el nido con su etiqueta: s\u00e1quela y pase la mano"
+  ]
+ }
+}

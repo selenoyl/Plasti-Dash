@@ -1,0 +1,286 @@
+{
+ "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
+ "id": 11,
+ "name": "Drain Plug",
+ "plc": "v9.0",
+ "hmi": "v5.1",
+ "sides": false,
+ "counts_rejects": true,
+ "words": {
+  "LogK_Slash": "/",
+  "LogK_Sp": " ",
+  "LogK_Colon": ":",
+  "T12_AM": " AM",
+  "T12_PM": " PM",
+  "LogK_Added": "Added supervisor ",
+  "LogK_Call": "Call for help: ",
+  "LogK_CallAud": "Supervisor, audit check-in",
+  "LogK_CallCam": "Maintenance, camera fault",
+  "LogK_CallMaint": "Maintenance",
+  "LogK_CallPack": "Packaging",
+  "LogK_CallQual": "Quality",
+  "LogK_CallRR": "Maintenance, Red Rabbit failed",
+  "LogK_CallSup": "Supervisor",
+  "LogK_CallTech": "Technician",
+  "LogK_Cell": "Cell",
+  "LogK_Check": "Audit ",
+  "LogK_CheckIn": "Audit",
+  "LogK_Counted": ": counted ",
+  "LogK_Deadline": "Deadline ",
+  "LogK_Hr": " h",
+  "LogK_Maint": "Maintenance",
+  "LogK_Min": " min",
+  "LogK_Missed": " missed - cell held",
+  "LogK_NewCode": "New code for ",
+  "LogK_NoParts": " passed over: no parts",
+  "LogK_Notice": " passed over: under the notice",
+  "LogK_NoticeSet": "Notice set to ",
+  "LogK_OK": " - OK",
+  "LogK_Off": " off",
+  "LogK_On": " on",
+  "LogK_Operator": "Operator",
+  "LogK_Paren": " (",
+  "LogK_ParenEnd": ")",
+  "LogK_Plc": ", PLC ",
+  "LogK_PressP": " (press ",
+  "LogK_PressSet": "Press number set to ",
+  "LogK_RR": "Red Rabbit ",
+  "LogK_RRCaught": "Red Rabbit caught: ",
+  "LogK_RRClear": " lock cleared",
+  "LogK_RRClips": "the foam",
+  "LogK_RRDl": " Red Rabbit",
+  "LogK_RRNoMatch": " failed: no match",
+  "LogK_RRNothing": " failed: nothing caught",
+  "LogK_RRPassed": " passed",
+  "LogK_RRSkip": " skipped",
+  "LogK_RRSticker": "Red Rabbit sticker",
+  "LogK_Removed": "Removed supervisor ",
+  "LogK_Renamed": "Renamed ",
+  "LogK_SetTo": " - set to ",
+  "LogK_SetTo2": " set to ",
+  "LogK_Settings": "Settings",
+  "LogK_SkipOff": "Skip next audit cancelled",
+  "LogK_SkipOn1": "Skip next audit (",
+  "LogK_SkipOn2": ") on",
+  "LogK_Skipped": " skipped by maintenance",
+  "LogK_Sp2": "  ",
+  "LogK_Started": "Log started: program loaded",
+  "LogK_To": " to ",
+  "LogK_ToteNo": "Tote No: counted ",
+  "LogK_ToteSet": "Tote count set to ",
+  "LogK_Was": " (was ",
+  "LogK_Window": "Window set to "
+ },
+ "alarms": {
+  "5": [
+   "stop",
+   "Fault 5: right part only, the left part missing.",
+   "Falla 5: solo la pieza derecha, falta la izquierda."
+  ],
+  "33": [
+   "down",
+   "Label printer error: check the printer (.189).",
+   "Error de la impresora: revise la impresora (.189)."
+  ],
+  "34": [
+   "down",
+   "Reader (.188) not answering: maintenance is called.",
+   "El lector (.188) no responde: se llama a mantenimiento."
+  ],
+  "35": [
+   "down",
+   "A camera did not answer the check: maintenance is called.",
+   "Una c\u00e1mara no respondi\u00f3 a la revisi\u00f3n: se llama a mantenimiento."
+  ],
+  "36": [
+   "down",
+   "The press didn't advance in 6 s: maintenance is called.",
+   "La prensa no avanz\u00f3 en 6 s: se llama a mantenimiento."
+  ],
+  "37": [
+   "down",
+   "The press didn't return in 6 s: maintenance is called.",
+   "La prensa no regres\u00f3 en 6 s: se llama a mantenimiento."
+  ],
+  "38": [
+   "stop",
+   "Wrong label: put the right one on, read it again.",
+   "Etiqueta incorrecta: ponga la correcta y l\u00e9ala de nuevo."
+  ],
+  "39": [
+   "down",
+   "Parts rejected: remove both; lock shut: maintenance is called.",
+   "Rechazadas: ret\u00edrelas; seguro cerrado: se llama a mantenimiento."
+  ],
+  "40": [
+   "down",
+   "Tote not confirmed: a supervisor's code or maintenance.",
+   "Contenedor no confirmado: c\u00f3digo de supervisor o mantenimiento."
+  ],
+  "41": [
+   "stop",
+   "Tote full: answer the tote question.",
+   "Contenedor lleno: conteste la pregunta del contenedor."
+  ],
+  "42": [
+   "down",
+   "Can't build the label code: check clock, supplier code, part number.",
+   "Sin c\u00f3digo de etiqueta: revise reloj, proveedor y n\u00famero de parte."
+  ],
+  "43": [
+   "audit",
+   "Supervisor audit required: the cell holds before the next part.",
+   "Se requiere auditor\u00eda del supervisor antes de la siguiente pieza."
+  ],
+  "44": [
+   "note",
+   "Supervisor audit due within 30 minutes.",
+   "La auditor\u00eda del supervisor vence en 30 minutos o menos."
+  ],
+  "45": [
+   "note",
+   "PLC clock not set: the labels need it (Date & Time).",
+   "Reloj del PLC sin ajustar: las etiquetas lo necesitan (Fecha y hora)."
+  ],
+  "46": [
+   "audit",
+   "Red Rabbit check required.",
+   "Se requiere la prueba del Conejo Rojo."
+  ],
+  "47": [
+   "down",
+   "Red Rabbit failed: locked, maintenance is called to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, se llama a mantenimiento."
+  ],
+  "48": [
+   "step",
+   "Red Rabbit can't run with a bypass on.",
+   "El Conejo Rojo no puede correr con un bypass activo."
+  ],
+  "49": [
+   "note",
+   "PLC clock not set: the audit deadlines need it.",
+   "Reloj del PLC sin ajustar: las auditor\u00edas lo necesitan."
+  ],
+  "50": [
+   "down",
+   "Left camera (.52) not connected.",
+   "La c\u00e1mara izquierda (.52) no est\u00e1 conectada."
+  ],
+  "51": [
+   "down",
+   "Right camera (.53) not connected.",
+   "La c\u00e1mara derecha (.53) no est\u00e1 conectada."
+  ],
+  "53": [
+   "step",
+   "Master power is off: press MASTER POWER.",
+   "Energ\u00eda principal apagada: presione MASTER POWER."
+  ],
+  "54": [
+   "stop",
+   "Stopped in a move: clear the curtain, press Cycle Start.",
+   "Detenida en un movimiento: despeje la cortina y accione el arranque."
+  ],
+  "55": [
+   "down",
+   "HOME / RESET did not finish: not home after 3 s.",
+   "HOME / RESET no termin\u00f3: no lleg\u00f3 a home en 3 s."
+  ],
+  "56": [
+   "down",
+   "Parts not taken out in 2 min: fault, call maintenance.",
+   "Piezas sin retirar en 2 min: falla, llame a mantenimiento."
+  ],
+  "57": [
+   "down",
+   "Plate fault: both switches on (IN 10, IN 11).",
+   "Falla del cilindro: ambos sensores activos (IN 10, IN 11)."
+  ],
+  "58": [
+   "stop",
+   "Cycle Start pressed, plate not home: press HOME / RESET.",
+   "Arranque accionado fuera de home: presione HOME / RESET."
+  ],
+  "59": [
+   "stop",
+   "Right part taken out first: fault, press HOME / RESET.",
+   "Pieza derecha retirada primero: falla, presione HOME / RESET."
+  ],
+  "60": [
+   "down",
+   "Foam stayed in the left nest: remove it, call maintenance.",
+   "Qued\u00f3 espuma en el nido izquierdo: ret\u00edrela, llame a mantenimiento."
+  ],
+  "61": [
+   "down",
+   "Foam stayed in the right nest: remove it, call maintenance.",
+   "Qued\u00f3 espuma en el nido derecho: ret\u00edrela, llame a mantenimiento."
+  ],
+  "65": [
+   "note",
+   "Left nest: yellow and red asked at once; yellow shown.",
+   "Nido izquierdo: amarillo y rojo a la vez; se ve amarillo."
+  ],
+  "66": [
+   "note",
+   "Left nest: yellow and green asked at once; yellow shown.",
+   "Nido izquierdo: amarillo y verde a la vez; se ve amarillo."
+  ],
+  "67": [
+   "note",
+   "Left nest: red and green asked at once; red shown.",
+   "Nido izquierdo: rojo y verde a la vez; se ve rojo."
+  ],
+  "68": [
+   "note",
+   "Right nest: yellow and red asked at once; yellow shown.",
+   "Nido derecho: amarillo y rojo a la vez; se ve amarillo."
+  ],
+  "69": [
+   "note",
+   "Right nest: yellow and green asked at once; yellow shown.",
+   "Nido derecho: amarillo y verde a la vez; se ve amarillo."
+  ],
+  "70": [
+   "note",
+   "Right nest: red and green asked at once; red shown.",
+   "Nido derecho: rojo y verde a la vez; se ve rojo."
+  ],
+  "97": [
+   "down",
+   "The plate is not home: check its two switches.",
+   "El cilindro no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "641": [
+   "stop",
+   "Pre-check failed, left part.",
+   "Pre-inspecci\u00f3n: falla la izquierda."
+  ],
+  "642": [
+   "stop",
+   "Pre-check failed, right part.",
+   "Pre-inspecci\u00f3n: falla la derecha."
+  ],
+  "643": [
+   "stop",
+   "Post-check failed, left part.",
+   "Post-inspecci\u00f3n: falla la izquierda."
+  ],
+  "644": [
+   "stop",
+   "Post-check failed, right part.",
+   "Post-inspecci\u00f3n: falla la derecha."
+  ],
+  "645": [
+   "down",
+   "Pre-check locked: maintenance is called.",
+   "Pre-inspecci\u00f3n bloqueada: se llama a mantenimiento."
+  ],
+  "646": [
+   "down",
+   "Post-check locked: maintenance is called.",
+   "Post-inspecci\u00f3n bloqueada: se llama a mantenimiento."
+  ]
+ }
+}

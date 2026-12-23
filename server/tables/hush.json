@@ -1,0 +1,552 @@
+{
+ "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
+ "id": 9,
+ "name": "Hush Panel",
+ "plc": "v19.0",
+ "hmi": "v21.0",
+ "sides": false,
+ "counts_rejects": true,
+ "words": {
+  "T12_AM": " AM",
+  "T12_PM": " PM",
+  "LogK_Colon": ":",
+  "LogK_Slash": "/",
+  "LogK_Sp": " ",
+  "LogK_Maint": "Maintenance",
+  "LogK_RRClips": "clips",
+  "LogK_RRNums": " 1 2 3 4 5 6",
+  "LogK_Added": "Added supervisor ",
+  "LogK_Call": "Call for help: ",
+  "LogK_CallAud": "Supervisor, audit check-in",
+  "LogK_CallCam": "Maintenance, camera fault",
+  "LogK_CallMaint": "Maintenance",
+  "LogK_CallPack": "Packaging",
+  "LogK_CallQual": "Quality",
+  "LogK_CallRR": "Maintenance, Red Rabbit failed",
+  "LogK_CallSup": "Supervisor",
+  "LogK_CallTech": "Technician",
+  "LogK_Cell": "Cell",
+  "LogK_Check": "Audit ",
+  "LogK_CheckIn": "Audit",
+  "LogK_Counted": ": counted ",
+  "LogK_Deadline": "Deadline ",
+  "LogK_Hr": " h",
+  "LogK_Min": " min",
+  "LogK_Missed": " missed - cell held",
+  "LogK_NewCode": "New code for ",
+  "LogK_NoParts": " passed over: no parts",
+  "LogK_Notice": " passed over: under the notice",
+  "LogK_NoticeSet": "Notice set to ",
+  "LogK_OK": " - OK",
+  "LogK_Off": " off",
+  "LogK_On": " on",
+  "LogK_Operator": "Operator",
+  "LogK_Paren": " (",
+  "LogK_ParenEnd": ")",
+  "LogK_Plc": ", PLC ",
+  "LogK_PressP": " (press ",
+  "LogK_PressSet": "Press number set to ",
+  "LogK_RR": "Red Rabbit ",
+  "LogK_RRCaught": "Red Rabbit caught: ",
+  "LogK_RRClear": " lock cleared",
+  "LogK_RRDl": " Red Rabbit",
+  "LogK_RRNoMatch": " failed: no match",
+  "LogK_RRNothing": " failed: nothing caught",
+  "LogK_RRPassed": " passed",
+  "LogK_RRSkip": " skipped",
+  "LogK_RRSticker": "Red Rabbit sticker",
+  "LogK_Removed": "Removed supervisor ",
+  "LogK_Renamed": "Renamed ",
+  "LogK_SetTo": " - set to ",
+  "LogK_SetTo2": " set to ",
+  "LogK_Settings": "Settings",
+  "LogK_SkipOff": "Skip next audit cancelled",
+  "LogK_SkipOn1": "Skip next audit (",
+  "LogK_SkipOn2": ") on",
+  "LogK_Skipped": " skipped by maintenance",
+  "LogK_Sp2": "  ",
+  "LogK_Started": "Log started: program loaded",
+  "LogK_To": " to ",
+  "LogK_ToteNo": "Tote No: counted ",
+  "LogK_ToteSet": "Tote count set to ",
+  "LogK_Was": " (was ",
+  "LogK_Window": "Window set to "
+ },
+ "alarms": {
+  "1": [
+   "down",
+   "Fault 1: the clamp did not extend in time.",
+   "Falla 1: el clamp no avanz\u00f3 a tiempo."
+  ],
+  "2": [
+   "down",
+   "Fault 2: the clamp did not retract in time.",
+   "Falla 2: el clamp no regres\u00f3 a tiempo."
+  ],
+  "3": [
+   "down",
+   "Fault 3: the clip drivers did not advance in time.",
+   "Falla 3: los insertadores de clips no avanzaron a tiempo."
+  ],
+  "4": [
+   "down",
+   "Fault 4: the clip drivers did not retract in time.",
+   "Falla 4: los insertadores de clips no regresaron a tiempo."
+  ],
+  "5": [
+   "down",
+   "Fault 5: the camera check failed.",
+   "Falla 5: fall\u00f3 la revisi\u00f3n de la c\u00e1mara."
+  ],
+  "6": [
+   "down",
+   "Fault 6: the clip check failed.",
+   "Falla 6: fall\u00f3 la revisi\u00f3n de clips."
+  ],
+  "7": [
+   "down",
+   "Fault 7: not home at the end of the cycle.",
+   "Falla 7: no est\u00e1 en home al final del ciclo."
+  ],
+  "33": [
+   "down",
+   "Label printer error: check the printer, Cycle Start.",
+   "Error de la impresora: revise la impresora y accione el arranque."
+  ],
+  "34": [
+   "down",
+   "Reader 1 (.188) not answering: maintenance is called.",
+   "El lector 1 (.188) no responde: se llama a mantenimiento."
+  ],
+  "35": [
+   "down",
+   "Reader 2 (.190) not answering: maintenance is called.",
+   "El lector 2 (.190) no responde: se llama a mantenimiento."
+  ],
+  "36": [
+   "stop",
+   "Label 1 not read: check it, step out, Cycle Start.",
+   "No se ley\u00f3 la etiqueta 1: rev\u00edsela, salga y accione el arranque."
+  ],
+  "37": [
+   "stop",
+   "Label 2 not read: check it, step out, Cycle Start.",
+   "No se ley\u00f3 la etiqueta 2: rev\u00edsela, salga y accione el arranque."
+  ],
+  "38": [
+   "stop",
+   "Wrong label: fix it, step out, Cycle Start.",
+   "Etiqueta incorrecta: corr\u00edjala, salga y accione el arranque."
+  ],
+  "39": [
+   "down",
+   "Parts rejected: remove both; clamp shut: maintenance is called.",
+   "Rechazadas: ret\u00edrelas; clamp cerrado: se llama a mantenimiento."
+  ],
+  "40": [
+   "down",
+   "Tote not confirmed: a supervisor's code or maintenance.",
+   "Contenedor no confirmado: c\u00f3digo de supervisor o mantenimiento."
+  ],
+  "41": [
+   "stop",
+   "Tote full: answer the tote question.",
+   "Contenedor lleno: conteste la pregunta del contenedor."
+  ],
+  "42": [
+   "down",
+   "Can't build the label code: check clock, supplier code, part number.",
+   "Sin c\u00f3digo de etiqueta: revise reloj, proveedor y n\u00famero de parte."
+  ],
+  "43": [
+   "audit",
+   "Supervisor audit required: the cell holds before the next part.",
+   "Se requiere auditor\u00eda del supervisor antes de la siguiente pieza."
+  ],
+  "44": [
+   "note",
+   "Supervisor audit due within 30 minutes.",
+   "La auditor\u00eda del supervisor vence en 30 minutos o menos."
+  ],
+  "45": [
+   "note",
+   "PLC clock not set: the labels and the audit deadlines need it.",
+   "Reloj del PLC sin ajustar: las etiquetas y las auditor\u00edas lo necesitan."
+  ],
+  "46": [
+   "audit",
+   "Red Rabbit check required.",
+   "Se requiere la prueba del Conejo Rojo."
+  ],
+  "47": [
+   "down",
+   "Red Rabbit failed: locked, maintenance is called to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, se llama a mantenimiento para liberarla."
+  ],
+  "48": [
+   "step",
+   "Red Rabbit can't run with a bypass on.",
+   "El Conejo Rojo no puede correr con un bypass activo."
+  ],
+  "49": [
+   "down",
+   "Pre-check locked: maintenance is called.",
+   "Pre-revisi\u00f3n bloqueada: se llama a mantenimiento."
+  ],
+  "50": [
+   "down",
+   "Post-check locked: maintenance is called.",
+   "Post-revisi\u00f3n bloqueada: se llama a mantenimiento."
+  ],
+  "51": [
+   "down",
+   "Cam 1 (clips) not answering in a cycle: maintenance is called.",
+   "La c\u00e1mara 1 (clips) no responde en ciclo: se llama a mantenimiento."
+  ],
+  "52": [
+   "down",
+   "Cam 2 (parts) not answering in a cycle: maintenance is called.",
+   "La c\u00e1mara 2 (piezas) no responde en ciclo: se llama a mantenimiento."
+  ],
+  "53": [
+   "step",
+   "Master power is off: press MASTER POWER.",
+   "Energ\u00eda principal apagada: presione MASTER POWER."
+  ],
+  "54": [
+   "stop",
+   "Light curtain broken in a cycle: step out, Cycle Start resumes.",
+   "Cortina de luz interrumpida en el ciclo: salga y accione el arranque."
+  ],
+  "55": [
+   "down",
+   "HOME / RESET did not finish: not home after 9 s.",
+   "HOME / RESET no termin\u00f3: no lleg\u00f3 a home en 9 s."
+  ],
+  "56": [
+   "down",
+   "Step 14 (post-check, labels) took too long: the cycle stopped.",
+   "El paso 14 (post-revisi\u00f3n, etiquetas) tard\u00f3 demasiado: se detuvo."
+  ],
+  "57": [
+   "down",
+   "Cylinder fault: didn't advance, didn't retract or both switches on.",
+   "Falla de cilindro: no avanz\u00f3, no regres\u00f3 o dos sensores activos."
+  ],
+  "65": [
+   "down",
+   "The clamp didn't advance: maintenance is called.",
+   "El clamp no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "66": [
+   "down",
+   "Clip driver 1 didn't advance: maintenance is called.",
+   "El insertador de clips 1 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "67": [
+   "down",
+   "Clip driver 2 didn't advance: maintenance is called.",
+   "El insertador de clips 2 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "68": [
+   "down",
+   "Clip driver 3 didn't advance: maintenance is called.",
+   "El insertador de clips 3 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "69": [
+   "down",
+   "Clip driver 4 didn't advance: maintenance is called.",
+   "El insertador de clips 4 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "70": [
+   "down",
+   "Clip driver 5 didn't advance: maintenance is called.",
+   "El insertador de clips 5 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "71": [
+   "down",
+   "Clip driver 6 didn't advance: maintenance is called.",
+   "El insertador de clips 6 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "97": [
+   "down",
+   "The clamp didn't retract: maintenance is called.",
+   "El clamp no regres\u00f3: se llama a mantenimiento."
+  ],
+  "98": [
+   "down",
+   "Clip driver 1 didn't retract: maintenance is called.",
+   "El insertador de clips 1 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "99": [
+   "down",
+   "Clip driver 2 didn't retract: maintenance is called.",
+   "El insertador de clips 2 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "100": [
+   "down",
+   "Clip driver 3 didn't retract: maintenance is called.",
+   "El insertador de clips 3 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "101": [
+   "down",
+   "Clip driver 4 didn't retract: maintenance is called.",
+   "El insertador de clips 4 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "102": [
+   "down",
+   "Clip driver 5 didn't retract: maintenance is called.",
+   "El insertador de clips 5 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "103": [
+   "down",
+   "Clip driver 6 didn't retract: maintenance is called.",
+   "El insertador de clips 6 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "129": [
+   "down",
+   "The clamp is not home: check its two switches.",
+   "El clamp no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "130": [
+   "down",
+   "Clip driver 1 is not home: check its two switches.",
+   "El insertador de clips 1 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "131": [
+   "down",
+   "Clip driver 2 is not home: check its two switches.",
+   "El insertador de clips 2 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "132": [
+   "down",
+   "Clip driver 3 is not home: check its two switches.",
+   "El insertador de clips 3 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "133": [
+   "down",
+   "Clip driver 4 is not home: check its two switches.",
+   "El insertador de clips 4 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "134": [
+   "down",
+   "Clip driver 5 is not home: check its two switches.",
+   "El insertador de clips 5 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "135": [
+   "down",
+   "Clip driver 6 is not home: check its two switches.",
+   "El insertador de clips 6 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "162": [
+   "down",
+   "Reader 1 (.188) not answering: call maintenance.",
+   "El lector 1 (.188) no responde: llame a mantenimiento."
+  ],
+  "163": [
+   "down",
+   "Reader 2 (.190) not answering: call maintenance.",
+   "El lector 2 (.190) no responde: llame a mantenimiento."
+  ],
+  "167": [
+   "down",
+   "Parts rejected: remove both; clamp shut: call maintenance.",
+   "Rechazadas: ret\u00edrelas; clamp cerrado: llame a mantenimiento."
+  ],
+  "175": [
+   "down",
+   "Red Rabbit failed: locked, call maintenance to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, llame a mantenimiento para liberarla."
+  ],
+  "177": [
+   "down",
+   "Pre-check locked: call maintenance.",
+   "Pre-revisi\u00f3n bloqueada: llame a mantenimiento."
+  ],
+  "178": [
+   "down",
+   "Post-check locked: call maintenance.",
+   "Post-revisi\u00f3n bloqueada: llame a mantenimiento."
+  ],
+  "179": [
+   "down",
+   "Cam 1 (clips) not answering in a cycle: call maintenance.",
+   "La c\u00e1mara 1 (clips) no responde en ciclo: llame a mantenimiento."
+  ],
+  "180": [
+   "down",
+   "Cam 2 (parts) not answering in a cycle: call maintenance.",
+   "La c\u00e1mara 2 (piezas) no responde en ciclo: llame a mantenimiento."
+  ],
+  "193": [
+   "down",
+   "The clamp didn't advance: call maintenance.",
+   "El clamp no avanz\u00f3: llame a mantenimiento."
+  ],
+  "194": [
+   "down",
+   "Clip driver 1 didn't advance: call maintenance.",
+   "El insertador de clips 1 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "195": [
+   "down",
+   "Clip driver 2 didn't advance: call maintenance.",
+   "El insertador de clips 2 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "196": [
+   "down",
+   "Clip driver 3 didn't advance: call maintenance.",
+   "El insertador de clips 3 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "197": [
+   "down",
+   "Clip driver 4 didn't advance: call maintenance.",
+   "El insertador de clips 4 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "198": [
+   "down",
+   "Clip driver 5 didn't advance: call maintenance.",
+   "El insertador de clips 5 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "199": [
+   "down",
+   "Clip driver 6 didn't advance: call maintenance.",
+   "El insertador de clips 6 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "225": [
+   "down",
+   "The clamp didn't retract: call maintenance.",
+   "El clamp no regres\u00f3: llame a mantenimiento."
+  ],
+  "226": [
+   "down",
+   "Clip driver 1 didn't retract: call maintenance.",
+   "El insertador de clips 1 no regres\u00f3: llame a mantenimiento."
+  ],
+  "227": [
+   "down",
+   "Clip driver 2 didn't retract: call maintenance.",
+   "El insertador de clips 2 no regres\u00f3: llame a mantenimiento."
+  ],
+  "228": [
+   "down",
+   "Clip driver 3 didn't retract: call maintenance.",
+   "El insertador de clips 3 no regres\u00f3: llame a mantenimiento."
+  ],
+  "229": [
+   "down",
+   "Clip driver 4 didn't retract: call maintenance.",
+   "El insertador de clips 4 no regres\u00f3: llame a mantenimiento."
+  ],
+  "230": [
+   "down",
+   "Clip driver 5 didn't retract: call maintenance.",
+   "El insertador de clips 5 no regres\u00f3: llame a mantenimiento."
+  ],
+  "231": [
+   "down",
+   "Clip driver 6 didn't retract: call maintenance.",
+   "El insertador de clips 6 no regres\u00f3: llame a mantenimiento."
+  ],
+  "641": [
+   "stop",
+   "Pre-check: clip spot 1 on the part is not right.",
+   "Pre-inspecci\u00f3n: el lugar del clip 1 no est\u00e1 bien."
+  ],
+  "642": [
+   "stop",
+   "Pre-check: clip spot 2 on the part is not right.",
+   "Pre-inspecci\u00f3n: el lugar del clip 2 no est\u00e1 bien."
+  ],
+  "643": [
+   "stop",
+   "Pre-check: clip spot 3 on the part is not right.",
+   "Pre-inspecci\u00f3n: el lugar del clip 3 no est\u00e1 bien."
+  ],
+  "644": [
+   "stop",
+   "Pre-check: clip spot 4 on the part is not right.",
+   "Pre-inspecci\u00f3n: el lugar del clip 4 no est\u00e1 bien."
+  ],
+  "645": [
+   "stop",
+   "Pre-check: clip spot 5 on the part is not right.",
+   "Pre-inspecci\u00f3n: el lugar del clip 5 no est\u00e1 bien."
+  ],
+  "646": [
+   "stop",
+   "Pre-check: clip spot 6 on the part is not right.",
+   "Pre-inspecci\u00f3n: el lugar del clip 6 no est\u00e1 bien."
+  ],
+  "647": [
+   "stop",
+   "Post-check: clip 1 missing.",
+   "Post-inspecci\u00f3n: falta el clip 1."
+  ],
+  "648": [
+   "stop",
+   "Post-check: clip 2 missing.",
+   "Post-inspecci\u00f3n: falta el clip 2."
+  ],
+  "649": [
+   "stop",
+   "Post-check: clip 3 missing.",
+   "Post-inspecci\u00f3n: falta el clip 3."
+  ],
+  "650": [
+   "stop",
+   "Post-check: clip 4 missing.",
+   "Post-inspecci\u00f3n: falta el clip 4."
+  ],
+  "651": [
+   "stop",
+   "Post-check: clip 5 missing.",
+   "Post-inspecci\u00f3n: falta el clip 5."
+  ],
+  "652": [
+   "stop",
+   "Post-check: clip 6 missing.",
+   "Post-inspecci\u00f3n: falta el clip 6."
+  ],
+  "653": [
+   "stop",
+   "Pre-check: no clip loaded in cylinder 1.",
+   "Pre-inspecci\u00f3n: falta el clip en el cilindro 1."
+  ],
+  "654": [
+   "stop",
+   "Pre-check: no clip loaded in cylinder 2.",
+   "Pre-inspecci\u00f3n: falta el clip en el cilindro 2."
+  ],
+  "655": [
+   "stop",
+   "Pre-check: no clip loaded in cylinder 3.",
+   "Pre-inspecci\u00f3n: falta el clip en el cilindro 3."
+  ],
+  "656": [
+   "stop",
+   "Pre-check: no clip loaded in cylinder 4.",
+   "Pre-inspecci\u00f3n: falta el clip en el cilindro 4."
+  ],
+  "657": [
+   "stop",
+   "Pre-check: no clip loaded in cylinder 5.",
+   "Pre-inspecci\u00f3n: falta el clip en el cilindro 5."
+  ],
+  "658": [
+   "stop",
+   "Pre-check: no clip loaded in cylinder 6.",
+   "Pre-inspecci\u00f3n: falta el clip en el cilindro 6."
+  ],
+  "659": [
+   "stop",
+   "Pre-check failed: fix it, Cycle Start checks again.",
+   "Pre-inspecci\u00f3n fall\u00f3: corrija, el arranque revisa otra vez."
+  ],
+  "660": [
+   "stop",
+   "Post-check failed: fix it, Cycle Start checks again.",
+   "Post-inspecci\u00f3n fall\u00f3: corrija, el arranque revisa otra vez."
+  ]
+ }
+}

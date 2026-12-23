@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- The test panel for the made-up floor. By Ethan Brady & Ryan Raikes, 23 Dec 2026. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plasti-Dash TEST PANEL</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/dash.css">
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body class="pc">
+<div class="head">
+  <div class="left"><span class="pill warn">TEST PANEL</span></div>
+  <div class="logo"><img src="/static/logo.png" alt="EPC Automation"></div>
+  <div class="clock" id="clock"></div>
+</div>
+<div class="wrap">
+  <div class="menu" id="menu">
+    <a data-page="/monitor">MONITOR</a>
+    <a data-page="/reports">REPORTS</a>
+    <a data-page="/machine">MACHINES</a>
+    <a data-page="/log">LOG</a>
+    <a data-page="/shift">SHIFT NOTE</a>
+    <a data-page="/audits">AUDITS</a>
+    <a data-page="/log?k=open">FOLLOW-UPS</a>
+    <a data-page="/log?k=calls">CALLS</a>
+    <a data-page="/version">VERSION INFO</a>
+    <p id="login"></p>
+  </div>
+  <div class="col grow">
+    <div class="t">THE MADE-UP FLOOR<span class="tr">no real machine, PLC or person is in it</span></div>
+    <div class="card whole">
+      <div class="g"><b>Time</b>
+        <button class="small" data-do="jump" data-n="300">5 MINUTES AHEAD</button>
+        <button class="small" data-do="jump" data-n="3600">1 HOUR AHEAD</button>
+        <button class="small" data-do="jump" data-n="28800">8 HOURS AHEAD</button>
+        <span class="mut" id="ahead"></span></div>
+      <div class="g"><b>Everybody</b>
+        <button class="small" data-do="home">GOES HOME</button>
+        <button class="small" data-do="back">IS BACK AT WORK</button>
+        <button class="small" id="alive">HOLD THE FLOOR STILL</button>
+        <span class="mut" id="aliveis"></span></div>
+    </div>
+    <div class="split">
+      <div class="list" id="list"></div>
+      <div class="hand" id="hand">
+        <div class="card" id="card">
+          <div class="t" id="name">&nbsp;</div>
+          <div class="is" id="is"></div>
+          <div class="box" id="said" hidden></div>
+          <div id="groups"></div>
+        </div>
+      </div>
+    </div>
+    <div class="t next">WHAT WENT OVER ITS WIRE<span class="tr" id="left"></span></div>
+    <div class="card scroll"><table class="vt wire">
+      <thead><tr><th>Time</th><th>The digits</th><th>What they say</th></tr></thead>
+      <tbody id="wire"></tbody></table></div>
+  </div>
+</div>
+<script src="/panel.js"></script>
+</body>
+</html>

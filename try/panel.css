@@ -1,0 +1,34 @@
+/* The test panel, beside the dashboard's own look. By Ethan Brady & Ryan Raikes, 23 Dec 2026. */
+.menu p { color: #c9d6ec; font-size: 14px; line-height: 20px; margin: 6px 4px }
+.menu p b { color: #fff }
+.whole { display: grid; gap: 10px }
+.g { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px }
+.g > b { width: 92px; flex: none }
+.g .small, .hands .small { min-height: 42px; font-size: 14.5px; padding: 6px 14px }
+.split { display: flex; gap: 20px; margin-top: 14px }
+.list { width: 440px; flex: none; display: flex; flex-direction: column; gap: 7px }
+.m { display: grid; grid-template-columns: 136px 1fr auto; gap: 2px 12px; align-items: center; background: #fff;
+     border: 1.5px solid var(--edge); border-radius: 10px; padding: 8px 12px; font: inherit; color: inherit;
+     text-align: left; cursor: pointer; min-height: 54px }
+.m .pill { font-size: 13px; padding: 0 8px; height: 28px }
+.m b { font-size: 18px }
+.m .mut { font-size: 14px; white-space: nowrap }
+.m .why { grid-column: 1 / 4; font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis;
+          white-space: nowrap }
+.m.on { border: 3px solid var(--btn); padding: 6.5px 10.5px; background: #f2f7ff }
+.hand { flex: 1; min-width: 0 }
+.hand .card { margin-top: 0 }
+.is { font-size: 17px; line-height: 25px; margin: 8px 0 2px; min-height: 50px }
+.hands { border-top: 1.5px solid var(--edge); padding: 11px 0 }
+.hands > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.hands select { flex: 1; min-width: 220px; font-size: 15px; padding: 8px }
+.hands .pn { width: 90px }
+.hands p { margin: 6px 0 0; font-size: 15px; line-height: 21px; color: var(--muted) }
+.small.go { background: var(--btn); color: #fff; border-color: var(--btn) }
+.small:disabled { opacity: .5; cursor: default }
+.wire td { font-size: 15px; padding: 6px 8px; vertical-align: top }
+.wire td:nth-child(1) { white-space: nowrap }
+.wire td:nth-child(2) { font-family: Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; min-width: 130px }
+body.busy { cursor: progress }
+@media (max-width: 1250px) { .list { width: 380px } }
+@media (max-width: 1050px) { .split { flex-direction: column } .list { width: auto } .menu p { flex-basis: 100% } }

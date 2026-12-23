@@ -1,0 +1,421 @@
+{
+ "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
+ "id": 10,
+ "name": "Camera Cover",
+ "plc": "v9.0",
+ "hmi": "v8.0",
+ "sides": false,
+ "counts_rejects": true,
+ "words": {
+  "T12_AM": " AM",
+  "T12_PM": " PM",
+  "LogK_Colon": ":",
+  "LogK_Slash": "/",
+  "LogK_Sp": " ",
+  "LogK_Added": "Added supervisor ",
+  "LogK_Cell": "Cell",
+  "LogK_Check": "Audit ",
+  "LogK_CheckIn": "Audit",
+  "LogK_Counted": ": counted ",
+  "LogK_Deadline": "Deadline ",
+  "LogK_Hr": " h",
+  "LogK_Maint": "Maintenance",
+  "LogK_Min": " min",
+  "LogK_Missed": " missed - cell held",
+  "LogK_NewCode": "New code for ",
+  "LogK_NoParts": " passed over: no parts",
+  "LogK_Notice": " passed over: under the notice",
+  "LogK_NoticeSet": "Notice set to ",
+  "LogK_OK": " - OK",
+  "LogK_Off": " off",
+  "LogK_Paren": " (",
+  "LogK_ParenEnd": ")",
+  "LogK_Plc": ", PLC ",
+  "LogK_Removed": "Removed supervisor ",
+  "LogK_Renamed": "Renamed ",
+  "LogK_SetTo": " - set to ",
+  "LogK_SetTo2": " set to ",
+  "LogK_Settings": "Settings",
+  "LogK_SkipOff": "Skip next audit cancelled",
+  "LogK_SkipOn1": "Skip next audit (",
+  "LogK_SkipOn2": ") on",
+  "LogK_Skipped": " skipped by maintenance",
+  "LogK_Sp2": "  ",
+  "LogK_Started": "Log started: program loaded",
+  "LogK_To": " to ",
+  "LogK_Window": "Window set to ",
+  "LogK_RRCam": "the camera failed it",
+  "LogK_Call": "Call for help: ",
+  "LogK_CallAud": "Supervisor, audit check-in",
+  "LogK_CallCam": "Maintenance, camera fault",
+  "LogK_CallMaint": "Maintenance",
+  "LogK_CallPack": "Packaging",
+  "LogK_CallQual": "Quality",
+  "LogK_CallRR": "Maintenance, Red Rabbit failed",
+  "LogK_CallSup": "Supervisor",
+  "LogK_CallTech": "Technician",
+  "LogK_On": " on",
+  "LogK_Operator": "Operator",
+  "LogK_PressP": " (press ",
+  "LogK_PressSet": "Press number set to ",
+  "LogK_RR": "Red Rabbit ",
+  "LogK_RRCaught": "Red Rabbit caught: ",
+  "LogK_RRClear": " lock cleared",
+  "LogK_RRDl": " Red Rabbit",
+  "LogK_RRNoMatch": " failed: no match",
+  "LogK_RRNothing": " failed: nothing caught",
+  "LogK_RRPassed": " passed",
+  "LogK_RRSkip": " skipped",
+  "LogK_RRSticker": "Red Rabbit sticker",
+  "LogK_ToteNo": "Tote No: counted ",
+  "LogK_ToteSet": "Tote count set to ",
+  "LogK_Was": " (was "
+ },
+ "alarms": {
+  "1": [
+   "down",
+   "Fault 1: clamp not down in 6 s: camera pass? seated? IN 08 / 09?",
+   "Falla 1: clamp no baj\u00f3 en 6 s: \u00bfc\u00e1mara? \u00bfasentada? \u00bfIN 08 / 09?"
+  ],
+  "2": [
+   "down",
+   "Fault 2: clamp not up in 6 s: check its switches IN 08 / IN 09.",
+   "Falla 2: el clamp no subi\u00f3 en 6 s: revise sus sensores IN 08 / IN 09."
+  ],
+  "3": [
+   "down",
+   "Fault 3: clip drivers not out in 6 s: check their switches.",
+   "Falla 3: los insertadores no salieron en 6 s: revise sus sensores."
+  ],
+  "4": [
+   "down",
+   "Fault 4: clip drivers not back in 6 s: check their switches.",
+   "Falla 4: los insertadores no regresaron en 6 s: revise sus sensores."
+  ],
+  "5": [
+   "down",
+   "Fault 5, short shot: clamp down, no camera pass: remove the cover.",
+   "Falla 5, tiro corto: clamp abajo, sin pase de c\u00e1mara: retire la pieza."
+  ],
+  "6": [
+   "down",
+   "Fault 6: clip sensors wrong in 6 s: clips loaded? clips driven?",
+   "Falla 6: sensores de clip mal en 6 s: \u00bfclips cargados? \u00bfclips insertados?"
+  ],
+  "7": [
+   "down",
+   "Fault 7: not home 6 s after the cycle: check the cylinder switches.",
+   "Falla 7: no lleg\u00f3 a home 6 s despu\u00e9s del ciclo: revise los sensores."
+  ],
+  "33": [
+   "down",
+   "Label printer error: check the printer, press Opti-Touch.",
+   "Error de la impresora: revise la impresora y accione el Opti-Touch."
+  ],
+  "34": [
+   "down",
+   "Label reader (.188) not answering: call maintenance.",
+   "El lector (.188) no responde: llame a mantenimiento."
+  ],
+  "35": [
+   "down",
+   "Label reader (.188) not answering: maintenance is called.",
+   "El lector (.188) no responde: se llama a mantenimiento."
+  ],
+  "36": [
+   "stop",
+   "Label not read: check it, step out, press Opti-Touch.",
+   "No se ley\u00f3 la etiqueta: rev\u00edsela, salga y accione el Opti-Touch."
+  ],
+  "37": [
+   "down",
+   "Cover rejected, clamp shut: maintenance is called.",
+   "Pieza rechazada, clamp cerrado: se llama a mantenimiento."
+  ],
+  "38": [
+   "stop",
+   "Wrong label: fix it, step out, press Opti-Touch.",
+   "Etiqueta incorrecta: corr\u00edjala, salga y accione el Opti-Touch."
+  ],
+  "39": [
+   "down",
+   "Cover rejected: remove it; clamp shut: call maintenance.",
+   "Pieza rechazada: ret\u00edrela; clamp cerrado: llame a mantenimiento."
+  ],
+  "40": [
+   "down",
+   "Tote not confirmed: a supervisor's code or maintenance.",
+   "Contenedor no confirmado: c\u00f3digo de supervisor o mantenimiento."
+  ],
+  "41": [
+   "stop",
+   "Tote full: answer the tote question.",
+   "Contenedor lleno: conteste la pregunta del contenedor."
+  ],
+  "42": [
+   "down",
+   "Can't build the label code: check clock, supplier code, part number.",
+   "Sin c\u00f3digo de etiqueta: revise reloj, proveedor y n\u00famero de parte."
+  ],
+  "43": [
+   "audit",
+   "Supervisor audit required: the cell holds before the next part.",
+   "Se requiere auditor\u00eda del supervisor antes de la siguiente pieza."
+  ],
+  "44": [
+   "note",
+   "Supervisor audit due within 30 minutes.",
+   "La auditor\u00eda del supervisor vence en 30 minutos o menos."
+  ],
+  "45": [
+   "note",
+   "PLC clock not set: the labels and the audit deadlines need it.",
+   "Reloj del PLC sin ajustar: las etiquetas y las auditor\u00edas lo necesitan."
+  ],
+  "46": [
+   "audit",
+   "Red Rabbit check required.",
+   "Se requiere la prueba del Conejo Rojo."
+  ],
+  "47": [
+   "down",
+   "Red Rabbit failed: locked, call maintenance to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, llame a mantenimiento para liberarla."
+  ],
+  "48": [
+   "step",
+   "Red Rabbit can't run with a bypass on (Maint, Eng menus).",
+   "El Conejo Rojo no corre con un bypass activo (men\u00fas Maint, Eng)."
+  ],
+  "49": [
+   "down",
+   "Red Rabbit failed: locked, maintenance is called to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, se llama a mantenimiento para liberarla."
+  ],
+  "50": [
+   "down",
+   "Post-check locked: call maintenance.",
+   "Post-revisi\u00f3n bloqueada: llame a mantenimiento."
+  ],
+  "51": [
+   "down",
+   "Camera (.21) not answering: call maintenance.",
+   "La c\u00e1mara (.21) no responde: llame a mantenimiento."
+  ],
+  "52": [
+   "down",
+   "Post-check locked: maintenance is called.",
+   "Post-revisi\u00f3n bloqueada: se llama a mantenimiento."
+  ],
+  "53": [
+   "step",
+   "Master power is off: press MASTER POWER.",
+   "Energ\u00eda principal apagada: presione MASTER POWER."
+  ],
+  "54": [
+   "stop",
+   "Light curtain broken in a cycle: step out, press Opti-Touch.",
+   "Cortina de luz interrumpida en el ciclo: salga y accione el Opti-Touch."
+  ],
+  "55": [
+   "down",
+   "HOME / RESET did not finish: not home after 9 s.",
+   "HOME / RESET no termin\u00f3: no lleg\u00f3 a home en 9 s."
+  ],
+  "56": [
+   "down",
+   "A step timed out, no fault number: press HOME / RESET.",
+   "Un paso se pas\u00f3 de tiempo, sin n\u00famero de falla: presione HOME / RESET."
+  ],
+  "57": [
+   "down",
+   "Cylinder fault: didn't advance, didn't retract or both switches on.",
+   "Falla de cilindro: no avanz\u00f3, no regres\u00f3 o dos sensores activos."
+  ],
+  "58": [
+   "stop",
+   "Opti-Touch pressed, machine not home: press HOME / RESET.",
+   "Opti-Touch accionado fuera de home: presione HOME / RESET."
+  ],
+  "59": [
+   "note",
+   "Beeper: no cover 10 s after the ICEBOX relay (IQ16 IN 10).",
+   "Alarma sonora: sin pieza 10 s despu\u00e9s del relevador ICEBOX (IQ16 IN 10)."
+  ],
+  "60": [
+   "down",
+   "The camera's job did not load: call maintenance.",
+   "La c\u00e1mara no carg\u00f3 su trabajo: llame a mantenimiento."
+  ],
+  "61": [
+   "down",
+   "Camera (.21) not answering: maintenance is called.",
+   "La c\u00e1mara (.21) no responde: se llama a mantenimiento."
+  ],
+  "62": [
+   "down",
+   "The camera's job did not load: maintenance is called.",
+   "La c\u00e1mara no carg\u00f3 su trabajo: se llama a mantenimiento."
+  ],
+  "65": [
+   "down",
+   "The clamp didn't come down: camera pass? part seated? switches?",
+   "El clamp no baj\u00f3: \u00bfpase de c\u00e1mara? \u00bfpieza asentada? \u00bfsensores?"
+  ],
+  "66": [
+   "down",
+   "New clip driver #4 didn't advance: call maintenance.",
+   "El insertador nuevo #4 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "67": [
+   "down",
+   "New clip driver #1 didn't advance: call maintenance.",
+   "El insertador nuevo #1 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "68": [
+   "down",
+   "New clip driver #2 didn't advance: call maintenance.",
+   "El insertador nuevo #2 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "69": [
+   "down",
+   "Clip driver #4 didn't advance: call maintenance.",
+   "El insertador #4 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "70": [
+   "down",
+   "New clip driver #3 didn't advance: call maintenance.",
+   "El insertador nuevo #3 no avanz\u00f3: llame a mantenimiento."
+  ],
+  "71": [
+   "down",
+   "The clamp didn't come down, its valve on: call maintenance.",
+   "El clamp no baj\u00f3, v\u00e1lvula activa: llame a mantenimiento."
+  ],
+  "74": [
+   "down",
+   "New clip driver #4 didn't advance: maintenance is called.",
+   "El insertador nuevo #4 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "75": [
+   "down",
+   "New clip driver #1 didn't advance: maintenance is called.",
+   "El insertador nuevo #1 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "76": [
+   "down",
+   "New clip driver #2 didn't advance: maintenance is called.",
+   "El insertador nuevo #2 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "77": [
+   "down",
+   "Clip driver #4 didn't advance: maintenance is called.",
+   "El insertador #4 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "78": [
+   "down",
+   "New clip driver #3 didn't advance: maintenance is called.",
+   "El insertador nuevo #3 no avanz\u00f3: se llama a mantenimiento."
+  ],
+  "79": [
+   "down",
+   "The clamp didn't come down, its valve on: maintenance is called.",
+   "El clamp no baj\u00f3, v\u00e1lvula activa: se llama a mantenimiento."
+  ],
+  "97": [
+   "down",
+   "The clamp didn't retract: call maintenance.",
+   "El clamp no regres\u00f3: llame a mantenimiento."
+  ],
+  "98": [
+   "down",
+   "New clip driver #4 didn't retract: call maintenance.",
+   "El insertador nuevo #4 no regres\u00f3: llame a mantenimiento."
+  ],
+  "99": [
+   "down",
+   "New clip driver #1 didn't retract: call maintenance.",
+   "El insertador nuevo #1 no regres\u00f3: llame a mantenimiento."
+  ],
+  "100": [
+   "down",
+   "New clip driver #2 didn't retract: call maintenance.",
+   "El insertador nuevo #2 no regres\u00f3: llame a mantenimiento."
+  ],
+  "101": [
+   "down",
+   "Clip driver #4 didn't retract: call maintenance.",
+   "El insertador #4 no regres\u00f3: llame a mantenimiento."
+  ],
+  "102": [
+   "down",
+   "New clip driver #3 didn't retract: call maintenance.",
+   "El insertador nuevo #3 no regres\u00f3: llame a mantenimiento."
+  ],
+  "105": [
+   "down",
+   "The clamp didn't retract: maintenance is called.",
+   "El clamp no regres\u00f3: se llama a mantenimiento."
+  ],
+  "106": [
+   "down",
+   "New clip driver #4 didn't retract: maintenance is called.",
+   "El insertador nuevo #4 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "107": [
+   "down",
+   "New clip driver #1 didn't retract: maintenance is called.",
+   "El insertador nuevo #1 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "108": [
+   "down",
+   "New clip driver #2 didn't retract: maintenance is called.",
+   "El insertador nuevo #2 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "109": [
+   "down",
+   "Clip driver #4 didn't retract: maintenance is called.",
+   "El insertador #4 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "110": [
+   "down",
+   "New clip driver #3 didn't retract: maintenance is called.",
+   "El insertador nuevo #3 no regres\u00f3: se llama a mantenimiento."
+  ],
+  "129": [
+   "down",
+   "The clamp is not home: check its two switches.",
+   "El clamp no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "130": [
+   "down",
+   "New clip driver #4 is not home: check its two switches.",
+   "El insertador nuevo #4 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "131": [
+   "down",
+   "New clip driver #1 is not home: check its two switches.",
+   "El insertador nuevo #1 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "132": [
+   "down",
+   "New clip driver #2 is not home: check its two switches.",
+   "El insertador nuevo #2 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "133": [
+   "down",
+   "Clip driver #4 is not home: check its two switches.",
+   "El insertador #4 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "134": [
+   "down",
+   "New clip driver #3 is not home: check its two switches.",
+   "El insertador nuevo #3 no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "641": [
+   "stop",
+   "Post-check failed: fix it, Opti-Touch checks again.",
+   "Post-inspecci\u00f3n fall\u00f3: corrija, el opti-touch revisa otra vez."
+  ]
+ }
+}

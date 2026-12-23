@@ -1,0 +1,26 @@
+{
+  "_about": "The dashboard's settings: /etc/p833-dash/config.json on the laptop. A name that begins with _ is a note.",
+  "listen": "0.0.0.0",
+  "port": 8834,
+
+  "_machines": "The tiles of MONITOR in their order, by the names of the files in tables/. Empty: all, the usual order.",
+  "machines": [],
+  "_boards": "Only for a board whose name does not say its machine, as {'SPARE7': 'drainplug'}. Its PLC says it anyway.",
+  "boards": {},
+  "_shifts": "Set on the SHIFT NOTE page, and what is set there goes first. Here: [['1st shift', '06:30'], ...].",
+  "shifts": [],
+  "banner": "",
+
+  "_paging": "The paging program's own files, read and never written: its accounts, its call log, its certificate.",
+  "users_file": "/var/lib/p833-receiver/users.json",
+  "calls_file": "/var/log/p833-receiver/calls.csv",
+  "tls_cert": "/etc/p833-receiver/tls/cert.pem",
+  "tls_key": "/etc/p833-receiver/tls/key.pem",
+
+  "_copies": "A copy of the whole database every night. On another drive it also covers this drive dying.",
+  "copy_folder": "/var/lib/p833-dash/copies",
+  "copy_at": "03:30",
+  "copies": 14,
+  "_raw_days": "The messages as they came off the wire, to look into a fault. What is made of them stays for good.",
+  "raw_days": 90
+}

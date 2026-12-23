@@ -1,0 +1,45 @@
+# Plasti-Dash, the P833 maintenance dashboard - systemd service. By Ethan Brady & Ryan Raikes, 23 Dec 2026
+# A program beside the paging program (p833-receiver), as the same user, so it can read the accounts and the call log.
+[Unit]
+Description=Plasti-Dash, the P833 maintenance dashboard
+After=network-online.target p833-receiver.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=p833
+Group=p833
+# The paging program's own file: the board key and the admin password. Only root can read it; systemd hands it over.
+# The second one is there only on a machine without the paging program. (install.sh puts the right Python in.)
+EnvironmentFile=-/etc/p833-receiver/secrets.env
+EnvironmentFile=-/etc/p833-dash/secrets.env
+ExecStart=@PYTHON@ -I /opt/p833-dash/p833_dash_server.py --config /etc/p833-dash/config.json
+Restart=always
+RestartSec=5
+# The paging program comes first on this laptop, whatever happens here.
+Nice=5
+MemoryMax=512M
+# /var/lib/p833-dash: the database and its copies. Only the service's user can read them.
+StateDirectory=p833-dash
+StateDirectoryMode=0750
+UMask=0027
+LimitNOFILE=4096
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target
