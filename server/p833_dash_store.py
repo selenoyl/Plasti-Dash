@@ -31,10 +31,13 @@ RUN_TAIL_S = 180                                          # the PLC says "runnin
 IDLE_S = 3600                                             # and "inactive" after this long without one. Nothing heard
 #                                                           for as long is INACTIVE too (alarm number 0: UNPLUGGED)
 UNPLUGGED = 0
+DATA_IN = 1                                               # a board's input: the call for help and the data on one wire
 TAKEN_OVER_S = 600                                        # another board may speak for a machine once its own was quiet
 QUARTER_S = 900                                           # parts are counted by the quarter hour
 STATUSES = ('RUNNING', 'WAITING', 'FAULT', 'RED RABBIT', 'MANUAL', 'AUDIT LATE', 'INACTIVE', 'NO SIGNAL')
 PEOPLE = ('maint', 'turnover', 'shift', 'label', 'done', 'fix', 'read', 'set')     # the kinds of entry a person writes
+PLACES = 20                                               # on a machine's list of supervisors
+CHANGED_HANDS = (14, 15, 17)                              # a log line: added, renamed, removed. (16 is a new code)
 KEPT = ((12, 'b_pillar', 'B Pillar Upper'), (13, 'c_pillar_lh', 'C-Pillar Upper LH'),
         (14, 'c_pillar_rh', 'C-Pillar Upper RH'))         # their numbers are kept: no program says them yet
 OF_CLASS = {'down': 'fault', 'stop': 'fault', 'audit': 'late', 'note': 'notice', 'step': 'notice'}
@@ -127,6 +130,17 @@ def when(f, at):
     return at
 
 
+def names_at(names, t):
+    """a machine's names (Store.names) at a time: ({place: name} then, {place: the one who was there before})"""
+    now, old = {}, {}
+    for place, rows in names.items():
+        for at, name in rows:
+            if at > t:
+                break
+            old[place], now[place] = now.get(place) or old.get(place, ''), name
+    return now, old
+
+
 class Stream:                                             # one input of one board: one machine's messages
     def __init__(self, board, pin, machine, sure, first, junk=0, memo=None):
         self.board, self.pin, self.src = board, pin, '%s/%d' % (board, pin)
@@ -139,12 +153,11 @@ class Stream:                                             # one input of one boa
                 m['program'], m['version'], m['press'], m['state'], m['heard'], m['turn'])
             c.on = {int(k): v for k, v in m['on'].items()}
             c.total = {int(k): tuple(v) for k, v in m['total'].items()}
-            c.names = {int(k): v for k, v in m['names'].items()}
 
     def memo(self):
         c = self.cell
         return json.dumps({k: getattr(c, k) for k in ('program', 'version', 'press', 'state', 'heard', 'turn', 'on',
-                                                      'total', 'names')})
+                                                      'total')})
 
 
 class Store:
@@ -249,8 +262,8 @@ class Store:
 
     # ----------------------------------------------------------------------------------------------- which machine it is
     def _by_name(self, board, pin):
-        key = self.named.get(self._plain('%s/%d' % (board, pin))) or (self.named.get(self._plain(board)) if pin == 1
-                                                                      else None)
+        key = self.named.get(self._plain('%s/%d' % (board, pin))) or (
+            self.named.get(self._plain(board)) if pin == DATA_IN else None)
         return key if key and not self._spoken_for(key, None) else '%s/%d' % (board, pin)
 
     def _spoken_for(self, machine, me):                   # another board that speaks for this machine now
@@ -273,7 +286,7 @@ class Store:
                     self._count(s, r['quarter'], r['press'], r['good'], r['reject'])
                 self.db.execute('DELETE FROM part WHERE machine=? AND src=?', (old, s.src))
         s.sure = 1
-        self._retell(s)
+        self._retell(s.machine)
 
     def _leave(self, machine, s, at):                     # another board spoke for this machine until now
         for o in self.streams.values():
@@ -343,48 +356,42 @@ class Store:
         if not was or was['n'] != n:
             self._add(s, at, 'press', 'Press number %d' % n + (' (was %d)' % was['n'] if was else ''), n=n, press=n)
 
-    def _name(self, s, at, digits, place, text):
-        self.db.execute('INSERT INTO name VALUES(?,?,?,?,?)', (s.machine, s.src, place, at, text))
-        self._retell(s)
-
-    def _names(self, machine, at=None):
-        """({place: name} now, {place: the name before that}), as they were at a time"""
-        now, old = {}, {}
-        for r in self.db.execute('SELECT place, name FROM name WHERE machine=? AND at<=? ORDER BY at, rowid',
-                                 (machine, 1e12 if at is None else at)):
-            if r['place'] in now:
-                old[r['place']] = now[r['place']]
-            now[r['place']] = r['name']
-        return now, old
-
-    def _tell(self, machine, f, at):
-        """a line of the PLC's log in its own words: (who, what, do we know all of it)"""
-        t = self.tables.get(machine)
-        if not t or not t['words']:
+    def _tell(self, machine, f, names, t):
+        """a line of the PLC's log in its own words: (who, what, do we have its words). The PLC only says the place on
+        its list; the names are typed here, and a place without one is "Supervisor 3" """
+        words = (self.tables.get(machine) or {}).get('words')
+        if not words:
             return '', 'A line of the audit log (this laptop does not have the machine\'s words yet)', 0
-        now, old = self._names(machine, at)
-        some = [p for p in ({f['who']} | ({f['b']} if 14 <= f['event'] <= 17 else set())) if 1 <= p <= 20]
-        return (W.who(f, t['words'], now, old), W.what(f, t['words'], now, old),
-                int(all(now.get(p) or old.get(p) for p in some)))
+        now, old = names_at(names, t)
+        self_ = f['event'] in CHANGED_HANDS and f['who'] == f['b']            # (somebody took themselves off the list)
+        return W.who(f, words, now, old if self_ else None), W.what(f, words, now, old), 1
 
     def _line(self, s, at, digits, f):
+        if f['event'] == W.CALL:                          # a call for help is Plasti-Page's
+            return
         if self.db.execute('SELECT 1 FROM log WHERE machine=? AND wire=?', (s.machine, digits)).fetchone():
             return                                        # we have it: the PLC says its last 50 lines again every shift,
 #                                                           for months if nobody is at it. (Its number, its minute and
 #                                                           what it says are all in the digits: no other line has them)
         t = when(f, at)
-        who, what, known = self._tell(s.machine, f, at)
+        if f['event'] in CHANGED_HANDS and 1 <= f['b'] <= PLACES:             # whoever is there now, nobody typed it yet
+            self.db.execute("INSERT INTO name VALUES(?,?,?,?,'')", (s.machine, s.src, f['b'], t))
+        who, what, known = self._tell(s.machine, f, self.names(s.machine), t)
         self._add(s, at if abs(at - t) < 5400 else t, 'line', what, who=who, n=f['event'], a=f['a'], b=f['b'],
                   wire=digits, ok=known)
 
-    def _retell(self, s):                                 # now that we know the machine, or a name
-        for r in self.db.execute('SELECT * FROM log WHERE machine=? AND ok=0', (s.machine,)).fetchall():
+    def _retell(self, machine, all_=False):
+        """what was told without the machine's words, or its log lines all of them: a name on its list is another"""
+        names = self.names(machine)
+        for r in self.db.execute('SELECT * FROM log WHERE machine=? AND ' + ("kind='line'" if all_ else 'ok=0'),
+                                 (machine,)).fetchall():
             if r['kind'] == 'line':
                 f = W.read(r['wire'])
-                who, what, known = self._tell(s.machine, f, None)
-                self.db.execute('UPDATE log SET who=?, text=?, ok=? WHERE id=?', (who, what, known, r['id']))
+                new = self._tell(machine, f, names, when(f, r['at']))
+                if new != (r['who'], r['text'], r['ok']):
+                    self.db.execute('UPDATE log SET who=?, text=?, ok=? WHERE id=?', new + (r['id'],))
             elif r['n'] is not None:
-                k, en, _, known = self.alarm(s.machine, r['n'])
+                k, en, _, known = self.alarm(machine, r['n'])
                 if known:
                     self.db.execute('UPDATE log SET kind=?, text=?, ok=1 WHERE id=?', (OF_CLASS[k], en, r['id']))
 
@@ -431,7 +438,7 @@ class Store:
         self.db.execute('INSERT INTO shown(machine, src, press, status, n, since, until) VALUES(?,?,?,?,?,?,?)',
                         (s.machine, s.src, s.cell.press) + silence(at - last) + (last, at))
 
-    # ---------------------------------------------------------------------------------- what people write, and the calls
+    # ------------------------------------------------------------------------------------------------ what people write
     def write(self, kind, text, who, machine=None, ref=None, follow=False, shift=None, at=None):
         """an entry of a person: its serial number"""
         if kind not in PEOPLE:
@@ -446,19 +453,40 @@ class Store:
                 (self.clock() if at is None else at, machine, press, kind, who, text, ref, int(follow), shift)
             ).lastrowid
 
-    def calls(self, rows, mark):
-        """rows of the paging's call log, and how far into it they go: both or neither"""
+    def names(self, machine, db=None):
+        """what is known of the names on a machine's list of supervisors: {place: [(from when, name)]}. A place whose
+        last name is '' has nobody typed yet since the PLC said that it changed hands"""
+        out = {}
+        for r in (db or self.db).execute('SELECT place, at, name FROM name WHERE machine=? ORDER BY at, rowid',
+                                         (machine,)):
+            out.setdefault(r['place'], []).append((r['at'], r['name']))
+        return out
+
+    def type_names(self, machine, typed, who, at=None):
+        """{place: name}, as somebody read them off the machine's own list; '' is nobody. A name counts for all its place
+        did since the PLC last said it changed hands, or ever: so a wrong letter is put right in the old lines too. The
+        number of the entry that says who typed what, or None: nothing was new"""
         with self.lock:
             self.db.execute('BEGIN IMMEDIATE')
             try:
-                for at, board, press, who, text in rows:
-                    key = self.named.get(self._plain(board)) or next(
-                        (s.machine for s in self.streams.values() if s.board == board and s.pin == 1), board)
-                    self.db.execute("INSERT INTO log(at, machine, press, kind, who, text, src) "
-                                    "VALUES(?,?,?,'call',?,?,?)", (at, key, press, who, text, board + '/call'))
-                self.db.execute("INSERT INTO meta VALUES('calls', ?) ON CONFLICT(key) DO UPDATE SET "
-                                "value=excluded.value", (json.dumps(mark),))
+                said, n = [], None
+                for place, name in sorted(typed.items()):
+                    r = self.db.execute('SELECT rowid, name FROM name WHERE machine=? AND place=? ORDER BY at DESC, '
+                                        'rowid DESC LIMIT 1', (machine, place)).fetchone()
+                    was = r['name'] if r else ''
+                    if name == was:
+                        continue
+                    if r:
+                        self.db.execute('UPDATE name SET name=? WHERE rowid=?', (name, r['rowid']))
+                    else:
+                        self.db.execute("INSERT INTO name VALUES(?,'typed',?,0,?)", (machine, place, name))
+                    said.append('%d %s%s' % (place, name or 'nobody', ' (was %s)' % was if was else ''))
+                if said:
+                    n = self.write('set', 'The names on its list of supervisors: %s.' % ', '.join(said), who, machine,
+                                   at=at)
+                    self._retell(machine, True)
                 self.db.execute('COMMIT')
+                return n
             except Exception:
                 self.db.execute('ROLLBACK')
                 raise

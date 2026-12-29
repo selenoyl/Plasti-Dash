@@ -2,8 +2,8 @@
  "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
  "id": 6,
  "name": "Midgate Bridge",
- "plc": "v14.0",
- "hmi": "v9.0",
+ "plc": "v14.3",
+ "hmi": "v9.1",
  "sides": false,
  "counts_rejects": true,
  "words": {

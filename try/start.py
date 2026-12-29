@@ -33,7 +33,7 @@ import p833_dash_server as D  # noqa: E402
 PASSWORD = 'test'                                         # any name goes with it
 DAYS = 66                                                 # of made-up time before today: a whole month is in it
 JUMPS = (300, 3600, 28800)
-KEPT = ('p833_dash.db', 'p833_dash.db-wal', 'p833_dash.db-shm', 'calls.csv', 'log.txt')        # what --fresh throws away
+KEPT = ('p833_dash.db', 'p833_dash.db-wal', 'p833_dash.db-shm', 'log.txt')                     # what --fresh throws away
 FILES = {'/': ('panel.html', 'text/html; charset=utf-8'), '/panel.js': ('panel.js', 'text/javascript; charset=utf-8'),
          '/panel.css': ('panel.css', 'text/css; charset=utf-8')}
 
@@ -92,7 +92,7 @@ class Panel(BaseHTTPRequestHandler):
             return self.reply(200, {'clock': '%s %s' % (D.P.day(self.clock.time()), clock), 'alive': f.alive,
                                     'ahead': int(self.clock.ahead), 'machines': f.state(),
                                     'wire': f.words(key) if key in f.machines else [],
-                                    'left': f.left(key) if key in f.machines else [0, 0, 0]})
+                                    'left': f.left(key) if key in f.machines else [0, 0]})
         return self.reply(404, {'said': 'There is no such page.'})
 
     def do_POST(self):
@@ -171,8 +171,8 @@ def main(argv=None):
     os.makedirs(a.data, exist_ok=True)
     listen = '0.0.0.0' if a.network else '127.0.0.1'
     cfg = D.load_config(os.path.join(HERE, 'config.json'))
-    cfg.update(listen=listen, port=a.port, calls_file=os.path.join(a.data, 'calls.csv'), tls_cert='',
-               users_file=os.path.join(a.data, 'users.json'), copy_folder='', banner='TEST: MADE-UP FLOOR')
+    cfg.update(listen=listen, port=a.port, tls_cert='', users_file=os.path.join(a.data, 'users.json'), copy_folder='',
+               banner='TEST: MADE-UP FLOOR')
     clock = Clock()
     D.time = D.P.time = D.S.time = clock
     try:                                                  # the ports first: a second one must not touch the database
@@ -190,7 +190,7 @@ def main(argv=None):
     app = D.App(cfg, a.data, secrets.token_hex(16), PASSWORD)
     app.store.clock = clock.time
     server.app = server.RequestHandlerClass.app = app
-    floor = M.Floor(app.store, clock, a.port, app.key, cfg['calls_file'], D.P.LABELS, app.cfg)
+    floor = M.Floor(app.store, clock, a.port, app.key, D.P.LABELS, app.cfg)
     last = max([s.cell.heard or 0 for s in app.store.streams.values()] + [0])
     clock.ahead = max(0.0, last - time.time())            # (the clock was put ahead the last time)
 

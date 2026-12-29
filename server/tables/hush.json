@@ -2,7 +2,7 @@
  "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
  "id": 9,
  "name": "Hush Panel",
- "plc": "v19.0",
+ "plc": "v19.3",
  "hmi": "v21.1",
  "sides": false,
  "counts_rejects": true,

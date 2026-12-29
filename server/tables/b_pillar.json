@@ -2,7 +2,7 @@
  "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
  "id": 12,
  "name": "B Pillar Upper",
- "plc": "v18.0",
+ "plc": "v18.2",
  "hmi": "v12.1",
  "sides": true,
  "counts_rejects": true,

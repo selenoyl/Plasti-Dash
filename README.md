@@ -28,11 +28,12 @@ own. Plasti-Page keeps doing the paging and is not touched.
 
 3. Open `http://<laptop>:8834/monitor` on the screen on the floor: it needs no sign-in.
 
-4. Sign in on the other pages with the name and password you use for Plasti-Page. On SHIFT NOTE, set the plant's shifts
-   first.
+4. SIGN IN is at the top of MONITOR: the name and password you use for Plasti-Page. At the bottom of WRITE AN ENTRY, set
+   the plant's shifts first.
 
-Until a board and a PLC send something, every machine says NOT HOOKED UP YET: that is right. The notes, the follow-ups,
-the tote label problems, the shift note and the last calls for help on MONITOR work from the first minute.
+A machine is heard once its PLC has the dashboard's routine and its Andon board the board's program 1.2.0 or newer. Until
+then it says NOT HOOKED UP YET: that is right. The notes, the follow-ups, the tote label problems and the shift note work
+from the first minute.
 
 **No internet on the laptop?** On another PC click Code, then Download ZIP, and bring the zip over by USB:
 
@@ -67,7 +68,7 @@ The database and the settings stay. What the program says: `sudo journalctl -u p
 
 ## Try it on a Windows PC
 
-Click Code, then Download ZIP. Extract All, open the folder, double-click START. It runs with a made-up floor of twelve
+Click Code, then Download ZIP. Extract All, open the folder, double-click START. It runs with a made-up floor of thirteen
 machines and a test panel to break them with. It brings its own Python and installs nothing. `READ ME FIRST.txt` says
 what to try.
 
@@ -75,16 +76,16 @@ what to try.
 
 | Page | Sign-in | What is on it |
 | --- | --- | --- |
-| MONITOR | no | Every machine's state, parts, run time, last fault; calls, late audits, follow-ups |
-| MACHINES | no | One machine: its day as a strip, parts by the hour, what stopped it over 1, 7 or 30 days |
+| MONITOR | no | Every machine's state, parts, run time, last fault; late audits, follow-ups; the way in |
+| One machine | no | From its tile: its day as a strip, parts by the hour, what stopped it over 1, 7 or 30 days |
 | VERSION INFO | no | This program's version and date, the credits, each machine's PLC program, the boards |
 | REPORTS | yes | A week or a month: the worst problem presses first, what cost the most, did the fix work |
-| LOG | yes | Every fault, tote and audit, and people's notes: numbered, searchable, never deleted |
-| SHIFT NOTE | yes | A shift's numbers, its note to sign, the note before to read; the shifts are set here |
-| AUDITS | yes | Every machine's audit log, late ones first; by supervisor; tote label problems |
+| LOG | yes | Every fault, tote, audit and note: numbered, searchable, never deleted; the machines beside it |
+| WRITE AN ENTRY | yes | Maintenance, turnover, shift note, tote label problem; the plant's shifts are set here |
+| AUDITS | yes | Every machine's audit log, late ones first; by supervisor; the names on the machines' lists |
 | FOLLOW-UPS | yes | The notes that still want something done |
 
-The pages with no sign-in show no person's name. The log of the calls for help is Plasti-Page's own.
+The pages with no sign-in show no person's name. The calls for help are not here: Plasti-Page's own log has them.
 
 ## What is in this folder
 

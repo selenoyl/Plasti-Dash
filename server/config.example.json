@@ -7,13 +7,12 @@
   "machines": [],
   "_boards": "Only for a board whose name does not say its machine, as {'SPARE7': 'drainplug'}. Its PLC says it anyway.",
   "boards": {},
-  "_shifts": "Set on the SHIFT NOTE page, and what is set there goes first. Here: [['1st shift', '06:30'], ...].",
+  "_shifts": "Set on WRITE AN ENTRY, and what is set there goes first. Here: [['1st shift', '06:30'], ...].",
   "shifts": [],
   "banner": "",
 
-  "_paging": "The paging program's own files, read and never written: its accounts, its call log, its certificate.",
+  "_paging": "The paging program's own files, read and never written: its accounts, its certificate.",
   "users_file": "/var/lib/p833-receiver/users.json",
-  "calls_file": "/var/log/p833-receiver/calls.csv",
   "tls_cert": "/etc/p833-receiver/tls/cert.pem",
   "tls_key": "/etc/p833-receiver/tls/key.pem",
 

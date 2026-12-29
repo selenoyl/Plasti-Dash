@@ -8,7 +8,8 @@
   });
   var body = document.body, live = document.getElementById('live');
   if (!live) return;
-  var screen = document.querySelector('.screen'), clock = document.getElementById('clock');
+  var screen = document.querySelector('.screen'), clock = document.getElementById('clock'),
+      shift = document.getElementById('shift');
   var EVERY = 5000, OLD = 30000, last = Date.now(), shown = live.innerHTML;
 
   function fit() {
@@ -25,6 +26,7 @@
     if (text !== shown) { live.innerHTML = shown = text; }
     var now = live.firstElementChild;
     clock.textContent = now.dataset.clock;
+    shift.textContent = now.dataset.shift;
     body.classList.toggle('dim', now.dataset.dim === '1');
   }
 

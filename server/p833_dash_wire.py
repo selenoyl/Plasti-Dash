@@ -8,15 +8,18 @@ A message is two-digit groups and a check group of two digits, as on a bank acco
 when divided by 97. The first digit is its kind:
   1 on    2 cleared    3 good parts, a running total    4 rejects, the same    5 a full tote, its count (6 its RH side)
   7 the program's version x 10    9 the press number: all six digits long, the number three of them
-  8 a line of the audit log, 24 digits    0 a supervisor's name, 8 digits and two a letter
+  8 a line of the audit log, 24 digits
 For kinds 1 and 2: 1 to 896 the alarm's number, 901 to 959 (kind 1) which program this is, 960 to 991 (kind 1) the
 machine's state, 2 000 nothing is on, 2 999 the program has just started.
 
-No supervisor's code is ever a field here; a supervisor is the place on the machine's list, 1 to 20. Python's own
+The wire is off between messages. A group is one on and one off: how long the wire is on is its first digit, how long it
+is off after that its second. A short pulse closes the message, a second of rest follows.
+
+No supervisor's code or name is ever a field here; a supervisor is the place on the machine's list, 1 to 20. Python's own
 library only, 3.6 or newer.
 """
 
-ON, CLEARED, GOOD, REJECTS, TOTE, TOTE_RH, VERSION, LINE, PRESS, NAME = 1, 2, 3, 4, 5, 6, 7, 8, 9, 0
+ON, CLEARED, GOOD, REJECTS, TOTE, TOTE_RH, VERSION, LINE, PRESS = 1, 2, 3, 4, 5, 6, 7, 8, 9
 NOTHING, STARTED, LAST_ALARM, WHICH, STATE, LAST_STATE = 0, 999, 896, 900, 960, 991
 RUNNING, AUTO, MANUAL, INACTIVE, BYPASS = 1, 2, 4, 8, 16
 FIELDS = (('line', 3), ('day', 2), ('hour', 2), ('minute', 2), ('event', 2), ('who', 2), ('slot', 1), ('side', 1),
@@ -26,6 +29,8 @@ LINE_DIGITS = 1 + sum(n for _, n in FIELDS) + 2
 CELL, SETTINGS, MAINT, OPERATOR = 21, 22, 23, 24          # who, after the list's 20 places
 CLOCKED = (4, 5, 6, 7, 8, 10)                             # events whose two numbers are a deadline's hour and minute
 EVENTS = (1,) + tuple(range(3, 30))
+CALL = 28                                                 # the line about a call for help: Plasti-Page's, not sent
+BASE, STEP, REST = 60, 80, 1000                           # ms: a digit 0, each one more, the rest after a message
 
 
 def with_check(s):                                        # any one wrong digit shows, and any two neighbours swapped
@@ -42,13 +47,12 @@ def line(f):
     return with_check(s)
 
 
-def name(place, text):
-    return with_check('%d%03d%02d' % (NAME, place, len(text)) + ''.join(
-        '%02d' % (ord(c) - 32 if 32 <= ord(c) < 127 else 31) for c in text))
+def on_wire(d):                                           # how long a message takes, ms, its closing pulse with it
+    return sum(BASE + STEP * int(c) for c in d) + BASE
 
 
 def read(d):
-    """a message's digits as text -> {'kind': ..., 'n': ...} or a log line's or a name's fields; None: not whole"""
+    """a message's digits as text -> {'kind': ..., 'n': ...} or a log line's fields; None: not whole"""
     if len(d) < SHORT or len(d) % 2 or set(d) - set('0123456789'):
         return None
     if int(d) % 97 != 1 or not 2 <= int(d[-2:]) <= 98:
@@ -62,12 +66,7 @@ def read(d):
             f[k], at = int(d[at:at + n]), at + n
         sane = f['day'] <= 31 and f['hour'] < 24 and f['minute'] < 60 and f['event'] in EVENTS and f['who'] <= 24
         return f if sane else None
-    if kind == NAME:
-        if len(d) != 8 + 2 * int(d[4:6]) or not 1 <= int(d[1:4]) <= 20:
-            return None
-        text = ''.join(chr(int(d[i:i + 2]) + 32) for i in range(6, len(d) - 2, 2))
-        return {'kind': NAME, 'place': int(d[1:4]), 'name': ''.join(c if c < '\x7f' else '?' for c in text)}
-    return {'kind': kind, 'n': int(d[1:4])} if len(d) == SHORT else None
+    return {'kind': kind, 'n': int(d[1:4])} if kind and len(d) == SHORT else None
 
 
 def clock(h, m):
@@ -94,12 +93,13 @@ def who(f, w, names, old=None):
 
 def what(f, w, names, old=None):
     """what a line says, in the PLC's words. f: read()'s fields. w: the machine's own LogK_ words, out of its PLC file
-    (../plc/make_tables.py). names: {place: name} now; old: {place: name} before the change a list line (14 to 17) tells.
+    (../plc/make_tables.py). names: {place: name} from that line on; old: {place: name} before it, for the lines that
+    tell of a place on the list (14 to 17).
     """
     e, a, b, s = f['event'], f['a'], f['b'], str(f['slot'])
     side = w[('LogK_LH', 'LogK_RH')[f['side'] - 1]] if f['side'] in (1, 2) and 'LogK_LH' in w else ''
     call = {2: 'Maint', 3: 'Tech', 4: 'Sup', 5: 'Qual', 6: 'Pack', 7: 'Aud', 8: 'Cam', 9: 'RR'}
-    one = names.get(b) or (old or {}).get(b) or 'place %d' % b
+    one = names.get(b) or 'Supervisor %d' % b
     was = (old or {}).get(b) or one
     if 4 <= e <= 7:
         text = w['LogK_Check'] + s + w['LogK_Paren'] + clock(a, b) + w['LogK_ParenEnd'] + w[

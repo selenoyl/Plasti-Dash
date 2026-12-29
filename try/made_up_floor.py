@@ -1,16 +1,14 @@
-"""A made-up floor to try the dashboard with: twelve machines, their PLCs and their boards, none of them real.
+"""A made-up floor to try the dashboard with: thirteen machines, their PLCs and their boards, none of them real.
 
-By Ethan Brady & Ryan Raikes, 23 Dec 2026. It is there to try the pages before any PLC is touched, and nothing in here
+By Ethan Brady & Ryan Raikes, 28 Dec 2026. It is there to try the pages before any PLC is touched, and nothing in here
 touches one. A made-up PLC says what a real one will say: the same digits, in the same order, no faster than the wire
 lets it. A made-up board sends it on as a real board does: numbered, with its age, kept while the Wi-Fi is out.
 
 start.py runs it beside the real server, and the test panel takes a hand in it. Nobody named in here exists, and no real
 machine did any of this. Python's own library only, 3.6 or newer.
 """
-import csv
 import http.client
 import json
-import os
 import random
 import threading
 import time
@@ -27,16 +25,14 @@ ON_TIME = {1: .95, 2: .7, 3: .85}                         # how often each comes
 DUE = ((1, 7), (2, 11), (3, 15), (4, 19), (5, 23), (6, 3))              # the audits' deadlines, slot and hour. Each has
 #                                                           the four hours before it as its window, as in the PLC files
 RABBITS = (1, 3, 5)                                       # the deadlines with a Red Rabbit after them
-WHO = {2: 'Maintenance', 3: 'Technician', 4: 'Supervisor', 5: 'Quality', 6: 'Packaging', 7: 'Supervisor',
-       8: 'Maintenance', 9: 'Maintenance'}                # whom a call for help is for, by its code
-MORE = {7: ' for audit check-in', 8: ' for a camera fault', 9: ': the Red Rabbit failed'}
 # key, its board, press, seconds a part, minutes between troubles, minutes a fault lasts, how far behind its version is
 MACHINES = (('rsp_lh', 'RSP_LH', 14, 52, 150, 5, 0), ('rsp_rh', 'RSP_RH', 22, 52, 130, 6, 0),
             ('fsp_lh', 'FSP_LH', 26, 58, 120, 6, 1), ('fsp_rh', 'FSP_RH', 27, 58, 70, 11, 0),
             ('seatbelt', 'SEATBELT', 18, 47, 160, 5, 0), ('midgate', 'MIDGATE', 25, 66, 110, 7, 1),
             ('b_lower', 'B_LOWER', 31, 61, 85, 9, 0), ('hush', 'HUSH', 12, 44, 170, 4, 0),
             ('camcover', 'CAMCOVER', 9, 39, 190, 5, 0), ('drainplug', 'SPARE7', 33, 41, 200, 4, 0),
-            ('a_pillar', 'A_PILLAR', 35, 55, 140, 7, 0), ('b_pillar', 'B_PILLAR', 29, 54, 145, 6, 0))
+            ('a_pillar', 'A_PILLAR', 35, 55, 140, 7, 0), ('b_pillar', 'B_PILLAR', 29, 54, 145, 6, 0),
+            ('underseat', 'UNDERSEAT', 30, 49, 155, 5, 0))
 FIXED = ('Cleaned the sensor and set its gap. Ten parts, all good.', 'A loose plug at the valve block. Seated it.',
          'Reset it and ran it home. Nothing is bent.', 'New ribbon in the printer, cleaned the head.',
          'Air was low at the drop. The valve was half shut.', 'Took a broken clip out of the track.',
@@ -52,11 +48,11 @@ SIGNED = ('Ran the plan. %s gave the most trouble.', 'Maintenance was at %s twic
           'One new operator, stayed with them at %s.', 'Totes ran short for an hour. %s stood still for it.',
           'Good shift. Nothing left open but %s.', 'Swept the cells, labels refilled at %s.')
 NOT_OFTEN = ('rabbit', 'audit', 'bypass', 'e-stop', 'estop', 'manual', 'rejected', 'memory', 'battery', 'box')
-START, WHICH, ALARM, STATE, TOTE, VERSION, PRESS, MINUTE, GOOD, REJECTS, NAME, LINE = range(12)       # what a message is
+START, WHICH, ALARM, STATE, TOTE, VERSION, PRESS, MINUTE, GOOD, REJECTS, LINE = range(11)             # what a message is
 
 
-def seconds(digits):                                      # how long it is on the wire: 100 ms and 100 ms x the digit,
-    return sum(.2 + .1 * int(d) for d in digits)          # and 100 ms after each
+def seconds(digits):                                      # how long it is on the wire
+    return W.on_wire(digits) / 1000.0
 
 
 class Machine:
@@ -95,7 +91,7 @@ class Machine:
         self.power, self.free, self.going, self.ticks = True, self.t, None, 0
         self.want, self.said, self.seen, self.turn, self.last = {START, WHICH, VERSION, PRESS}, set(), set(self.on), 0, 0
         self.state_said = self.good_said = self.reject_said = self.press_said = None
-        self.totes, self.places, self.lines, self.tell = [], list(range(1, 21)), [], {GOOD, REJECTS}
+        self.totes, self.lines, self.tell = [], [], {GOOD, REJECTS}
         self.moving = self.running = self.inactive = False
         self.at.update(tick=self.t + 60, again=self.t + 28800, part=NEVER, tail=NEVER, idle=self.t + 3600, wire=self.t)
 
@@ -105,7 +101,7 @@ class Machine:
     def news(self, alarm=False):                          # there is something to say: now, or when the wire is free
         if self.at['wire'] == NEVER:
             self.at['wire'] = max(self.t, self.free)
-        elif alarm and self.going and self.going[0] >= NAME:
+        elif alarm and self.going and self.going[0] == LINE:
             self.going, self.at['wire'] = None, self.t + 1                    # a long message steps aside for it
 
     def bits(self):
@@ -140,8 +136,6 @@ class Machine:
             return GOOD, W.number(W.GOOD, self.good)
         if self.reject != self.reject_said and self.table['counts_rejects'] and (not few or REJECTS in self.tell):
             return REJECTS, W.number(W.REJECTS, self.reject)
-        if self.places:
-            return NAME, W.name(self.places[0], SUPERVISORS.get(self.places[0], ''))
         if self.lines:
             return LINE, self.lines[0]
         return None
@@ -165,8 +159,8 @@ class Machine:
             self.press_said = value
         elif src == MINUTE:
             self.turn = 1 - self.turn
-        elif src in (TOTE, NAME, LINE):
-            del {TOTE: self.totes, NAME: self.places, LINE: self.lines}[src][0]
+        elif src in (TOTE, LINE):
+            del {TOTE: self.totes, LINE: self.lines}[src][0]
         self.last = n or self.last
 
     def _wire(self):
@@ -191,7 +185,7 @@ class Machine:
         if not self.coarse:
             self.want |= {WHICH, VERSION, PRESS}
             self.good_said = self.reject_said = None
-            self.places, self.lines = list(range(1, 21)), list(self.kept)
+            self.lines = list(self.kept)
             self.news()
         self.at['again'] = self.t + 28800
 
@@ -275,10 +269,6 @@ class Machine:
             good = event == 1 and self.r.random() < .93
             self.line(event, who, slot, n, n if good else n + self.r.choice((-1, 1)), side)
 
-    def call(self, code, who=W.OPERATOR):
-        self.floor.call(self, code)
-        self.line(28, who, 0, code, self.press)
-
     # ---------------------------------------------------------- the pilot: what it does if nobody takes a hand in it
     def fly(self, pilot, told=False):                     # a generator that yields the seconds until it goes on, or None
         self.pilot, self.told = pilot, told
@@ -347,10 +337,7 @@ class Machine:
         self.halt()
         self.alarm(n)
         if long > 200:
-            yield 90
-            if r.random() < .7:
-                self.call(8 if 'camera' in self.table['alarms'][n][1].lower() else 2)
-            yield long - 90
+            yield long
             if r.random() < .16:
                 self.floor.note(self, 'maint', r.choice(FIXED), r.choice(('Tech A', 'Tech B')))
             elif r.random() < .035:                       # a repair, written on the fault itself: did it work?
@@ -452,7 +439,6 @@ class Machine:
         self.step()
         if not good:
             self.alarm(self.locked)
-            self.call(9, W.CELL)
             yield NEVER if by_panel else r.uniform(200, 1500)                 # (from the panel: until CLEAR IT)
             self.unlock(slot)
 
@@ -531,7 +517,7 @@ class Board:
 
     def says(self, now):
         self.rssi = max(-82, min(-42, self.rssi + self.r.randint(-1, 1)))
-        return dict(fw='1.2.0-d1', up=int(max(0, now - self.up_since)), rssi=self.rssi, waiting=len(self.queue),
+        return dict(fw='1.2.0', up=int(max(0, now - self.up_since)), rssi=self.rssi, waiting=len(self.queue),
                     lost=self.lost, bad=self.bad)
 
     def due(self, now):                                   # something waits, or a minute has gone by
@@ -560,12 +546,11 @@ class Floor:
     """all of them, and the time they live in. history() makes up the weeks before, run() is now, jump() goes ahead"""
     STEP = 6 * 3600
 
-    def __init__(self, store, clock, port, key, calls_file, labels, cfg):
-        self.store, self.clock, self.port, self.key, self.calls_file, self.labels, self.cfg = (
-            store, clock, port, key, calls_file, labels, cfg)
+    def __init__(self, store, clock, port, key, labels, cfg):
+        self.store, self.clock, self.port, self.key, self.labels, self.cfg = store, clock, port, key, labels, cfg
         self.tables, self.lock, self.alive, self.bulk = store.tables, threading.RLock(), True, False
         self.r, self.open_from, self.at = random.Random(833), NEVER, 0
-        self.rows, self.notes, self.open_notes, self.signed = [], [], [], 0
+        self.notes, self.open_notes, self.signed = [], [], 0
         self.machines, self.boards = {}, {}
         self.heard = {m[0]: deque(maxlen=40) for m in MACHINES}
 
@@ -589,12 +574,14 @@ class Floor:
                 row = self.store.db.execute("SELECT wire FROM log WHERE machine=? AND kind='line' ORDER BY id DESC "
                                             'LIMIT 1', (key,)).fetchone()
                 m.line_no = int(row['wire'][1:4]) if row else 0
-                m.want, m.places, m.said = set(), [], set(c.on)                 # (no power-up: it never went off)
+                m.want, m.said = set(), set(c.on)                                # (no power-up: it never went off)
                 m.good_said, m.reject_said, m.press_said = m.good, m.reject, c.press
             m.r.seed('%s %d' % (key, start))
             m.fly(m.work())
             self.machines[key], self.boards[key] = m, Board(board, '%s %d' % (board, start), start)
         self.signed = start
+        for key in () if last else list(self.machines)[:-1]:                  # (typed on the laptop. One waits for it)
+            self.store.type_names(key, SUPERVISORS, 'The test', start)
         if last:
             self._on_to(now, tell)
         else:
@@ -664,9 +651,7 @@ class Floor:
             if at - t > 4 * 86400 and self.r.random() < .15:
                 self.store.write('done', 'Done, and tried with ten parts.', 'Tech B', machine, n, at=at - 30)
                 self.open_notes.remove((n, machine, t))
-        if self.rows:
-            self.store.calls(sorted(self.rows), self.store.meta('calls') or {})
-        self.notes, self.rows = [], []
+        self.notes = []
 
     def _entry(self, machine, fault, t):                  # the entry of that fault: the last one before the note
         if not fault:
@@ -718,19 +703,6 @@ class Floor:
     def _listen(self, key, said):
         self.heard[key].extend(said)
         return said
-
-    def call(self, m, code):                              # what the paging program does with a call: a line in its log
-        text = '%s requested to press %d%s.' % (WHO[code], m.press, MORE.get(code, ''))
-        if self.bulk:
-            self.rows.append((m.t, self.boards[m.key].name, m.press, WHO[code], text))
-            return
-        new = not os.path.exists(self.calls_file)
-        with open(self.calls_file, 'a', encoding='utf-8', newline='') as f:
-            w = csv.writer(f)
-            if new:
-                w.writerow('time board cell press code who message result attempts detail'.split())
-            w.writerow((time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(m.t)), self.boards[m.key].name,
-                        m.table['name'], m.press, code, WHO[code], text, 'paged', 1, ''))
 
     def note(self, m, kind, text, who, later=False, fault=0):
         text = text or self.r.choice(self.labels)
@@ -804,12 +776,6 @@ class Floor:
         m.hold()
         m.fly(m.checked(rabbit=True, by_panel=True, good=False), told=True)
 
-    def do_call(self, m, b, now, n):
-        if n not in range(2, 7):
-            raise ValueError(n)
-        m.call(n)
-        b.bad += 1                                        # (it cuts a message of the data short, as a real one does)
-
     def do_press(self, m, b, now, n):
         if not 1 <= n <= 999:
             raise ValueError(n)
@@ -863,13 +829,12 @@ class Floor:
             return out
 
     def left(self, key):
-        """what still waits for its wire: (names, log lines, about how many seconds that takes)"""
+        """what still waits for its wire: (log lines, about how many seconds that takes)"""
         with self.lock:
             m = self.machines[key]
             if not m.power:
-                return 0, 0, 0
-            long = [seconds(W.name(n, SUPERVISORS.get(n, ''))) for n in m.places] + [seconds(d) for d in m.lines]
-            return len(m.places), len(m.lines), int(sum(long) + len(long))
+                return 0, 0
+            return len(m.lines), int(sum(seconds(d) + 1 for d in m.lines))
 
     def words(self, key):
         """what went over a wire last, the newest first: [(clock, digits, what it says)]"""
@@ -877,8 +842,7 @@ class Floor:
             m, out = self.machines[key], []
             for at, d in reversed(self.heard[key]):
                 x, f = time.localtime(at), W.read(d)
-                parts, i = [1] + {W.LINE: [n for _, n in W.FIELDS], W.NAME: [3] + [2] * (len(d) // 2 - 3)}.get(
-                    f['kind'], [3]) + [2], 0
+                parts, i = [1] + ([n for _, n in W.FIELDS] if f['kind'] == W.LINE else [3]) + [2], 0
                 shown = []                                # the digits by their meaning: 1 023 74
                 for n in parts:
                     shown.append(d[i:i + n])
@@ -892,8 +856,6 @@ class Floor:
         if k == W.LINE:
             return 'Log line %d: %s  %s' % (f['line'], W.who(f, m.table['words'], SUPERVISORS),
                                             W.what(f, m.table['words'], SUPERVISORS))
-        if k == W.NAME:
-            return 'Supervisors\' list, place %d: %s' % (f['place'], f['name'] or 'nobody')
         if k == W.ON and W.WHICH < n < W.STATE:
             return 'I am program %d: %s' % (n - W.WHICH, m.table['name'])
         if k == W.ON and W.STATE <= n <= W.LAST_STATE:

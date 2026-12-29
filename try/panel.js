@@ -7,22 +7,19 @@
       'The alarm comes on and the machine stops. MONITOR has it in 5 to 15 seconds, and again when it clears.'],
     ['', [['part', 'ONE GOOD PART'], ['reject', 'ONE REJECT'], ['tote', 'A FULL TOTE'],
       ['miscount', 'TOTE COUNT WAS OFF']],
-      'Its tile and MACHINES count the part. The totes are in LOG, under Totes and labels.'],
+      'Its tile and its page count the part. The totes are in LOG, under Totes and labels.'],
     ['', [['late', 'AUDIT DEADLINE MISSED'], ['audit', 'SUPERVISOR DOES THE AUDIT'], ['rabbit', 'RED RABBIT PASSES'],
       ['badrabbit', 'RED RABBIT FAILS']],
       'AUDIT LATE until the supervisor does the audit. A Red Rabbit takes a minute; one that fails locks the machine ' +
       'until CLEAR IT.'],
     ['', [['wait', 'NOBODY AT IT'], ['manual', 'KEY IN MANUAL'], ['clear', 'RUN AGAIN']],
       'Nobody at it: WAITING after 3 minutes, INACTIVE after an hour. Go 1 HOUR AHEAD to see it.'],
-    ['call', [['call', 'CALL FOR HELP', 1]],
-      'It is on MONITOR under CALLS FOR HELP, as the paging program logs it.'],
     ['', [['unplug', 'UNPLUG THE MACHINE'], ['plcoff', 'ONLY ITS PLC OFF'], ['wifi', 'WI-FI OUT'],
       ['on', 'ALL BACK ON']],
       'NO SIGNAL after 3 minutes, INACTIVE after an hour: go 5 MINUTES or 1 HOUR AHEAD. With the Wi-Fi out the board ' +
       'keeps everything and sends it later, and LOG has the right times.'],
     ['press', [['press', 'MOVE IT TO THIS PRESS', 1], ['newplc', 'LOAD THE NEWEST PLC PROGRAM']],
       'VERSION INFO says which program is in each machine, LOG has both changes.']];
-  var CALLS = [[2, 'Maintenance'], [3, 'Technician'], [4, 'Supervisor'], [5, 'Quality'], [6, 'Packaging']];
   var list = {}, chosen = '', rows = {}, busy = false, alive = true;
 
   function $(id) { return document.getElementById(id); }
@@ -82,7 +79,7 @@
         field.setAttribute('aria-label', 'Press number');
       } else if (h[0]) {
         field = make('select');
-        field.setAttribute('aria-label', h[0] === 'call' ? 'Who is called' : 'Which alarm');
+        field.setAttribute('aria-label', 'Which alarm');
       }
       if (field) {
         field.id = 'f-' + h[0];
@@ -102,7 +99,6 @@
       box.appendChild(make('p', '', h[2]));
       $('groups').appendChild(box);
     });
-    options($('f-call'), CALLS, 2);
   }
 
   function pill(m) {
@@ -135,9 +131,9 @@
         if (document.activeElement !== $('f-press')) $('f-press').value = m.press;
       }
     });
-    $('left').textContent = (a.left[2] < 15 ? '' : 'still to go: ' + [a.left[0] ? a.left[0] + ' names' : '', a.left[1] ?
-      a.left[1] + (a.left[1] > 1 ? ' log lines' : ' log line') : ''].filter(Boolean).join(' and ') + ', about ' +
-      (a.left[2] < 90 ? a.left[2] + ' s' : Math.round(a.left[2] / 60) + ' min') + '. ') + 'The newest is on top';
+    $('left').textContent = (a.left[1] < 15 ? '' : 'still to go: ' + a.left[0] + (a.left[0] > 1 ? ' log lines' :
+      ' log line') + ', about ' + (a.left[1] < 90 ? a.left[1] + ' s' : Math.round(a.left[1] / 60) + ' min') + '. ') +
+      'The newest is on top';
     $('wire').textContent = '';
     a.wire.forEach(function (w) {
       var r = make('tr');

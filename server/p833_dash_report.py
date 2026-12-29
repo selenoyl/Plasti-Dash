@@ -189,19 +189,22 @@ def _still(holds, now, marks):                            # nobody has done it: 
         marks[h['id']] = {'held': True} if now else {}
 
 
-def by_person(done, rabbits):
+def by_person(st, done, rabbits):
     """[(name, audits, on time, late, the longest in minutes, Red Rabbits, late ones, failed ones)], the most late first.
-    A late audit stands with the one who did it in the end; one that nobody has done yet is nobody's"""
+    A late audit stands with the one who did it in the end; one that nobody has done yet is nobody's. "Supervisor 3" is a
+    place on one machine's list that has no name yet: another machine's third place is somebody else"""
+    def name(x):
+        return '%s, %s' % (x['who'], name_of(st, x['m'])) if re.match(r'Supervisor \d+\Z', x['who']) else x['who']
     out = {}
     for x in done:
         if x['who'] and not x['again']:
-            p = out.setdefault(x['who'].lower(), [x['who'], 0, 0, 0, 0, 0, 0, 0])
+            p = out.setdefault(name(x).lower(), [name(x), 0, 0, 0, 0, 0, 0, 0])
             p[1] += 1
             p[2 if x['late'] is None else 3] += 1
             p[4] = max(p[4], x['late'] or 0)
     for x in rabbits:
         if x['what'] != 'skipped':
-            p = out.setdefault(x['who'].lower(), [x['who'], 0, 0, 0, 0, 0, 0, 0])
+            p = out.setdefault(name(x).lower(), [name(x), 0, 0, 0, 0, 0, 0, 0])
             p[5] += 1
             p[6] += (x['late'] or 0) > RABBIT_MIN
             p[7] += x['what'] == 'failed'
@@ -222,7 +225,7 @@ def figures(st, db, shifts, start, end, now):
 
     def cell(m, press):
         return cells.setdefault((m, press or 0), dict(sec=dict.fromkeys(S.STATUSES, 0.0), stops=0, faults={}, good=0,
-                                                      rejects=0, calls=0, due=0, late=0, quiet=0.0))
+                                                      rejects=0, due=0, late=0, quiet=0.0))
     grid, day = [], shift_at(shifts, start)[3]            # [from, to, the day, which shift]
     while begins(shifts, day) < to:
         grid += [(a, b, day, i) for i, (_, a, b) in enumerate(turns(shifts, day))]
@@ -248,11 +251,6 @@ def figures(st, db, shifts, start, end, now):
                         'GROUP BY machine, press', (int(start // S.QUARTER_S), int(-(-to // S.QUARTER_S)))):
         c = cell(r[0], r[1])
         c['good'], c['rejects'] = r[2], r[3]
-    calls = {}
-    for r in db.execute("SELECT machine, press, who, count(*) FROM log WHERE kind='call' AND at >= ? AND at < ? "
-                        'GROUP BY machine, press, who', (start, to)):
-        cell(r[0], r[1])['calls'] += r[3]
-        calls[r[2]] = calls.get(r[2], 0) + r[3]
     done, rabbits, totes, _ = audits(st, db, start, to, now)
     table = [[n] + [0] * 9 for n, _ in shifts]            # due, late, longest, count off, Red Rabbits, late, failed,
     for x in done:                                        # skipped, tote No
@@ -273,12 +271,11 @@ def figures(st, db, shifts, start, end, now):
         _row(table, grid, begin, x['t'])[9] += 1
     return {
         'from': start, 'to': to, 'shifts': [n for n, _ in shifts], 'audits': table,
-        'calls': sorted(([k or '', v] for k, v in calls.items()), key=lambda x: (-x[1], x[0])),
         'lost': [[d.isoformat(), i, round(x['FAULT']), round(x['RUNNING'])] for g, (a, _, d, i) in enumerate(grid)
                  for x in (lost.get(g) or dict.fromkeys(('FAULT', 'RUNNING'), 0),) if a < to],
         'cells': [dict(m=m, name=name_of(st, m), press=p, sec=[round(c['sec'][w]) for w in S.STATUSES],
-                       stops=c['stops'], good=c['good'], rejects=c['rejects'], calls=c['calls'], due=c['due'],
-                       late=c['late'], quiet=round(c['quiet']),
+                       stops=c['stops'], good=c['good'], rejects=c['rejects'], due=c['due'], late=c['late'],
+                       quiet=round(c['quiet']),
                        faults=sorted(([n, round(s), k] + list(st.alarm(m, n)[1:3]) for n, (s, k) in c['faults'].items()),
                                      key=lambda x: (-x[1], x[0])))
                   for (m, p), c in sorted(cells.items())]}
@@ -297,7 +294,7 @@ def short(f):
     """the few numbers of a stretch that the small bars and the comparisons need"""
     sec = {w: total(f, w) for w in S.STATUSES}
     return dict(down=sec['FAULT'], run=S.share(sec), good=sum(c['good'] for c in f['cells']),
-                calls=sum(n for _, n in f['calls']), due=sum(t[1] for t in f['audits']),
+                due=sum(t[1] for t in f['audits']),
                 late=sum(t[2] for t in f['audits']), stops=sum(c['stops'] for c in f['cells']),
                 by=[[c['m'], c['press'], c['sec'][S.STATUSES.index('FAULT')], c['stops']] for c in f['cells']])
 
@@ -320,7 +317,7 @@ def signed(f):
                                                                 key=lambda x: (-x[0], x[1]))[:3])
     out = ['%s good parts' % format(x['good'], ',')] + (['run time %d%%' % x['run']] if x['run'] is not None else [])
     out += ['%s down%s' % (said(x['down']), ' (%s)' % worst if worst else ''),
-            '%d call%s for help' % (x['calls'], '' if x['calls'] == 1 else 's')]
+            '%d stop%s' % (x['stops'], '' if x['stops'] == 1 else 's')]
     out += ['%d of %d audits late' % (x['late'], x['due'])] if x['due'] else []
     return 'The shift as it stood at signing: %s.' % ', '.join(out)
 

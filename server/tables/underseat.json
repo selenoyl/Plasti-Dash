@@ -1,0 +1,352 @@
+{
+ "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
+ "id": 15,
+ "name": "Underseat Cover",
+ "plc": "v1.0",
+ "hmi": "v1.0",
+ "sides": false,
+ "counts_rejects": true,
+ "words": {
+  "LogK_Added": "Added supervisor ",
+  "LogK_Call": "Call for help: ",
+  "LogK_CallAud": "Supervisor, audit check-in",
+  "LogK_CallCam": "Maintenance, camera fault",
+  "LogK_CallMaint": "Maintenance",
+  "LogK_CallPack": "Packaging",
+  "LogK_CallQual": "Quality",
+  "LogK_CallRR": "Maintenance, Red Rabbit failed",
+  "LogK_CallSup": "Supervisor",
+  "LogK_CallTech": "Technician",
+  "LogK_Cell": "Cell",
+  "LogK_Check": "Audit ",
+  "LogK_CheckIn": "Audit",
+  "LogK_Colon": ":",
+  "LogK_Counted": ": counted ",
+  "LogK_Deadline": "Deadline ",
+  "LogK_Hr": " h",
+  "LogK_Maint": "Maintenance",
+  "LogK_Min": " min",
+  "LogK_Missed": " missed - cell held",
+  "LogK_NewCode": "New code for ",
+  "LogK_NoParts": " passed over: no parts",
+  "LogK_Notice": " passed over: under the notice",
+  "LogK_NoticeSet": "Notice set to ",
+  "LogK_Off": " off",
+  "LogK_OK": " - OK",
+  "LogK_On": " on",
+  "LogK_Operator": "Operator",
+  "LogK_Paren": " (",
+  "LogK_ParenEnd": ")",
+  "LogK_Plc": ", PLC ",
+  "LogK_PressP": " (press ",
+  "LogK_PressSet": "Press number set to ",
+  "LogK_Removed": "Removed supervisor ",
+  "LogK_Renamed": "Renamed ",
+  "LogK_RR": "Red Rabbit ",
+  "LogK_RRCaught": "Red Rabbit caught: ",
+  "LogK_RRClear": " lock cleared",
+  "LogK_RRClips": "clips",
+  "LogK_RRDl": " Red Rabbit",
+  "LogK_RRNoMatch": " failed: no match",
+  "LogK_RRNothing": " failed: nothing caught",
+  "LogK_RRNums": " 1 2 3 4 5 6",
+  "LogK_RRPassed": " passed",
+  "LogK_RRSkip": " skipped",
+  "LogK_RRSticker": "Red Rabbit sticker",
+  "LogK_Settings": "Settings",
+  "LogK_SetTo": " - set to ",
+  "LogK_SetTo2": " set to ",
+  "LogK_SkipOff": "Skip next audit cancelled",
+  "LogK_SkipOn1": "Skip next audit (",
+  "LogK_SkipOn2": ") on",
+  "LogK_Skipped": " skipped by maintenance",
+  "LogK_Slash": "/",
+  "LogK_Sp": " ",
+  "LogK_Sp2": "  ",
+  "LogK_Started": "Log started: program loaded",
+  "LogK_To": " to ",
+  "LogK_ToteNo": "Tote No: counted ",
+  "LogK_ToteSet": "Tote count set to ",
+  "LogK_Was": " (was ",
+  "LogK_Window": "Window set to ",
+  "T12_AM": " AM",
+  "T12_PM": " PM"
+ },
+ "alarms": {
+  "1": [
+   "down",
+   "Cycle stopped: master power was lost.",
+   "Ciclo detenido: se perdi\u00f3 la energ\u00eda principal."
+  ],
+  "4": [
+   "down",
+   "Part lock did not go down, or came up in the cycle.",
+   "El seguro de pieza no baj\u00f3, o se levant\u00f3 en el ciclo."
+  ],
+  "5": [
+   "down",
+   "Part lock did not go up in time.",
+   "El seguro de pieza no subi\u00f3 a tiempo."
+  ],
+  "6": [
+   "down",
+   "Part lock: both sensors on.",
+   "Seguro de pieza: los dos sensores activos."
+  ],
+  "7": [
+   "down",
+   "Clip driver 1 did not go down in time.",
+   "El insertador de clips 1 no baj\u00f3 a tiempo."
+  ],
+  "8": [
+   "down",
+   "Clip driver 2 did not go down in time.",
+   "El insertador de clips 2 no baj\u00f3 a tiempo."
+  ],
+  "9": [
+   "down",
+   "Clip driver 3 did not go down in time.",
+   "El insertador de clips 3 no baj\u00f3 a tiempo."
+  ],
+  "10": [
+   "down",
+   "Clip driver 4 did not go down in time.",
+   "El insertador de clips 4 no baj\u00f3 a tiempo."
+  ],
+  "11": [
+   "down",
+   "Clip driver 1 did not go up in time.",
+   "El insertador de clips 1 no subi\u00f3 a tiempo."
+  ],
+  "12": [
+   "down",
+   "Clip driver 2 did not go up in time.",
+   "El insertador de clips 2 no subi\u00f3 a tiempo."
+  ],
+  "13": [
+   "down",
+   "Clip driver 3 did not go up in time.",
+   "El insertador de clips 3 no subi\u00f3 a tiempo."
+  ],
+  "14": [
+   "down",
+   "Clip driver 4 did not go up in time.",
+   "El insertador de clips 4 no subi\u00f3 a tiempo."
+  ],
+  "15": [
+   "down",
+   "Clip driver 1: both sensors on.",
+   "Insertador de clips 1: los dos sensores activos."
+  ],
+  "16": [
+   "down",
+   "Clip driver 2: both sensors on.",
+   "Insertador de clips 2: los dos sensores activos."
+  ],
+  "17": [
+   "down",
+   "Clip driver 3: both sensors on.",
+   "Insertador de clips 3: los dos sensores activos."
+  ],
+  "18": [
+   "down",
+   "Clip driver 4: both sensors on.",
+   "Insertador de clips 4: los dos sensores activos."
+  ],
+  "19": [
+   "down",
+   "Camera 1 gave no answer.",
+   "La c\u00e1mara 1 no respondi\u00f3."
+  ],
+  "20": [
+   "down",
+   "Camera 2 gave no answer.",
+   "La c\u00e1mara 2 no respondi\u00f3."
+  ],
+  "21": [
+   "down",
+   "Camera 1 lost during the cycle.",
+   "Se perdi\u00f3 la c\u00e1mara 1 en el ciclo."
+  ],
+  "22": [
+   "down",
+   "Camera 2 lost during the cycle.",
+   "Se perdi\u00f3 la c\u00e1mara 2 en el ciclo."
+  ],
+  "33": [
+   "down",
+   "Label printer error: check the printer, Cycle Start.",
+   "Error de la impresora: revise la impresora y accione el arranque."
+  ],
+  "34": [
+   "down",
+   "Label reader (.128) not answering: maintenance is called.",
+   "El lector (.128) no responde: se llama a mantenimiento."
+  ],
+  "36": [
+   "stop",
+   "Label not read: check it, step out.",
+   "No se ley\u00f3 la etiqueta: rev\u00edsela y salga."
+  ],
+  "38": [
+   "stop",
+   "Wrong label: fix it, step out.",
+   "Etiqueta incorrecta: corr\u00edjala y salga."
+  ],
+  "39": [
+   "down",
+   "Part rejected: take it out; not home: maintenance is called.",
+   "Rechazada: ret\u00edrela; si no est\u00e1 en home: se llama a mantenimiento."
+  ],
+  "40": [
+   "down",
+   "Tote not confirmed: a supervisor's code or maintenance.",
+   "Contenedor no confirmado: c\u00f3digo de supervisor o mantenimiento."
+  ],
+  "41": [
+   "stop",
+   "Tote full: answer the tote question.",
+   "Contenedor lleno: conteste la pregunta del contenedor."
+  ],
+  "42": [
+   "down",
+   "Can't build the label code: check clock, supplier code, part number.",
+   "Sin c\u00f3digo de etiqueta: revise reloj, proveedor y n\u00famero de parte."
+  ],
+  "43": [
+   "audit",
+   "Supervisor audit required: the cell holds before the next part.",
+   "Se requiere auditor\u00eda del supervisor antes de la siguiente pieza."
+  ],
+  "44": [
+   "note",
+   "Supervisor audit due soon: call the supervisor.",
+   "Se acerca la auditor\u00eda del supervisor: llame al supervisor."
+  ],
+  "45": [
+   "note",
+   "PLC clock not set: the labels and the audit deadlines need it.",
+   "Reloj del PLC sin ajustar: las etiquetas y las auditor\u00edas lo necesitan."
+  ],
+  "46": [
+   "audit",
+   "Red Rabbit check required.",
+   "Se requiere la prueba del Conejo Rojo."
+  ],
+  "47": [
+   "down",
+   "Red Rabbit failed: locked, maintenance is called to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, se llama a mantenimiento para liberarla."
+  ],
+  "48": [
+   "step",
+   "Red Rabbit can't run with a bypass on (Maint and Eng menus).",
+   "El Conejo Rojo no puede correr con un bypass activo (men\u00fas Maint y Eng)."
+  ],
+  "49": [
+   "down",
+   "Pre-check locked: maintenance is called.",
+   "Pre-revisi\u00f3n bloqueada: se llama a mantenimiento."
+  ],
+  "50": [
+   "down",
+   "Post-check locked: maintenance is called.",
+   "Post-revisi\u00f3n bloqueada: se llama a mantenimiento."
+  ],
+  "51": [
+   "down",
+   "Camera 1 offline or not ready: check it.",
+   "C\u00e1mara 1 fuera de l\u00ednea o no lista: rev\u00edsela."
+  ],
+  "52": [
+   "down",
+   "Camera 2 offline or not ready: check it.",
+   "C\u00e1mara 2 fuera de l\u00ednea o no lista: rev\u00edsela."
+  ],
+  "53": [
+   "step",
+   "Master power is off: press MASTER POWER.",
+   "Energ\u00eda principal apagada: presione MASTER POWER."
+  ],
+  "54": [
+   "stop",
+   "Safety scanner blocked in a cycle: step out, Cycle Start resumes.",
+   "Esc\u00e1ner de seguridad bloqueado en el ciclo: salga y accione el arranque."
+  ],
+  "66": [
+   "down",
+   "Label reader (.128) not answering: call maintenance.",
+   "El lector (.128) no responde: llame a mantenimiento."
+  ],
+  "71": [
+   "down",
+   "Part rejected: take it out; not home: call maintenance.",
+   "Rechazada: ret\u00edrela; si no est\u00e1 en home: llame a mantenimiento."
+  ],
+  "79": [
+   "down",
+   "Red Rabbit failed: locked, call maintenance to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, llame a mantenimiento para liberarla."
+  ],
+  "81": [
+   "down",
+   "Pre-check locked: call maintenance.",
+   "Pre-revisi\u00f3n bloqueada: llame a mantenimiento."
+  ],
+  "82": [
+   "down",
+   "Post-check locked: call maintenance.",
+   "Post-revisi\u00f3n bloqueada: llame a mantenimiento."
+  ],
+  "641": [
+   "stop",
+   "Pre-check failed: part not found.",
+   "Pre-revisi\u00f3n: no se encontr\u00f3 la pieza."
+  ],
+  "642": [
+   "stop",
+   "Pre-check failed: the part already has clips.",
+   "Pre-revisi\u00f3n: la pieza ya tiene clips."
+  ],
+  "643": [
+   "stop",
+   "Pre-check failed: foam missing.",
+   "Pre-revisi\u00f3n: falta la espuma."
+  ],
+  "644": [
+   "stop",
+   "Post-check failed: clip 1 missing.",
+   "Post-revisi\u00f3n: falta el clip 1."
+  ],
+  "645": [
+   "stop",
+   "Post-check failed: clip 2 missing.",
+   "Post-revisi\u00f3n: falta el clip 2."
+  ],
+  "646": [
+   "stop",
+   "Post-check failed: clip 3 missing.",
+   "Post-revisi\u00f3n: falta el clip 3."
+  ],
+  "647": [
+   "stop",
+   "Post-check failed: clip 4 missing.",
+   "Post-revisi\u00f3n: falta el clip 4."
+  ],
+  "648": [
+   "stop",
+   "Post-check failed: part not found.",
+   "Post-revisi\u00f3n: no se encontr\u00f3 la pieza."
+  ],
+  "649": [
+   "stop",
+   "Post-check failed: a clip was left in its driver.",
+   "Post-revisi\u00f3n: qued\u00f3 un clip en un insertador."
+  ],
+  "650": [
+   "down",
+   "Air pressure lost: check the air supply.",
+   "Se perdi\u00f3 la presi\u00f3n de aire: revise el suministro."
+  ]
+ }
+}

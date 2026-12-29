@@ -2,7 +2,7 @@
  "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
  "id": 8,
  "name": "A Pillar",
- "plc": "v5.0",
+ "plc": "v5.2",
  "hmi": "v5.1",
  "sides": true,
  "counts_rejects": false,

@@ -2,7 +2,7 @@
  "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
  "id": 10,
  "name": "Camera Cover",
- "plc": "v9.0",
+ "plc": "v9.3",
  "hmi": "v8.1",
  "sides": false,
  "counts_rejects": true,

@@ -1,8 +1,9 @@
 """The dashboard's pages, in the HMIs' look. By Ethan Brady & Ryan Raikes, 23 Dec 2026.
 
-MONITOR for the screen on the wall, a page a machine, LOG with the notes, VERSION INFO and the sign-in. (REPORTS, AUDITS
-and SHIFT NOTE are p833_dash_report_pages'.) Every text that comes from a PLC, a person or the network goes through
-esc(). A person's name is on no page that can be read without signing in. Python's own library only, 3.6 or newer.
+MONITOR for the screen on the wall, LOG with the machines beside it, a page a machine that needs no sign-in, VERSION INFO
+and the sign-in. (WRITE AN ENTRY is in p833_dash_write_pages, REPORTS and AUDITS are in p833_dash_report_pages.) Every
+text that comes from a PLC, a person or the network goes through esc(). A person's name is on no page that can be read
+without signing in. Python's own library only, 3.6 or newer.
 """
 import html
 import re
@@ -13,27 +14,28 @@ import p833_dash_report as R
 import p833_dash_store as S
 
 ORDER = ('rsp_lh', 'rsp_rh', 'fsp_lh', 'fsp_rh', 'seatbelt', 'midgate', 'b_lower', 'hush', 'camcover', 'drainplug',
-         'a_pillar', 'b_pillar', 'c_pillar_lh', 'c_pillar_rh')
-SHORT = {'C-Pillar Upper LH': 'C-Pillar Up. LH', 'C-Pillar Upper RH': 'C-Pillar Up. RH'}        # on a tile
+         'a_pillar', 'b_pillar', 'underseat', 'c_pillar_lh', 'c_pillar_rh')
+SHORT = {'C-Pillar Upper LH': 'C-Pillar Up. LH', 'C-Pillar Upper RH': 'C-Pillar Up. RH',
+         'Underseat Cover': 'Underseat'}                  # on a tile
 KINDS = {'fault': ('FAULT', 's-fault'), 'late': ('AUDIT HOLD', 's-audit-late'), 'notice': ('NOTICE', 'calm'),
          'line': ('AUDIT LOG', 'calm'), 'tote': ('TOTE', 'calm'),
          'start': ('PLC START', 'calm'), 'version': ('PLC VERSION', 'calm'), 'press': ('PRESS', 'calm'),
          'maint': ('MAINTENANCE', 's-red-rabbit'), 'turnover': ('TURNOVER', 's-red-rabbit'),
          'shift': ('SHIFT NOTE', 's-red-rabbit'), 'label': ('TOTE LABEL', 's-audit-late'),
          'done': ('FOLLOW-UP DONE', 'good'), 'fix': ('CORRECTION', 's-red-rabbit'), 'read': ('READ', 'calm'),
-         'set': ('SHIFTS SET', 'calm')}
+         'set': ('SET', 'calm')}
 NOTES = tuple(k for k in S.PEOPLE if k not in ('read', 'set'))                # what people write in words
 SHOW = (('', 'Everything but totes and notices', None), ('faults', 'Faults', ('fault',)),
         ('audits', 'Audits and Red Rabbits', ('line', 'late')), ('notes', 'Notes', NOTES),
         ('open', 'Open follow-ups', ()), ('totes', 'Totes and labels', ('tote', 'label')),
         ('plc', 'PLC starts, versions, press numbers', ('start', 'version', 'press')), ('all', 'Everything', None))
-CALLS = "(e.kind = 'call' OR e.kind = 'line' AND e.n IS 28)"          # a call for help, and a PLC's own line about one
-WRITE = (('maint', 'Maintenance'), ('turnover', 'Turnover meeting'), ('shift', 'Shift note'),
-         ('label', 'Tote label problem'))
+# The calls for help are Plasti-Page's. v1 read them in, and an entry is never deleted: they are on no page, in no number
+CALLS = "(e.kind = 'call' OR e.kind = 'line' AND e.n IS 28)"          # (28: a PLC's own line about one)
 LABELS = ('Tote label did not print', 'Tote label does not scan', 'Tote label has the wrong count',
           'Tote label is for the wrong part')             # what one tap saves
 MOST = 4000                                               # letters in a note
 PAGE = 40                                                 # entries on a page of LOG
+BACK = ((1, 'TODAY'), (7, '7 DAYS'), (30, '30 DAYS'))     # what stopped a machine: so far back
 esc = html.escape
 
 
@@ -192,7 +194,7 @@ def tile(st, x, key, now):
 
 
 def down_for(s):
-    return '%d min' % round(s / 60) if s >= 60 else '%d s' % s
+    return R.said(s) if s >= 60 else '%d s' % s
 
 
 def bars(st, rows):
@@ -206,8 +208,8 @@ def bars(st, rows):
 def monitor(st, db, cfg, now):
     """what is on the screen, without its head: dash.js asks for it every five seconds"""
     label, start, words = period(cfg, now)
-    x = look(st, db, now, start)
-    keys = machines(st, cfg)
+    x = look(st, db, now, start)                          # (one with no PLC program yet: no tile until it is heard)
+    keys = [k for k in machines(st, cfg) if k in x or st.tables[k]['plc'] or cfg.get('machines')]
     here = [x[k] for k in keys if k in x]
     running = sum(y['status'] == 'RUNNING' for y in here)
     all_ = {w: sum(y['sec'][w] for y in here) for w in S.STATUSES}
@@ -221,16 +223,15 @@ def monitor(st, db, cfg, now):
     chips = chips or ('' if here else '<div class="chip mut">Waiting for the first board</div>')
     grid = ('<div class="card tile wide"><div class="t nm">THE FLOOR NOW</div><div class="hero"><b>%d</b><span>of %s'
             '<br>running</span><div class="kv"><b>%s</b><i>good parts %s</i></div><div class="kv"><b>%s</b>'
-            '<i>run time</i></div></div><div class="chips">%s</div></div>' % (
+            '<i>run time</i></div></div><div class="chips%s">%s</div></div>' % (
                 running, count(len(here), 'machine'), format(sum(y['good'] for y in here), ','), words,
-                '-' if run is None else '%d%%' % run, chips))
+                '-' if run is None else '%d%%' % run, ' many' if chips.count('"chip') > 5 else '', chips))
     grid += ''.join(tile(st, x.get(k), k, now) for k in keys)
-    rows = [r for r in S.costliest(S.spans(db, start, now)) if r[0] in keys and r[2] >= 1][:4]
+    rows = [r for r in S.costliest(S.spans(db, start, now)) if r[0] in keys and r[2] >= 1][:6]
     held = sorted((y for y in here if y['status'] == 'AUDIT LATE'), key=lambda y: y['since'])
     todo = db.execute(OPEN + ' ORDER BY e.at DESC, e.id DESC').fetchall()
-    side = (card('CALLS FOR HELP', 'last 8 hours', last_calls(st, db, now))
-            + card('AUDITS AND RED RABBITS', words + (', %d held now' % len(held) if len(held) > 1 else ''),
-                   audits(st, db, held, start, now))
+    side = (card('AUDITS AND RED RABBITS', words + (', %d held now' % len(held) if len(held) > 1 else ''),
+                 audits(st, db, held, start, now))
             + card('MOST DOWN TIME', words, bars(st, rows) or nothing('No machine was down.' if here else
                                                                       'Nothing heard yet.'))
             + card('OPEN FOLLOW-UPS', '%d open' % len(todo) if todo else '', follow(st, todo, R.unsigned(
@@ -253,8 +254,10 @@ def monitor(st, db, cfg, now):
     else:
         strip = '<div class="strip"><div>NO MACHINE IS RUNNING</div><p>Ninguna m\u00e1quina en marcha</p></div>'
     dim = bool(here) and all(y['status'] == 'INACTIVE' for y in here)
-    return ('<div data-clock="%s &nbsp;%s" data-dim="%d"><div class="main"><div class="grid">%s</div>'
-            '<div class="side">%s</div></div>%s</div>' % (day(now), clock(now), dim, grid, side, strip))
+    return ('<div data-clock="%s &nbsp;%s" data-shift="%s" data-dim="%d"><div class="main"><div class="grid%s">%s</div>'
+            '<div class="side">%s</div></div>%s</div>' % (
+                day(now), clock(now), esc(period(cfg, now)[0]), dim, ' more' if len(keys) > 14 else '', grid, side,
+                strip))
 
 
 def card(title, right, body, css=''):
@@ -264,16 +267,6 @@ def card(title, right, body, css=''):
 
 def nothing(text):
     return '<div class="sum mut">%s</div>' % esc(text)
-
-
-def last_calls(st, db, now):                              # (the paging program does not know who answered)
-    out = ''
-    for r in db.execute("SELECT * FROM log WHERE kind='call' AND at>? ORDER BY at DESC, id DESC LIMIT 3",
-                        (now - 8 * 3600,)):
-        out += ('<div class="row"><div><div class="c1">%s<span>%s</span></div><div class="c2">%s</div></div><div '
-                'class="c3">%s</div></div>' % (esc(name_of(st, r['machine'])), esc(r['who'] or ''), esc(r['text']),
-                                               long(now - r['at'])))
-    return out or nothing('No call for help.')
 
 
 def audits(st, db, held, start, now):
@@ -300,11 +293,11 @@ OPEN = ("SELECT * FROM log e WHERE e.follow=1 AND NOT EXISTS (SELECT 1 FROM log 
 
 
 def follow(st, rows, missing=None):                       # (the text only: names stay behind the sign-in)
-    out = ('<a class="note" href="/shift?at=%d"><div><span class="ser">SHIFT NOTE</span><b>%s</b></div><div class="x">'
+    out = ('<a class="note" href="/write?at=%d"><div><span class="ser">SHIFT NOTE</span><b>%s</b></div><div class="x">'
            '%s</div></a>' % (missing[1], esc(missing[0]), 'It ended and its note is not in yet.' if missing[2] else
                              'It ends soon and its note is not in yet.')) if missing else ''
     out += ''.join('<div class="note"><div><span class="ser">%s</span><b>%s</b></div><div class="x">%s</div></div>' % (
-        number(r['id']), esc(name_of(st, r['machine'])), esc(r['text'])) for r in rows[:5])
+        number(r['id']), esc(name_of(st, r['machine'])), esc(r['text'])) for r in rows[:8])
     return '<div class="notes">%s</div>' % out if out else nothing('None.')
 
 
@@ -324,16 +317,19 @@ def head(cfg, left, now):
                 test, left, cfg['version'], day(now), clock(now)))
 
 
-def monitor_page(st, db, cfg, now):
+def monitor_page(st, db, cfg, now, who=None):
+    """the way in is a button beside the shift. (No name on it: this page hangs on a wall)"""
+    way = '<a class="pill in" href="%s">%s</a>' % (('/log', 'OPEN THE LOG') if who else ('/login', 'SIGN IN'))
     return frame(cfg, 'Plasti-Dash: MONITOR', (
         '<div class="screen">%s<div id="live">%s</div></div><div id="lost">NO ANSWER FROM THE LAPTOP SINCE '
         '<b id="since"></b>: WHAT IS SHOWN IS OLD</div><script src="/static/dash.js?v=%s"></script>' % (
-            head(cfg, pill(period(cfg, now)[0], 'tag'), now), monitor(st, db, cfg, now), cfg['version'])), 'mon',
+            head(cfg, '<span class="pill tag" id="shift">%s</span>' % esc(period(cfg, now)[0]) + way,
+                 now), monitor(st, db, cfg, now), cfg['version'])), 'mon',
                  '<noscript><meta http-equiv="refresh" content="10"></noscript>\n')
 
 
-MENU = (('MONITOR', '/monitor'), ('REPORTS', '/reports'), ('MACHINES', '/machine'), ('LOG', '/log'),
-        ('SHIFT NOTE', '/shift'), ('AUDITS', '/audits'), ('FOLLOW-UPS', '/log?k=open'), ('VERSION INFO', '/version'))
+MENU = (('MONITOR', '/monitor'), ('REPORTS', '/reports'), ('LOG', '/log'), ('WRITE AN ENTRY', '/write'),
+        ('AUDITS', '/audits'), ('FOLLOW-UPS', '/log?k=open'), ('VERSION INFO', '/version'))
 
 
 def page(cfg, on, who, body, now):
@@ -359,21 +355,17 @@ def login_page(cfg, now, target, error='', name='', note=''):
 
 
 # ------------------------------------------------------------------------------------------------------------- a machine
-def machine_page(st, db, cfg, now, key, who, days=7):
-    keys, x = machines(st, cfg), look(st, db, now, S.midnight(now))
-    keys += sorted(set(x) - set(keys))
-    if key not in keys:
-        key = next((k for k in keys if k in x), keys[0])
-    pick = options([(k, name_of(st, k) if k in st.tables else x[k]['name']) for k in keys], key)
-    back = options([(d, t) for d, t in ((1, 'Today'), (7, 'Last 7 days'), (30, 'Last 30 days'))], days)
-    top = ('<div class="t">MACHINES</div><form class="find" method="get" action="/machine"><select name="m" '
-           'aria-label="Machine">%s</select><select name="d" aria-label="How far back">%s</select>'
-           '<button class="do">SHOW</button></form>' % (pick, back))
-    y = x.get(key)
-    if not y:
-        return page(cfg, 'MACHINES', who, '<div class="col grow">%s<div class="card">Nothing was ever heard from this '
-                    'machine. It gets here with its next PLC program and its board.</div></div>' % top, now)
-    today, status = S.midnight(now), y['status'] or 'NO SIGNAL'
+NEVER = ('<div class="card">Nothing was ever heard from this machine. It gets here with its next PLC program and its '
+         'board.</div>')
+
+
+def back_of(q):                                           # how far back is asked for, in days
+    return int(q['d']) if q.get('d') in [str(d) for d, _ in BACK] else 7
+
+
+def machine(st, db, now, y, days, link):
+    """a machine and how it stands, as three cards: now, today, what stopped it. link(days): this page, so far back"""
+    key, today, status = y['key'], S.midnight(now), y['status'] or 'NO SIGNAL'
     on = db.execute("SELECT * FROM log WHERE machine=? AND until IS NULL AND kind IN ('fault', 'late', 'notice') "
                     'ORDER BY at', (key,)).fetchall()
     alarms = ''.join('<div class="row"><div>%s</div><div class="mut since">since %s</div></div>' % (
@@ -418,13 +410,66 @@ def machine_page(st, db, cfg, now, key, who, days=7):
     rows = S.costliest(S.spans(db, start, now, key))
     table = ''.join('<tr><td>%s</td><td class="n">%d</td><td class="n"><b>%s</b></td></tr>' % (
         esc(st.alarm(key, n)[1]), c, down_for(s)) for _, n, s, c in rows[:12])
-    worst = ('<div class="card"><div class="t">WHAT STOPPED IT<span class="tr">%s</span></div>%s</div>' % (
-        {1: 'today', 7: 'last 7 days', 30: 'last 30 days'}[days],
+    worst = ('<div class="card"><div class="t">WHAT STOPPED IT</div><div class="pick">%s</div>%s</div>' % (
+        ''.join('<a class="small%s" href="%s">%s</a>' % (' on' if d == days else '', esc(link(d)), t) for d, t in BACK),
         '<table class="vt"><tr><th>Fault</th><th class="n">Times</th><th class="n">Down</th></tr>%s</table>' % table
         if table else '<div class="mut" style="margin-top:8px">No fault.</div>'))
-    link = '<p><a class="small" href="/log?%s">ITS LOG</a></p>' % esc(urlencode({'m': key}))
-    return page(cfg, 'MACHINES', who, '<div class="col grow">%s%s<div class="two"><div>%s</div><div>%s%s</div></div>'
-                '</div>' % (top, now_card, day_card, worst, link), now)
+    return now_card, day_card, worst
+
+
+def machine_page(st, db, cfg, now, q, who):
+    """one machine for everybody: a tile on MONITOR leads here. (Signed in one gets LOG, with the same beside it)"""
+    keys, x, key = machines(st, cfg), look(st, db, now, S.midnight(now)), q.get('m', '')
+    keys += sorted(set(x) - set(keys))
+    if key not in keys:
+        key = next((k for k in keys if k in x), keys[0])
+    name = x[key]['name'] if key in x else name_of(st, key)
+    top = ('<div class="t">%s</div><form class="find" method="get" action="/machine"><select name="m" '
+           'aria-label="Machine">%s</select><button class="do">SHOW</button><a class="do" href="/log?%s">ITS LOG</a>'
+           '</form>' % (esc(name.upper()), options([(k, x[k]['name'] if k in x else name_of(st, k)) for k in keys], key),
+                        esc(urlencode({'m': key}))))
+    if key not in x:
+        return page(cfg, name, who, '<div class="col grow">%s%s</div>' % (top, NEVER), now)
+    now_card, day_card, worst = machine(st, db, now, x[key], back_of(q), lambda d: '/machine?' + urlencode(
+        {'m': key, 'd': d}))
+    return page(cfg, name, who, '<div class="col grow">%s%s<div class="two"><div>%s</div><div>%s</div></div></div>' % (
+        top, now_card, day_card, worst), now)
+
+
+def every_machine(st, db, cfg, now, q):
+    """LOG's other half while no machine is picked: each in a line with how it stands, and a way to its own"""
+    x, keys = look(st, db, now, S.midnight(now)), machines(st, cfg)
+    if not x:
+        return '<div class="t">THE MACHINES</div><div class="card">No machine is hooked up yet. Each one gets here ' \
+               'with its next PLC program and its board.</div>'
+    out = '<div class="mr mut"><span>Machine</span><span>Now</span><span></span><span>Good</span><span>Run</span></div>'
+    for k in keys + sorted(set(x) - set(keys)):
+        y = x.get(k)
+        status = 'NOT HOOKED UP YET' if y is None else y['status'] or 'NO SIGNAL'
+        name = y['name'] if y else name_of(st, k)
+        cells = (pill(status, 's-not-yet' if y is None else css_of(status)),) + ((
+            long(now - y['since']), format(y['good'], ','), '-' if y['run'] is None else '%d%%' % y['run'])
+            if y else ('', '', ''))
+        why = st.alarm(k, y['n'])[1] if y and status in ('FAULT', 'AUDIT LATE') else ''
+        out += '<a class="mr" href="/log?%s"><b>%s%s</b>%s%s</a>' % (
+            esc(urlencode(dict(kept(q), m=k))), esc(SHORT.get(name, name)),
+            '<i>%d</i>' % y['press'] if y and y['press'] else '', ''.join('<span>%s</span>' % c for c in cells),
+            '<span class="why%s">%s</span>' % ('' if status == 'FAULT' else ' lt', esc(why)) if why else '')
+    return '<div class="t">THE MACHINES<span class="tr">today</span></div><div class="card list">%s</div>' % out
+
+
+def one_machine(st, db, now, q):                          # LOG's other half with a machine picked
+    key, x = q['m'], look(st, db, now, S.midnight(now))
+    top = ('<div class="t">%s<span class="tr"><a class="small" href="/write?%s">WRITE AN ENTRY</a> <a class="small" '
+           'href="/log?%s">ALL MACHINES</a></span></div>' % (
+               esc((x[key]['name'] if key in x else name_of(st, key)).upper()), esc(urlencode({'m': key})),
+               esc(urlencode(dict(kept(q), m='')))))
+    return top + (''.join(machine(st, db, now, x[key], back_of(q), lambda d: '/log?' + urlencode(dict(kept(q), d=d))))
+                  if key in x else NEVER)
+
+
+def kept(q):                                              # what was asked for, without where one is in it
+    return {k: v for k, v in q.items() if v and k in ('q', 'm', 'k', 'from', 'to', 'd')}
 
 
 # ----------------------------------------------------------------------------------------------------------------- LOG
@@ -533,11 +578,11 @@ def entry(st, r, refs, words, now, silent_):
     if r['follow']:
         tags = pill('FOLLOW-UP OPEN', 'warn') if open_ else pill('FOLLOW-UP DONE', 'good')
     if r['kind'] == 'fault':
-        foot.append('<a class="small" href="/log?about=%d#write">WRITE WHAT WAS DONE</a>' % r['id'])
+        foot.append('<a class="small" href="/write?about=%d">WRITE WHAT WAS DONE</a>' % r['id'])
     if person:
-        foot.append('<a class="small" href="/log?fix=%d#write">CORRECT IT</a>' % r['id'])
+        foot.append('<a class="small" href="/write?fix=%d">CORRECT IT</a>' % r['id'])
         if open_:
-            foot.append('<a class="small" href="/log?done=%d#write">CLOSE THE FOLLOW-UP</a>' % r['id'])
+            foot.append('<a class="small" href="/write?done=%d">CLOSE THE FOLLOW-UP</a>' % r['id'])
     return ('<div class="card ent%s"><div class="e1"><span class="ser">%s</span>%s<b>%s</b>%s%s</div>'
             '<div class="et mut">%s</div><div class="e2">%s</div>%s</div>' % (
                 ' person' if person else '', number(r['id']), pill(tag, css), esc(name_of(st, r['machine'])),
@@ -546,9 +591,8 @@ def entry(st, r, refs, words, now, silent_):
                     '<span>%s</span>' % f for f in foot) if foot else ''))
 
 
-def log_page(st, db, cfg, now, q, who, saved=None, error='', draft=None):
-    """every entry but the calls for help: those are in Plasti-Page's own log. The database has them for MONITOR and the
-    reports"""
+def log_page(st, db, cfg, now, q, who, saved=None):
+    """the entries, and beside them the machines: all of them, or the one that is picked with all there is to it"""
     asked, args = search(st, q)
     where = asked + ' AND NOT ' + CALLS
     total = db.execute('SELECT count(*) FROM log e WHERE NOT ' + CALLS).fetchone()[0]
@@ -576,56 +620,16 @@ def log_page(st, db, cfg, now, q, who, saved=None, error='', draft=None):
                                                    args).fetchone()
         listed = '<div class="card">Nothing found.%s</div>' % (
             ' The calls for help are in Plasti-Page\'s log.' if call else '')
-    title = 'FOLLOW-UPS' if q.get('k') == 'open' else 'LOG'
-    left = '<div class="col grow"><div class="t">%s</div>%s%s<div class="mut">%s of %s, newest first.</div>%s%s</div>'
-    left %= (title, find, said, format(found, ','), count(total, 'entry', 'entries'), listed, more)
-    return page(cfg, title, who, left + write_form(st, db, cfg, now, q, who, error, draft or {}), now)
-
-
-def write_form(st, db, cfg, now, q, who, error, draft):
-    """the form beside the log: a new entry, a correction, a follow-up that is done, or what was done about a fault"""
-    ref, what = None, 'WRITE AN ENTRY'
-    for k in ('fix', 'done', 'about'):
-        n = draft.get(k) or q.get(k, '')
-        if n.isdigit() and len(n) < 12:
-            ref = db.execute('SELECT * FROM log WHERE id=?', (int(n),)).fetchone()
-            if ref and (ref['kind'] == 'fault' if k == 'about' else ref['kind'] in NOTES):
-                what = {'fix': 'CORRECT ', 'done': 'CLOSE ', 'about': 'WHAT WAS DONE ABOUT '}[k] + number(ref['id'])
-                break
-            ref = None
-    body = '<div class="box">%s</div>' % esc(error) if error else ''
-    if ref:
-        body += ('<div class="box">%s</div><input type="hidden" name="%s" value="%d"><div class="mut">%s</div>' % (
-            ('<b>%s, %s</b><br>' % (esc(name_of(st, ref['machine'])), moment(ref['at'], now)) if k == 'about' else '')
-            + esc(ref['text']), k, ref['id'], {
-                'fix': 'The old entry stays as it is. This one points at it.',
-                'done': 'Say what was done. The entry stays; this one closes it.',
-                'about': 'Say what was repaired or changed. The month\'s report then says whether it helped.'}[k]))
-    else:
-        body += ('<label for="w-m">Machine</label><select id="w-m" name="machine" class="full">%s</select>'
-                 '<label for="w-k">Kind</label><select id="w-k" name="kind" class="full">%s</select>' % (
-                     options([('', 'The whole floor')] + [(k, name_of(st, k)) for k in machines(st, cfg)],
-                             draft.get('machine', q.get('m', ''))), options(WRITE, draft.get('kind'))))
-    body += '<label for="w-t">%s</label><textarea id="w-t" name="text" rows="7" maxlength="%d" required>%s' % (
-        'What is right' if ref and k == 'fix' else 'What was done', MOST, esc(draft.get('text', ''))) + '</textarea>'
-    if not ref or k == 'about':
-        body += ('<label class="tick"><input type="checkbox" name="follow" value="1"%s>It needs a follow-up: keep it on '
-                 'MONITOR until somebody closes it</label>' % (' checked' if draft.get('follow') else ''))
-    label = '' if ref else '<div class="t next">TOTE LABEL PROBLEM</div><div class="card">%s</div>' % label_form(
-        st, cfg, who, draft.get('machine', q.get('m', '')))
-    return ('<div class="col form" id="write"><div class="t">%s</div><div class="card">'
-            '<form method="post" action="/log">%s<button class="do all">SIGN AS %s AND SAVE</button><div class="mut '
-            'tiny mid">A saved entry can\'t be changed. A correction is a new entry.</div></form></div>%s</div>' % (
-                what, body, esc(who['name'].upper()), label))
-
-
-def label_form(st, cfg, who, machine, back='log'):
-    return ('<form method="post" action="/log" class="ready"><input type="hidden" name="back" value="%s"><label '
-            'for="l-m">Machine</label><select id="l-m" name="machine" class="full">%s</select>%s<div class="mut tiny '
-            'mid">One tap saves it, signed as %s.</div></form>' % (
-                back, options([('', 'Pick the machine')] + [(k, name_of(st, k)) for k in machines(st, cfg)], machine),
-                ''.join('<button class="small" name="label" value="%d">%s</button>' % x for x in enumerate(LABELS)),
-                esc(who['name'])))
+    listed = '<div class="mut">%s of %s, newest first.</div>%s%s' % (
+        format(found, ','), count(total, 'entry', 'entries'), listed, more)
+    if q.get('k') == 'open':
+        return page(cfg, 'FOLLOW-UPS', who, '<div class="col grow"><div class="t">FOLLOW-UPS</div>%s%s%s</div>' % (
+            find, said, listed), now)
+    one = q.get('m', '') in keys
+    return page(cfg, 'LOG', who, '<div class="logs%s"><div class="col a1"><div class="t">LOG</div>%s%s</div><div '
+                'class="col beside a2">%s</div><div class="col a3">%s</div></div>' % (
+                    ' one' if one else '', find, said, one_machine(st, db, now, q) if one else
+                    every_machine(st, db, cfg, now, q), listed), now)
 
 
 # -------------------------------------------------------------------------------------------------------- VERSION INFO
@@ -662,7 +666,7 @@ def version_page(st, db, cfg, now, who):
     for b in db.execute('SELECT * FROM board ORDER BY id'):
         mine = [s for s in streams.values() if s['board'] == b['id']]
         names = ', '.join(sorted((name_of(st, s['machine']) if s['machine'] in st.tables else '?') + (
-            '' if s['pin'] == 1 else ' (input %d)' % s['pin']) for s in mine)) or 'no PLC heard yet'
+            '' if s['pin'] == S.DATA_IN else ' (input %d)' % s['pin']) for s in mine)) or 'no PLC heard yet'
         quiet = now - b['seen'] > S.QUIET_S
         boards += ('<tr><td><b>%s</b><div class="mut">%s</div></td><td class="n">%s</td><td class="n">%s dBm</td><td '
                    'class="n">%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % (

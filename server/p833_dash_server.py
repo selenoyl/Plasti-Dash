@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Plasti-Dash, the P833 maintenance dashboard: takes the boards' messages, keeps them, and serves the pages.
 
-By Ethan Brady & Ryan Raikes, 23 Dec 2026. It runs beside the paging program on the same laptop, as a program of its own
+By Ethan Brady & Ryan Raikes, 28 Dec 2026. It runs beside the paging program on the same laptop, as a program of its own
 with a port of its own (8834), so nothing here can hold up a call for help. A monitor on the floor shows its first page.
 
   POST /data              a board's messages, with the board key of the paging program (header X-P833-Key)
   /monitor /machine /version    no sign-in: they only show, and no person's name is on them
-  /log /reports /audits /shift    signed in, with the name and password one pages with: the paging program's accounts,
-                          read only
+  /log /write /reports /audits /names    signed in, with the name and password one pages with: the paging program's
+                          accounts, read only
 
 Connections are held to the same limits as the paging program's: each address so many, some kept for the boards, and a
 request has to arrive whole within 15 seconds. Python's own library only, 3.6 or newer.
@@ -15,7 +15,6 @@ request has to arrive whole within 15 seconds. Python's own library only, 3.6 or
   python3 p833_dash_server.py --config /etc/p833-dash/config.json --state-dir /var/lib/p833-dash
 """
 import argparse
-import csv
 import hashlib
 import hmac
 import json
@@ -40,8 +39,9 @@ import p833_dash_pages as P  # noqa: E402
 import p833_dash_report as R  # noqa: E402
 import p833_dash_report_pages as RP  # noqa: E402
 import p833_dash_store as S  # noqa: E402
+import p833_dash_write_pages as WP  # noqa: E402
 
-VERSION, DATED = 'v1.1', '23 Dec 2026'                    # shown in VERSION INFO, and nowhere else
+VERSION, DATED = 'v2.0', '29 Dec 2026'                    # shown in VERSION INFO, and nowhere else
 LOG = logging.getLogger('p833-dash')
 
 BOARD_ID = re.compile(r'[A-Za-z0-9_-]{1,32}\Z')
@@ -52,12 +52,13 @@ DIGITS_MOST = 48
 MAX_CONNECTIONS, MAX_PER_ADDRESS, KEPT_FOR_BOARDS = 128, 24, 16
 SLOT_WAIT_S, MAX_WAITING, REQUEST_DEADLINE_S = 5, 64, 15
 COOKIE = 'p833d'
-SIGNED = ('/log', '/reports', '/reports.csv', '/audits', '/shift')            # the pages that need a sign-in
+SIGNED = ('/log', '/write', '/reports', '/reports.csv', '/audits', '/names')  # the pages that need a sign-in
+GONE = ('calls_file',)                                    # settings of v1 that say nothing any more
 SESSION_DAYS, MAX_SESSIONS = 14, 500
 NAME_FAILS, ADDRESS_FAILS, FAIL_WINDOW_S = 10, 30, 600    # as the paging program's
 ROLES = ('supervisor', 'office', 'admin')
 CONFIG = {'listen': '0.0.0.0', 'port': 8834, 'machines': [], 'boards': {}, 'shifts': [], 'banner': '', 'raw_days': 90,
-          'users_file': '/var/lib/p833-receiver/users.json', 'calls_file': '/var/log/p833-receiver/calls.csv',
+          'users_file': '/var/lib/p833-receiver/users.json',
           'tls_cert': '/etc/p833-receiver/tls/cert.pem', 'tls_key': '/etc/p833-receiver/tls/key.pem',
           'copy_folder': '', 'copy_at': '03:30', 'copies': 14}
 STATIC = {'dash.css': 'text/css; charset=utf-8', 'dash.js': 'text/javascript; charset=utf-8', 'logo.png': 'image/png',
@@ -70,7 +71,7 @@ def load_config(path):
         with open(path, encoding='utf-8') as f:
             given = json.load(f)
         for k, v in given.items():
-            if k.startswith('_'):
+            if k.startswith('_') or k in GONE:
                 continue
             if k not in CONFIG or not isinstance(v, type(CONFIG[k])):
                 raise ValueError('%s: "%s" is not a setting, or not written the right way' % (path, k))
@@ -184,7 +185,7 @@ class App:
         self.cfg, self.key = cfg, key
         self.store = S.Store(os.path.join(state_dir, 'p833_dash.db'), S.load_tables(os.path.join(HERE, 'tables')),
                              cfg['boards'])
-        mine = self.store.meta('shifts')                  # (set on SHIFT NOTE: from then on the config's do not count)
+        mine = self.store.meta('shifts')                  # (set on WRITE AN ENTRY: then the config's do not count)
         cfg['shifts'], self.next_report = cfg['shifts'] if mine is None else R.in_order(mine), 0
         self.people, self.doors = People(cfg['users_file'], admin_password), Doors()
         self.files = {}
@@ -192,7 +193,6 @@ class App:
             with open(os.path.join(HERE, 'static', name), 'rb') as f:
                 self.files[name] = (kind, f.read())
         self.addresses = set()                            # the boards': some connections are kept for them
-        self.calls_told = ''
 
     # ----------------------------------------------------------------------------------------------------- signed in
     @staticmethod
@@ -223,47 +223,6 @@ class App:
         with self.store.lock:
             self.store.db.execute('DELETE FROM session WHERE token=?', (self.digest(token),))
 
-    # --------------------------------------------------------------------------------------------- the paging's call log
-    def read_calls(self):
-        """new lines of the paging program's calls.csv into the database, for MONITOR and the reports; the LOG page does
-        not show them, Plasti-Page's own log does. How far we are is kept with them, so none is taken
-        twice; a file that was begun anew is read from its top"""
-        path = self.cfg['calls_file']
-        if not path:
-            return
-        try:
-            with open(path, 'rb') as f:
-                x = os.fstat(f.fileno())
-                mark = self.store.meta('calls') or {}
-                at = mark.get('at', 0) if mark.get('file') == x.st_ino and mark.get('at', 0) <= x.st_size else 0
-                if at == x.st_size and mark:
-                    return
-                f.seek(at)
-                text = f.read(1 << 20)
-        except OSError as e:
-            if str(e) != self.calls_told:
-                LOG.warning('the paging program\'s call log can\'t be read (%s): calls are not shown', e)
-            self.calls_told = str(e)
-            return
-        self.calls_told = ''
-        text = text[:text.rfind(b'\n') + 1]               # (a line that is being written waits for next time)
-        if not text:
-            return
-        rows, ok = [], ('time', 'board', 'cell', 'press', 'code', 'who', 'message', 'result', 'attempts', 'detail')
-        for r in csv.reader(text.decode('utf-8', 'replace').splitlines()):
-            if len(r) != len(ok) or r[0] == 'time':
-                continue
-            r = dict(zip(ok, r))
-            try:
-                when = time.mktime(time.strptime(r['time'][:19].replace('T', ' '), '%Y-%m-%d %H:%M:%S'))
-            except ValueError:
-                continue
-            if r['result'].startswith('repeat'):
-                continue
-            press = int(r['press']) if r['press'].isdigit() else None
-            rows.append((when, r['board'][:40], press or None, r['who'][:40], r['message'][:300]))
-        self.store.calls(rows, {'file': x.st_ino, 'at': at + len(text)})
-
     # ---------------------------------------------------------------------------------------------------- every night
     def copy(self):
         folder, now = self.cfg['copy_folder'], time.localtime()
@@ -291,7 +250,6 @@ class App:
     def chores(self, stop):
         while not stop.wait(2):
             try:
-                self.read_calls()
                 self.reports()
                 today, clock = time.strftime('%Y-%m-%d'), time.strftime('%H:%M')
                 if clock >= self.cfg['copy_at'] and self.store.meta('night') != today:
@@ -384,6 +342,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, {'ok': True, 'version': VERSION})
         if path in ('/', '/index.html'):
             return self.go('/monitor')
+        if path == '/shift':                              # (v1's page: it is on WRITE AN ENTRY now)
+            return self.go('/write?' + urlencode(dict({'k': 'shift'}, **q)))
         if path in SIGNED + ('/login',) and self.wants_https():
             host = self.headers.get('Host', '')
             if not re.match(r'[A-Za-z0-9.\-]+(:\d{1,5})?\Z', host):
@@ -399,23 +359,26 @@ class Handler(BaseHTTPRequestHandler):
                 note='Signed out.' if q.get('bye') else ''))
         if path in SIGNED and not who:
             return self.go('/login?' + urlencode({'next': self.path[:500]}))
+        if path == '/machine' and who:                    # signed in, LOG has all of it and more
+            return self.go('/log?' + urlencode({k: q[k] for k in ('m', 'd') if q.get(k)}))
         with closing(app.store.reader()) as db:
             if path == '/monitor':
-                return self.html(P.monitor_page(app.store, db, app.cfg, now))
+                return self.html(P.monitor_page(app.store, db, app.cfg, now, who))
             if path == '/monitor/live':
                 return self.html(P.monitor(app.store, db, app.cfg, now), headers={'X-Dash-Version': VERSION})
             if path == '/machine':
-                days = int(q['d']) if q.get('d') in ('1', '7', '30') else 7
-                return self.html(P.machine_page(app.store, db, app.cfg, now, q.get('m', ''), who, days))
+                return self.html(P.machine_page(app.store, db, app.cfg, now, q, who))
             if path == '/version':
                 return self.html(P.version_page(app.store, db, app.cfg, now, who))
-            saved = int(q['saved']) if re.match(r'\d{1,12}\Z', q.get('saved', '')) else None
+            saved = int(q['saved']) if re.match(r'[0-9]{1,12}\Z', q.get('saved', '')) else None
             if path == '/log':
                 return self.html(P.log_page(app.store, db, app.cfg, now, q, who, saved))
             if path == '/audits':
-                return self.html(RP.audits_page(app.store, db, app.cfg, now, q, who, saved))
-            if path == '/shift':
-                return self.html(RP.shift_page(app.store, db, app.cfg, now, q, who))
+                return self.html(RP.audits_page(app.store, db, app.cfg, now, q, who))
+            if path == '/write':
+                return self.html(WP.write_page(app.store, db, app.cfg, now, q, who))
+            if path == '/names':
+                return self.html(WP.names_page(app.store, db, app.cfg, now, q, who))
             if path in ('/reports', '/reports.csv'):
                 try:
                     if path == '/reports':
@@ -440,7 +403,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == '/data':
                 return self.data()
-            if path in ('/login', '/logout', '/log', '/shift'):
+            if path in ('/login', '/logout', '/write', '/names', '/log', '/shift'):
                 raw = self.body(40000)
                 if raw is None:
                     return self.reply(400, 'That did not arrive whole.', 'text/plain')
@@ -449,6 +412,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not self.same_site():
                     return self.reply(403, 'That form came from another site.', 'text/plain')
                 form = {k: v[0] for k, v in parse_qs(raw.decode('utf-8', 'replace'), keep_blank_values=True).items()}
+                if path in ('/log', '/shift'):            # (a form of v1 that stood open while the program changed)
+                    path = '/write'
                 return getattr(self, 'post_' + path[1:])(form)
             self.body(BODY_MOST)
             return self.lost()
@@ -494,17 +459,25 @@ class Handler(BaseHTTPRequestHandler):
         self.go('/login?bye=1', {'Set-Cookie': '%s=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax%s' % (
             COOKIE, '; Secure' if self.secure() else '')})
 
-    def post_log(self, form):
+    def post_write(self, form):
+        """WRITE AN ENTRY: an entry of any kind, a note that was read, or the plant's shifts"""
         app, now = self.app, time.time()
         who = app.signed_in(self.cookie()) if self.cookie() else None
         if not who:
-            return self.go('/login?next=/log')
+            return self.go('/login?next=/write')
+        if form.get('do') in ('read', 'shifts'):
+            return getattr(self, 'do_' + form['do'])(form, who, now)
         text = self.words(form)
         error, kind, ref, machine = '', form.get('kind', ''), None, form.get('machine') or None
+        if form.get('do') == 'note':                      # (as v1's SHIFT NOTE sent it)
+            kind = 'shift'
         ready = dict((str(i), t) for i, t in enumerate(P.LABELS)).get(form.get('label', ''))
         if ready:                                         # one of the buttons for a tote label problem
             kind, text, error = 'label', ready, '' if machine else 'Pick the machine first.'
+        on = any(form.get(k) for k in ('fix', 'done', 'about'))
         with closing(app.store.reader()) as db:
+            if kind == 'shift' and not on:
+                return self.sign_shift(db, form, text, who, now)
             for k in ('fix', 'done', 'about'):            # it is written on another entry
                 if form.get(k):
                     kind, ref = 'maint' if k == 'about' else k, self.entry(db, form[k])
@@ -516,16 +489,28 @@ class Handler(BaseHTTPRequestHandler):
             error = error or self.wrong(text)
             if error:
                 pass
-            elif ref is None and kind not in dict(P.WRITE):
+            elif ref is None and kind not in [x[0] for x in WP.KIND]:
                 error = 'Pick a kind.'
             elif machine and machine not in app.store.tables and ref is None:
                 error = 'Pick a machine.'
             if error:
-                return self.html(P.log_page(app.store, db, app.cfg, now, {}, who, None, error, form), 400)
+                return self.html(WP.write_page(app.store, db, app.cfg, now, {}, who, error, form), 400)
         name, _, _, day = R.shift_at(app.cfg['shifts'], now)
         n = app.store.write(kind, text, who['name'], machine, ref['id'] if ref else None, bool(form.get('follow')) and
-                            kind not in ('fix', 'done'), R.label(name, day) if name or kind == 'shift' else None)
-        self.go('/%s?saved=%d' % ('audits' if form.get('back') == 'audits' else 'log', n))
+                            kind not in ('fix', 'done'), R.label(name, day) if name else None)
+        self.go('/log?%ssaved=%d' % ('k=open&' if form.get('done') else '', n) if ref else '/write?saved=%d' % n)
+
+    def sign_shift(self, db, form, text, who, now):
+        """a shift's note, with the shift's figures under it as they stand now"""
+        app, st, given = self.app, self.app.store, form.get('at', '')
+        at = float(given) if re.match(r'[0-9]{9,11}\Z', given) else now
+        error = 'That shift has not begun.' if at > now else self.wrong(text)
+        if error:
+            return self.html(WP.write_page(st, db, app.cfg, now, {}, who, error, dict(form, kind='shift')), 400)
+        name, a, b, day = R.shift_at(app.cfg['shifts'], at)
+        text += '\n\n' + R.signed(R.figures(st, db, app.cfg['shifts'], a, b, now))
+        n = st.write('shift', text, who['name'], None, None, bool(form.get('follow')), R.label(name, day))
+        self.go('/write?at=%d&saved=%d' % (a, n))
 
     @staticmethod
     def words(form):                                      # what somebody wrote, without the spaces round it
@@ -545,44 +530,50 @@ class Handler(BaseHTTPRequestHandler):
         return db.execute('SELECT * FROM log WHERE id=?', (int(n),)).fetchone() if (
             re.match(r'[0-9]{1,11}\Z', n)) else None
 
-    def post_shift(self, form):
-        """SHIFT NOTE: a shift is signed, its note is read, or the plant's shifts are set"""
-        app, now, what = self.app, time.time(), form.get('do', '')
-        st, shifts = app.store, app.cfg['shifts']
+    def do_read(self, form, who, now):                    # a shift's note is read, once
+        st = self.app.store
+        with closing(st.reader()) as db:
+            ref = self.entry(db, form.get('ref', ''))
+            if ref is None or ref['kind'] != 'shift':
+                return self.reply(400, 'There is no such note.', 'text/plain')
+            if not db.execute("SELECT 1 FROM log WHERE ref=? AND kind='read' AND who=?", (ref['id'], who['name'])
+                              ).fetchone():
+                st.write('read', 'Read.', who['name'], None, ref['id'], False, ref['shift'])
+        at = form.get('at', '')
+        self.go('/write?%ssaved=read' % ('at=%s&' % at if re.match(r'[0-9]{9,11}\Z', at) else ''))
+
+    def do_shifts(self, form, who, now):                  # when the plant's shifts start
+        app, st = self.app, self.app.store
+        rows = [(form.get('n%d' % i, '').strip(), form.get('s%d' % i, '')) for i in range(6)]
+        try:
+            new = R.in_order([r for r in rows if r[0] or r[1]])
+        except ValueError as e:
+            with closing(st.reader()) as db:
+                return self.html(WP.write_page(st, db, app.cfg, now, {}, who, str(e), form), 400)
+        if new != app.cfg['shifts']:
+            st.meta('shifts', new)
+            app.cfg['shifts'], app.next_report = new, 0
+            st.write('set', 'The plant\'s shifts: %s.' % (', '.join('%s from %s' % (n, WP.time_said(s)) for n, s in new)
+                                                          or 'none, everything goes by the day'), who['name'])
+        self.go('/write?saved=set')
+
+    def post_names(self, form):                           # who is on which place of a machine's list. Never a code
+        app, now = self.app, time.time()
         who = app.signed_in(self.cookie()) if self.cookie() else None
         if not who:
-            return self.go('/login?next=/shift')
-        at = float(form['at']) if re.match(r'[0-9]{9,11}\Z', form.get('at', '')) else now
-        with closing(st.reader()) as db:
-            if what == 'read':
-                ref = self.entry(db, form.get('ref', ''))
-                if ref is None or ref['kind'] != 'shift':
-                    return self.reply(400, 'There is no such note.', 'text/plain')
-                if not db.execute("SELECT 1 FROM log WHERE ref=? AND kind='read' AND who=?", (ref['id'], who['name'])
-                                  ).fetchone():
-                    st.write('read', 'Read.', who['name'], None, ref['id'], False, ref['shift'])
-                return self.go('/shift?saved=read')
-            if what == 'shifts':
-                rows = [(form.get('n%d' % i, '').strip(), form.get('s%d' % i, '')) for i in range(6)]
-                try:
-                    new = R.in_order([r for r in rows if r[0] or r[1]])
-                except ValueError as e:
-                    return self.html(RP.shift_page(st, db, app.cfg, now, {}, who, str(e), form), 400)
-                if new != shifts:
-                    st.meta('shifts', new)
-                    app.cfg['shifts'], app.next_report = new, 0
-                    st.write('set', 'The plant\'s shifts: %s.' % (', '.join('%s from %s' % (
-                        n, RP.time_said(s)) for n, s in new) or 'none, everything goes by the day'), who['name'])
-                return self.go('/shift?saved=set')
-            text = self.words(form)
-            error = 'There is no such button.' if what != 'note' else 'That shift has not begun.' if at > now else (
-                self.wrong(text))
-            if error:
-                return self.html(RP.shift_page(st, db, app.cfg, now, {'at': form.get('at', '')}, who, error, form), 400)
-            name, a, b, day = R.shift_at(shifts, at)
-            text += '\n\n' + R.signed(R.figures(st, db, shifts, a, b, now))
-        n = st.write('shift', text, who['name'], None, None, bool(form.get('follow')), R.label(name, day))
-        self.go('/shift?at=%d&saved=%d' % (a, n))
+            return self.go('/login?next=/names')
+        key, typed = form.get('machine', ''), {}
+        if key not in app.store.tables:
+            return self.reply(400, 'There is no such machine.', 'text/plain')
+        for p in range(1, S.PLACES + 1):
+            if 'p%d' % p in form:
+                typed[p] = ' '.join(form['p%d' % p].split())
+        error = next(filter(None, (WP.wrong_name(n) for n in typed.values())), '')
+        if error:
+            with closing(app.store.reader()) as db:
+                return self.html(WP.names_page(app.store, db, app.cfg, now, {}, who, error, form), 400)
+        app.store.type_names(key, typed, who['name'])
+        self.go('/names?%s' % urlencode({'m': key, 'saved': 1}))
 
 
 class Server(socketserver.ThreadingMixIn, HTTPServer):
@@ -690,11 +681,11 @@ def check(cfg):
         app = App(cfg, folder, 'x' * 16, '')
         with closing(app.store.reader()) as db:
             of = (app.store, db, cfg, now)
-            made = [P.monitor(*of), P.version_page(*of, who=who), P.log_page(*of, q={}, who=who),
-                    P.login_page(cfg, now, '/log'),
-                    RP.reports_page(*of, q={}, who=who), RP.audits_page(*of, q={}, who=who),
-                    RP.shift_page(*of, q={}, who=who), RP.report_csv(*of, q={})[1]]
-            made += [P.machine_page(*of, key=k, days=7, who=who) for k in app.store.tables]
+            made = [P.monitor_page(*of), P.version_page(*of, who=who), P.log_page(*of, q={}, who=who),
+                    P.login_page(cfg, now, '/log'), WP.write_page(*of, q={}, who=who),
+                    WP.names_page(*of, q={}, who=who), RP.reports_page(*of, q={}, who=who),
+                    RP.audits_page(*of, q={}, who=who), RP.report_csv(*of, q={})[1]]
+            made += [f(*of, q={'m': k}, who=who) for k in app.store.tables for f in (P.machine_page, P.log_page)]
         app.store.db.close()
     LOG.info('Plasti-Dash %s of %s: the settings are good, and %d pages were made', VERSION, DATED, len(made))
     return 0

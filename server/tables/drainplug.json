@@ -2,8 +2,8 @@
  "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
  "id": 11,
  "name": "Drain Plug",
- "plc": "v9.0",
- "hmi": "v5.1",
+ "plc": "v10.2",
+ "hmi": "v6.1",
  "sides": false,
  "counts_rejects": true,
  "words": {
@@ -188,9 +188,9 @@
    "HOME / RESET no termin\u00f3: no lleg\u00f3 a home en 3 s."
   ],
   "56": [
-   "down",
-   "Parts not taken out in 2 min: fault, call maintenance.",
-   "Piezas sin retirar en 2 min: falla, llame a mantenimiento."
+   "stop",
+   "Parts not taken out in 2 min: take them out.",
+   "Piezas sin retirar en 2 min: ret\u00edrelas."
   ],
   "57": [
    "down",
@@ -251,6 +251,36 @@
    "down",
    "The plate is not home: check its two switches.",
    "El cilindro no est\u00e1 en home: revise sus dos sensores."
+  ],
+  "130": [
+   "down",
+   "Reader (.188) not answering: call maintenance.",
+   "El lector (.188) no responde: llame a mantenimiento."
+  ],
+  "131": [
+   "down",
+   "A camera did not answer the check: call maintenance.",
+   "Una c\u00e1mara no respondi\u00f3 a la revisi\u00f3n: llame a mantenimiento."
+  ],
+  "132": [
+   "down",
+   "The press didn't advance in 6 s: call maintenance.",
+   "La prensa no avanz\u00f3 en 6 s: llame a mantenimiento."
+  ],
+  "133": [
+   "down",
+   "The press didn't return in 6 s: call maintenance.",
+   "La prensa no regres\u00f3 en 6 s: llame a mantenimiento."
+  ],
+  "135": [
+   "down",
+   "Parts rejected: remove both; lock shut: call maintenance.",
+   "Rechazadas: ret\u00edrelas; seguro cerrado: llame a mantenimiento."
+  ],
+  "143": [
+   "down",
+   "Red Rabbit failed: locked, call maintenance to clear it.",
+   "Conejo Rojo fall\u00f3: bloqueada, llame a mantenimiento."
   ],
   "641": [
    "stop",

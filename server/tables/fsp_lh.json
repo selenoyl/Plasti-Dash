@@ -2,8 +2,8 @@
  "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
  "id": 3,
  "name": "FSP LH",
- "plc": "v18.1",
- "hmi": "v17.1",
+ "plc": "v19.2",
+ "hmi": "v18.0",
  "sides": false,
  "counts_rejects": true,
  "words": {
@@ -149,12 +149,12 @@
   "77": [
    "down",
    "Pre-Check Failed on Its Last Try. Part Locked. Maintenance: Key to Manual, Then Acknowledge",
-   "Pre-revisi\u00f3n fall\u00f3. Pieza bloqueada: mantenimiento llamado"
+   "Pre-revisi\u00f3n fall\u00f3. Pieza bloqueada: espera a mantenimiento"
   ],
   "78": [
    "down",
    "Post-Check Failed on Its Last Try. Part Locked. Maintenance: Key to Manual, Then Acknowledge",
-   "Post-revisi\u00f3n fall\u00f3. Pieza bloqueada: mantenimiento llamado"
+   "Post-revisi\u00f3n fall\u00f3. Pieza bloqueada: espera a mantenimiento"
   ],
   "79": [
    "down",
@@ -164,7 +164,7 @@
   "81": [
    "down",
    "Red Rabbit Failed. Part Locked. Maintenance: Key to Manual, Then Acknowledge",
-   "Conejo Rojo fall\u00f3. Pieza bloqueada: mantenimiento llamado"
+   "Conejo Rojo fall\u00f3. Pieza bloqueada: espera a mantenimiento"
   ],
   "97": [
    "step",
@@ -248,8 +248,8 @@
   ],
   "113": [
    "stop",
-   "Pre-Check: Clips Already on Part. Try Again, or Swap in a Fresh Part",
-   "Pre-revisi\u00f3n: la pieza ya tiene clips. Reintente o cambie por una pieza nueva"
+   "Pre-Check: Clips Already on Part. Try Again, or Call Maintenance",
+   "Pre-revisi\u00f3n: la pieza ya tiene clips. Reintente o llame a mantenimiento"
   ],
   "114": [
    "stop",
@@ -440,6 +440,11 @@
    "stop",
    "Red Rabbit Sticker Not Printed. Check the Printer, Then Cycle Start",
    "No se imprimi\u00f3 la etiqueta del Conejo Rojo. Revise la impresora y accione el arranque"
+  ],
+  "268": [
+   "note",
+   "No Automatic Call Was Sent: Call Maintenance (CALL FOR HELP)",
+   "No se envi\u00f3 llamada autom\u00e1tica: llame a mantenimiento (PEDIR AYUDA)"
   ],
   "289": [
    "stop",

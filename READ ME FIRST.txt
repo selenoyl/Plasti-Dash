@@ -2,7 +2,7 @@ PLASTI-DASH, THE P833 MAINTENANCE DASHBOARD                              By Etha
 
 One folder, two ways to start it:
 
-  A. ON A WINDOWS PC, TO TRY IT. It is the real program with a made-up floor behind it: twelve machines that do not
+  A. ON A WINDOWS PC, TO TRY IT. It is the real program with a made-up floor behind it: thirteen machines that do not
      exist, with their PLCs and boards. It touches no PLC, no board and not the laptop. Nothing gets installed.
   B. ON THE PLASTI-PAGE LAPTOP (AlmaLinux 8 or 9), FOR REAL. Plasti-Page stays on and is not touched.
 
@@ -39,9 +39,8 @@ B. ON THE LAPTOP (AlmaLinux 8 or 9)
        sudo bash Plasti-Dash/server/install.sh
 
   Until a PLC and a board send something, every machine on it says NOT HOOKED UP YET: that is right. What works at
-  once: the sign-in with the names and passwords of Plasti-Page, the last calls for help on MONITOR, LOG, SHIFT NOTE,
-  FOLLOW-UPS and the tote label problems. On SHIFT NOTE, set the plant's shifts first. LOG has no calls for help in it:
-  those are in Plasti-Page's own log.
+  once: the sign-in with the names and passwords of Plasti-Page, WRITE AN ENTRY, LOG and FOLLOW-UPS. At the bottom of
+  WRITE AN ENTRY, set the plant's shifts first. The calls for help are not here: Plasti-Page's own log has them.
 
   To take it off again:  sudo systemctl disable --now p833-dash        (its database and settings stay)
 
@@ -54,19 +53,21 @@ WHAT TO TRY (test panel in one window, MONITOR in another)
   3. NOBODY AT IT, then 1 HOUR AHEAD: INACTIVE, as when the machine turns its lights off.
   4. Everybody GOES HOME, then 1 HOUR AHEAD: the whole screen dims.
   5. AUDIT DEADLINE MISSED: AUDIT LATE, until SUPERVISOR DOES THE AUDIT. Then RED RABBIT FAILS: it locks the machine.
-  6. CALL FOR HELP: it is on MONITOR at once.
+  6. MONITOR, SIGN IN at the top: any name and the password  test . Signed in, that button opens the log.
   7. WI-FI OUT, a few ONE GOOD PART, 5 MINUTES AHEAD, ALL BACK ON: nothing is lost, and the times are right.
-  8. LOG: sign in with any name and the password  test . Write a note, tick "It needs a follow-up", save: it is on
-     MONITOR until somebody closes it. Try the search: a word, a press ("press 27"), a name.
-  9. LOAD THE NEWEST PLC PROGRAM on FSP LH, then VERSION INFO.
- 10. REPORTS: the week and the month, the worst presses first. Point at a bar to see its number. PRINT, FOR EXCEL.
- 11. AUDITS: who does them on time and who does not, the Red Rabbits, the tote label problems.
- 12. SHIFT NOTE: the shift's numbers, its note to sign, the note before to read. Its start times are set there too.
+  8. WRITE AN ENTRY: write a note, tick "It needs a follow-up", save: it is on MONITOR until somebody closes it. SHIFT
+     NOTE signs the shift with its numbers, and shows the note before. The plant's shifts are set at the bottom.
+  9. LOG: every machine and how it stands; pick one for its day and what stopped it. Try the search: a word, a press
+     ("press 27"), a name.
+ 10. LOAD THE NEWEST PLC PROGRAM on FSP LH, then VERSION INFO.
+ 11. REPORTS: the week and the month, the worst presses first. Point at a bar to see its number. PRINT, FOR EXCEL.
+ 12. AUDITS: who does them on time and who does not, the Red Rabbits, the tote label problems. THE NAMES ON THE
+     MACHINES' LISTS: a machine only says "place 3 of my list", and each name is typed here once. Never a code.
  13. LOG, a fault, WRITE WHAT WAS DONE: the month's report then says whether that fix held.
  14. WHAT WENT OVER ITS WIRE, at the bottom of the test panel: the shorthand each PLC sends, and what it says.
 
 A PLC says one thing after the other over its one wire: faults first, log lines last. So a line in LOG can take half
-a minute, and three minutes after a power-up, when the PLC says its whole list of supervisors first.
+a minute, and longer just after a power-up.
 
 
 Tell us what is wrong, missing or ugly. The test's log is log.txt, in the folder "Plasti-Dash test" under %LOCALAPPDATA%

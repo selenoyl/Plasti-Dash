@@ -9,7 +9,7 @@ said, and answers what changed: a list of tuples, first the kind of change. The 
   ('on', n) ('off', n)     an alarm came on; an alarm cleared
   ('state', bits)          running 1, Auto 2, Manual 4 (2 and 4 together: a Red Rabbit), inactive 8, a bypass on 16
   ('good', n) ('reject', n) parts, -1 a part taken back        ('tote', n, side) a full tote's count, side 0, 1 or 2
-  ('version', 'v31.2') ('press', n) ('name', place, text) ('line', fields)
+  ('version', 'v31.2') ('press', n) ('line', fields)
 
 The wire goes one way and a message can be lost (the Wi-Fi out for hours, the laptop off). It heals itself: once a minute
 the PLC says its state or, by turns, one alarm that is still on, going around them in order. An alarm this Cell still has
@@ -19,6 +19,7 @@ import p833_dash_wire as W
 
 LOST = 2                                                  # passed over this often: it cleared and we did not hear it
 OFF = 3                                                   # parts a PLC may have made without saying so around a start
+AGAIN_S = 120                                             # a full tote said twice within this is one tote
 
 
 class Cell:
@@ -28,7 +29,6 @@ class Cell:
         self.on = {}                                      # number: [since when, how often passed over]
         self.turn = None                                  # the alarm the once-a-minute message named last
         self.total = {}                                   # kind: (the total, when), and a third: before a start
-        self.names = {}
 
     def take(self, m, at):
         self.heard = at
@@ -48,8 +48,10 @@ class Cell:
         if k in (W.GOOD, W.REJECTS):
             step = self._step(k, n, at)
             return [('good' if k == W.GOOD else 'reject', step)] if step else []
-        if k in (W.TOTE, W.TOTE_RH):
-            return [('tote', n, k - W.TOTE)]
+        if k in (W.TOTE, W.TOTE_RH):                      # a call for help cut the very end of it off: the board has the
+            old, self.total[k] = self.total.get(k), (n, at)             # message, the PLC cannot know that and says it
+            again = old and len(old) == 2 and old[0] == n and at - old[1] < AGAIN_S                       # once more
+            return [] if again else [('tote', n, k - W.TOTE)]
         if k == W.VERSION:
             v = 'v%d.%d' % (n // 10, n % 10)
             new, self.version = v != self.version, v
@@ -57,10 +59,6 @@ class Cell:
         if k == W.PRESS:
             new, self.press = n != self.press, n
             return [('press', n)] if new else []
-        if k == W.NAME:
-            new = self.names.get(m['place'], '') != m['name']
-            self.names[m['place']] = m['name']
-            return [('name', m['place'], m['name'])] if new else []
         return [('line', m)]
 
     def _on(self, n, at):

@@ -2,8 +2,8 @@
  "by": "By Ethan Brady & Ryan Raikes. Made by plc/make_tables.py: do not change it here.",
  "id": 7,
  "name": "B Lower RH",
- "plc": "v5.1",
- "hmi": "v5.1",
+ "plc": "v6.1",
+ "hmi": "v6.0",
  "sides": false,
  "counts_rejects": true,
  "words": {
@@ -204,12 +204,12 @@
   "149": [
    "down",
    "Pre-Check Failed on Its Last Try. Part Locked. Maintenance: Key to Manual, Then Acknowledge",
-   "Pre-revisi\u00f3n fall\u00f3. Pieza bloqueada: mantenimiento llamado"
+   "Pre-revisi\u00f3n fall\u00f3. Pieza bloqueada: espera a mantenimiento"
   ],
   "150": [
    "down",
    "Post-Check Failed on Its Last Try. Part Locked. Maintenance: Key to Manual, Then Acknowledge",
-   "Post-revisi\u00f3n fall\u00f3. Pieza bloqueada: mantenimiento llamado"
+   "Post-revisi\u00f3n fall\u00f3. Pieza bloqueada: espera a mantenimiento"
   ],
   "151": [
    "down",
@@ -219,7 +219,7 @@
   "152": [
    "down",
    "Red Rabbit Failed. Part Locked. Maintenance: Key to Manual, Then Acknowledge",
-   "Conejo Rojo fall\u00f3. Pieza bloqueada: mantenimiento llamado"
+   "Conejo Rojo fall\u00f3. Pieza bloqueada: espera a mantenimiento"
   ],
   "193": [
    "step",
@@ -351,6 +351,11 @@
    "Label Not Printed: Check the Printer, Then Toggle Start Switch to Print Again",
    "No se imprimi\u00f3 la etiqueta. Revise la impresora y accione el arranque"
   ],
+  "223": [
+   "stop",
+   "Light Curtain or Guard Door Was Open. Press Acknowledge, Then Auto Start",
+   "Se abri\u00f3 la cortina o una puerta. Presione Acknowledge y luego Auto Start"
+  ],
   "224": [
    "down",
    "Zebra Printer Not Responding: Check Its Power and Network, Then Acknowledge",
@@ -440,6 +445,21 @@
    "stop",
    "Red Rabbit Sticker Not Printed. Check the Printer, Then Cycle Start",
    "No se imprimi\u00f3 la etiqueta del Conejo Rojo. Revise la impresora y accione el arranque"
+  ],
+  "245": [
+   "note",
+   "No Automatic Call Was Sent: Call Maintenance (CALL FOR HELP)",
+   "No se envi\u00f3 llamada autom\u00e1tica: llame a mantenimiento (PEDIR AYUDA)"
+  ],
+  "246": [
+   "down",
+   "Robot Waits: Its Side's Clamps Are Up. Maintenance: Key to Manual, Lower Them",
+   "El robot espera: clamps de su lado arriba. Mantenimiento: llave a Manual, b\u00e1jelos"
+  ],
+  "247": [
+   "down",
+   "Index Table Stopped Between Its Sides. Maintenance: Key to Manual, INDEX TABLE Screen",
+   "Mesa a medio giro. Mantenimiento: llave a Manual, pantalla INDEX TABLE"
   ],
   "257": [
    "down",
